@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>My Study — CBSE Class 10</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mystudy_theme");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --bg-glow-1: rgba(79, 70, 229, 0.08);
+      --bg-glow-2: rgba(14, 165, 233, 0.07);
+      --surface: #ffffff;
+      --surface-elevated: #ffffff;
+      --surface-muted: #eef1f8;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(79, 70, 229, 0.12), 0 2px 8px rgba(15, 23, 42, 0.06);
+      --hero-bg: linear-gradient(135deg, #3730a3 0%, #4f46e5 52%, #0284c7 100%);
+      --hero-text: #ffffff;
+      --hero-sub: rgba(255, 255, 255, 0.86);
+      --hero-chip-bg: rgba(255, 255, 255, 0.16);
+      --hero-chip-border: rgba(255, 255, 255, 0.24);
+      --toggle-bg: #ffffff;
+      --toggle-hover: #f1f5f9;
+      --radius-lg: 22px;
+      --radius-pill: 26px;
+      --radius-md: 18px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0c1018;
+      --bg-glow-1: rgba(99, 102, 241, 0.14);
+      --bg-glow-2: rgba(14, 165, 233, 0.10);
+      --surface: #151c2c;
+      --surface-elevated: #1b2438;
+      --surface-muted: #1e293b;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #263147;
+      --border-strong: #334155;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.42);
+      --hero-bg: linear-gradient(135deg, #272270 0%, #3730a3 52%, #0369a1 100%);
+      --hero-text: #f8fafc;
+      --hero-sub: rgba(248, 250, 252, 0.84);
+      --hero-chip-bg: rgba(255, 255, 255, 0.12);
+      --hero-chip-border: rgba(255, 255, 255, 0.2);
+      --toggle-bg: #151c2c;
+      --toggle-hover: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", "Latha", "Vijaya", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, var(--bg-glow-1), transparent 46%),
+        radial-gradient(circle at 92% 14%, var(--bg-glow-2), transparent 42%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(36px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--toggle-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      background: var(--toggle-hover);
+      border-color: var(--border-strong);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .theme-toggle svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    /* Countdown Hero Card */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      right: -42px;
+      top: -54px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .exam-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--hero-chip-bg);
+      border: 1px solid var(--hero-chip-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .exam-date {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--hero-sub);
+    }
+
+    .countdown-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-number {
+      font-size: clamp(2.3rem, 8.5vw, 3.1rem);
+      font-weight: 850;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-unit {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--hero-sub);
+    }
+
+    .hero-note {
+      margin: 8px 0 0;
+      font-size: 0.92rem;
+      color: var(--hero-sub);
+      font-weight: 500;
+    }
+
+    /* Section Label */
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 14px;
+      padding: 0 2px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .section-caption {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* 6 Subject Pill Icons Grid (3 in a row) */
+    .subjects-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .subjects-pill-grid {
+        gap: 14px;
+      }
+    }
+
+    .subject-pill-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 116px;
+      width: 100%;
+      padding: 14px 8px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .subject-pill-btn:hover {
+      border-color: var(--subj-border);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .subject-pill-btn:active {
+      transform: scale(0.975);
+      background: var(--surface-elevated);
+    }
+
+    .pill-top-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: var(--subj-soft);
+      color: var(--subj-color);
+      display: grid;
+      place-items: center;
+      font-size: 1.28rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pill-icon-circle svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .pill-count-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--subj-soft);
+      color: var(--subj-color);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-count-chip.empty {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    .pill-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.22;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Subject Detail View */
+    .detail-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .back-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-pill-btn:hover {
+      background: var(--toggle-hover);
+      border-color: var(--border-strong);
+    }
+
+    .back-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .back-pill-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Separate Subject Pill Heading */
+    .subject-pill-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2px solid var(--subj-border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .subject-pill-heading-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .heading-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--subj-soft);
+      color: var(--subj-color);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .heading-icon-badge svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .heading-text-wrap {
+      min-width: 0;
+    }
+
+    .subject-detail-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .subject-detail-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--subj-color);
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .lesson-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 78px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      color: var(--text);
+      text-decoration: none;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lesson-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--subj-color);
+    }
+
+    .lesson-card:hover {
+      border-color: var(--subj-border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .lesson-card:active {
+      transform: scale(0.985);
+      background: var(--surface-elevated);
+    }
+
+    .lesson-index {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--subj-soft);
+      color: var(--subj-color);
+      display: grid;
+      place-items: center;
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .lesson-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lesson-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .lesson-meta {
+      margin-top: 3px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .lesson-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface-muted);
+      color: var(--subj-color);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+
+    .lesson-card:hover .lesson-arrow {
+      transform: translateX(2px);
+    }
+
+    .lesson-arrow svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">My Study</h1>
+          <p class="brand-subtitle">CBSE Class 10 Practice Hub</p>
+        </div>
+      </div>
+
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light or dark mode" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Dark</span>
+      </button>
+    </header>
+
+    <!-- Front Page View: Countdown + 6 Subject Pill Icons -->
+    <div id="home-view">
+      <section class="hero-card" aria-label="CBSE Class 10 Board Exam Countdown">
+        <div class="hero-top">
+          <span class="exam-pill">CBSE Class 10 Boards</span>
+          <span class="exam-date">16 February 2027</span>
+        </div>
+        <div class="countdown-row">
+          <span class="countdown-number" id="days-left">--</span>
+          <span class="countdown-unit" id="days-unit">days left</span>
+        </div>
+        <p class="hero-note" id="countdown-note">Tap a subject below to start today's practice.</p>
+      </section>
+
+      <div class="section-heading-row">
+        <h2 class="section-heading">Subjects</h2>
+        <span class="section-caption" id="home-caption">6 subjects</span>
+      </div>
+
+      <main id="subjects-pill-grid" class="subjects-pill-grid" aria-label="Choose a subject"></main>
+    </div>
+
+    <!-- Subject Detail View: Separate Pill Heading + Lessons List -->
+    <div id="subject-view" class="hidden">
+      <div class="detail-nav-row">
+        <button type="button" class="back-pill-btn" id="back-to-subjects" aria-label="Back to all subjects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span>All Subjects</span>
+        </button>
+      </div>
+
+      <div class="subject-pill-heading" id="detail-pill-heading">
+        <div class="subject-pill-heading-left">
+          <div class="heading-icon-badge" id="detail-icon" aria-hidden="true"></div>
+          <div class="heading-text-wrap">
+            <h2 class="subject-detail-title" id="detail-title">Subject</h2>
+            <p class="subject-detail-sub" id="detail-subtitle">0 lessons</p>
+          </div>
+        </div>
+      </div>
+
+      <section id="detail-lessons-list" class="lessons-grid" aria-label="Subject lessons"></section>
+    </div>
+
+    <footer>
+      <span id="total-summary">Ready for offline study</span> · No ads · No tracking
+    </footer>
+  </div>
+
+  <script src="lessons.js"></script>
+  <script>
+    (function () {
+      var EXAM_YEAR = 2027;
+      var EXAM_MONTH_INDEX = 1; // February (0-indexed)
+      var EXAM_DAY = 16;
+
+      var SUBJECT_CATALOG = [
+        {
+          id: "tamil",
+          label: "Tamil",
+          aliases: ["tamil", "தமிழ்"],
+          iconText: "த",
+          light: { color: "#c2410c", soft: "rgba(194, 65, 12, 0.12)", border: "rgba(194, 65, 12, 0.42)" },
+          dark:  { color: "#fb923c", soft: "rgba(251, 146, 60, 0.17)", border: "rgba(251, 146, 60, 0.48)" }
+        },
+        {
+          id: "english",
+          label: "English",
+          aliases: ["english", "eng"],
+          iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg>',
+          light: { color: "#4f46e5", soft: "rgba(79, 70, 229, 0.12)", border: "rgba(79, 70, 229, 0.42)" },
+          dark:  { color: "#818cf8", soft: "rgba(129, 140, 248, 0.17)", border: "rgba(129, 140, 248, 0.48)" }
+        },
+        {
+          id: "science",
+          label: "Science",
+          aliases: ["science", "sci", "physics", "chemistry", "biology"],
+          iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5.2 8.7A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3.3L14 9V3"/><path d="M7.5 15h9"/></svg>',
+          light: { color: "#0284c7", soft: "rgba(2, 132, 199, 0.12)", border: "rgba(2, 132, 199, 0.42)" },
+          dark:  { color: "#38bdf8", soft: "rgba(56, 189, 248, 0.17)", border: "rgba(56, 189, 248, 0.48)" }
+        },
+        {
+          id: "sst",
+          label: "SST",
+          aliases: ["sst", "social", "social science", "history", "geography", "civics", "economics"],
+          iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/></svg>',
+          light: { color: "#7c3aed", soft: "rgba(124, 58, 237, 0.12)", border: "rgba(124, 58, 237, 0.42)" },
+          dark:  { color: "#a78bfa", soft: "rgba(167, 139, 250, 0.17)", border: "rgba(167, 139, 250, 0.48)" }
+        },
+        {
+          id: "maths",
+          label: "Maths",
+          aliases: ["maths", "math", "mathematics"],
+          iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>',
+          light: { color: "#059669", soft: "rgba(5, 150, 105, 0.12)", border: "rgba(5, 150, 105, 0.42)" },
+          dark:  { color: "#34d399", soft: "rgba(52, 211, 153, 0.17)", border: "rgba(52, 211, 153, 0.48)" }
+        },
+        {
+          id: "it",
+          label: "IT",
+          aliases: ["it", "computer", "ai", "information technology", "artificial intelligence", "coding"],
+          iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
+          light: { color: "#be185d", soft: "rgba(190, 24, 93, 0.12)", border: "rgba(190, 24, 93, 0.42)" },
+          dark:  { color: "#f472b6", soft: "rgba(244, 114, 182, 0.17)", border: "rgba(244, 114, 182, 0.48)" }
+        }
+      ];
+
+      var EXTRA_COLORS = [
+        {
+          light: { color: "#d97706", soft: "rgba(217, 119, 6, 0.12)", border: "rgba(217, 119, 6, 0.42)" },
+          dark:  { color: "#fbbf24", soft: "rgba(251, 191, 36, 0.17)", border: "rgba(251, 191, 36, 0.48)" }
+        },
+        {
+          light: { color: "#0f766e", soft: "rgba(15, 118, 110, 0.12)", border: "rgba(15, 118, 110, 0.42)" },
+          dark:  { color: "#2dd4bf", soft: "rgba(45, 212, 191, 0.17)", border: "rgba(45, 212, 191, 0.48)" }
+        }
+      ];
+
+      var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var CHEVRON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+
+      var subjectList = [];
+      var subjectMap = {};
+      var currentSubjectId = null;
+
+      function getCurrentTheme() {
+        return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      }
+
+      function applyTheme(theme, persist) {
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0c1018" : "#f4f6fb");
+
+        var btn = document.getElementById("theme-toggle");
+        var icon = document.getElementById("theme-icon");
+        var label = document.getElementById("theme-label");
+        if (btn && icon && label) {
+          var isDark = theme === "dark";
+          btn.setAttribute("aria-pressed", String(isDark));
+          icon.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+          label.textContent = isDark ? "Light" : "Dark";
+        }
+
+        if (persist) {
+          try {
+            localStorage.setItem("mystudy_theme", theme);
+          } catch (e) {}
+        }
+
+        if (window.AndroidThemeSync && typeof window.AndroidThemeSync.onThemeChanged === "function") {
+          window.AndroidThemeSync.onThemeChanged(theme === "dark");
+        }
+
+        applySubjectThemeTokens();
+      }
+
+      function setSubjectTokensOnElement(el, subjectObj) {
+        var mode = getCurrentTheme();
+        var tokens = subjectObj[mode];
+        el.style.setProperty("--subj-color", tokens.color);
+        el.style.setProperty("--subj-soft", tokens.soft);
+        el.style.setProperty("--subj-border", tokens.border);
+      }
+
+      function applySubjectThemeTokens() {
+        var pills = document.querySelectorAll(".subject-pill-btn");
+        for (var i = 0; i < pills.length; i++) {
+          var sid = pills[i].getAttribute("data-subject-id");
+          if (sid && subjectMap[sid]) {
+            setSubjectTokensOnElement(pills[i], subjectMap[sid]);
+          }
+        }
+        var detailView = document.getElementById("subject-view");
+        if (currentSubjectId && subjectMap[currentSubjectId] && detailView) {
+          setSubjectTokensOnElement(detailView, subjectMap[currentSubjectId]);
+        }
+      }
+
+      function updateCountdown() {
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var target = new Date(EXAM_YEAR, EXAM_MONTH_INDEX, EXAM_DAY);
+        var diffDays = Math.round((target.getTime() - today.getTime()) / 86400000);
+
+        var numEl = document.getElementById("days-left");
+        var unitEl = document.getElementById("days-unit");
+        var noteEl = document.getElementById("countdown-note");
+
+        if (diffDays > 1) {
+          numEl.textContent = String(diffDays);
+          unitEl.textContent = "days left";
+          noteEl.textContent = "Tap a subject pill below to practice for 16 February 2027.";
+        } else if (diffDays === 1) {
+          numEl.textContent = "1";
+          unitEl.textContent = "day left";
+          noteEl.textContent = "Exam is tomorrow — pick a subject for a calm revision.";
+        } else if (diffDays === 0) {
+          numEl.textContent = "Today";
+          unitEl.textContent = "Exam Day";
+          noteEl.textContent = "Stay calm, read carefully, and do your very best!";
+        } else {
+          numEl.textContent = "Done";
+          unitEl.textContent = "CBSE 2027";
+          noteEl.textContent = "Your board exam milestone is complete — keep learning!";
+        }
+      }
+
+      function matchCatalogSubject(rawName) {
+        var normalized = rawName.toLowerCase().trim();
+        var words = normalized.split(/[^a-z0-9\u0B80-\u0BFF]+/).filter(Boolean);
+        for (var i = 0; i < SUBJECT_CATALOG.length; i++) {
+          var cat = SUBJECT_CATALOG[i];
+          if (normalized === cat.label.toLowerCase()) return cat;
+          for (var a = 0; a < cat.aliases.length; a++) {
+            var alias = cat.aliases[a];
+            if (words.indexOf(alias) !== -1 || (alias.indexOf(" ") !== -1 && normalized.indexOf(alias) !== -1)) {
+              return cat;
+            }
+          }
+        }
+        return null;
+      }
+
+      function buildSubjectsData() {
+        subjectList = [];
+        subjectMap = {};
+
+        for (var i = 0; i < SUBJECT_CATALOG.length; i++) {
+          var cat = SUBJECT_CATALOG[i];
+          var copy = {
+            id: cat.id,
+            label: cat.label,
+            iconSvg: cat.iconSvg || "",
+            iconText: cat.iconText || "",
+            light: cat.light,
+            dark: cat.dark,
+            lessons: []
+          };
+          subjectList.push(copy);
+          subjectMap[copy.id] = copy;
+        }
+
+        var list = (typeof LESSONS !== "undefined" && Array.isArray(LESSONS)) ? LESSONS : [];
+        var extraCounter = 0;
+
+        for (var k = 0; k < list.length; k++) {
+          var entry = list[k];
+          if (!Array.isArray(entry) || entry.length < 3) continue;
+          var rawSubject = String(entry[0] || "General").trim();
+          var title = String(entry[1] || entry[2]).trim();
+          var fileName = String(entry[2] || "").trim();
+          if (!fileName) continue;
+
+          var matched = matchCatalogSubject(rawSubject);
+          var targetId;
+          if (matched) {
+            targetId = matched.id;
+          } else {
+            targetId = "custom_" + rawSubject.toLowerCase().replace(/[^a-z0-9\u0B80-\u0BFF]+/g, "_");
+            if (!subjectMap[targetId]) {
+              var extraTheme = EXTRA_COLORS[extraCounter % EXTRA_COLORS.length];
+              extraCounter++;
+              var customSubj = {
+                id: targetId,
+                label: rawSubject,
+                iconSvg: "",
+                iconText: Array.from(rawSubject)[0] || "S",
+                light: extraTheme.light,
+                dark: extraTheme.dark,
+                lessons: []
+              };
+              subjectList.push(customSubj);
+              subjectMap[targetId] = customSubj;
+            }
+          }
+
+          subjectMap[targetId].lessons.push({
+            title: title,
+            fileName: fileName
+          });
+        }
+      }
+
+      function fillIconNode(node, subjectObj) {
+        if (subjectObj.iconSvg) {
+          node.innerHTML = subjectObj.iconSvg;
+        } else {
+          node.textContent = subjectObj.iconText || "S";
+        }
+      }
+
+      function renderHomeGrid() {
+        var grid = document.getElementById("subjects-pill-grid");
+        var caption = document.getElementById("home-caption");
+        var summaryEl = document.getElementById("total-summary");
+        grid.innerHTML = "";
+
+        var totalLessons = 0;
+        for (var i = 0; i < subjectList.length; i++) {
+          var subj = subjectList[i];
+          totalLessons += subj.lessons.length;
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "subject-pill-btn";
+          btn.setAttribute("data-subject-id", subj.id);
+          setSubjectTokensOnElement(btn, subj);
+
+          var topRow = document.createElement("div");
+          topRow.className = "pill-top-row";
+
+          var iconCircle = document.createElement("span");
+          iconCircle.className = "pill-icon-circle";
+          iconCircle.setAttribute("aria-hidden", "true");
+          fillIconNode(iconCircle, subj);
+
+          var countChip = document.createElement("span");
+          countChip.className = "pill-count-chip" + (subj.lessons.length === 0 ? " empty" : "");
+          countChip.textContent = subj.lessons.length === 0
+            ? "Soon"
+            : subj.lessons.length + (subj.lessons.length === 1 ? " lesson" : " lessons");
+
+          topRow.appendChild(iconCircle);
+          topRow.appendChild(countChip);
+
+          var nameEl = document.createElement("span");
+          nameEl.className = "pill-name";
+          nameEl.textContent = subj.label;
+
+          btn.appendChild(topRow);
+          btn.appendChild(nameEl);
+
+          (function (subjectId) {
+            btn.addEventListener("click", function () {
+              openSubject(subjectId, true);
+            });
+          })(subj.id);
+
+          grid.appendChild(btn);
+        }
+
+        caption.textContent = subjectList.length + " subjects";
+        summaryEl.textContent = totalLessons + (totalLessons === 1 ? " lesson" : " lessons") + " ready";
+      }
+
+      function openSubject(subjectId, pushHash) {
+        var subj = subjectMap[subjectId];
+        if (!subj) {
+          showHome(false);
+          return;
+        }
+
+        currentSubjectId = subjectId;
+        var homeView = document.getElementById("home-view");
+        var detailView = document.getElementById("subject-view");
+        setSubjectTokensOnElement(detailView, subj);
+
+        var iconEl = document.getElementById("detail-icon");
+        var titleEl = document.getElementById("detail-title");
+        var subEl = document.getElementById("detail-subtitle");
+        var listEl = document.getElementById("detail-lessons-list");
+
+        fillIconNode(iconEl, subj);
+        titleEl.textContent = subj.label;
+        subEl.textContent = subj.lessons.length === 0
+          ? "No lessons yet"
+          : subj.lessons.length + (subj.lessons.length === 1 ? " lesson available" : " lessons available");
+
+        listEl.innerHTML = "";
+
+        if (subj.lessons.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "empty-state";
+          var h2 = document.createElement("h2");
+          h2.textContent = "No " + subj.label + " lessons added yet";
+          var p = document.createElement("p");
+          p.textContent = "Upload an HTML file into lessons/ and add one line for \"" + subj.label + "\" in lessons.js.";
+          empty.appendChild(h2);
+          empty.appendChild(p);
+          listEl.appendChild(empty);
+        } else {
+          for (var j = 0; j < subj.lessons.length; j++) {
+            var lesson = subj.lessons[j];
+            var card = document.createElement("a");
+            card.className = "lesson-card";
+            card.href = "lessons/" + encodeURIComponent(lesson.fileName);
+
+            var numBadge = document.createElement("span");
+            numBadge.className = "lesson-index";
+            numBadge.textContent = (j + 1 < 10 ? "0" : "") + (j + 1);
+
+            var body = document.createElement("div");
+            body.className = "lesson-body";
+
+            var lessonTitle = document.createElement("div");
+            lessonTitle.className = "lesson-title";
+            lessonTitle.textContent = lesson.title;
+
+            var lessonMeta = document.createElement("div");
+            lessonMeta.className = "lesson-meta";
+            lessonMeta.textContent = "Tap to open practice";
+
+            body.appendChild(lessonTitle);
+            body.appendChild(lessonMeta);
+
+            var arrow = document.createElement("span");
+            arrow.className = "lesson-arrow";
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.innerHTML = CHEVRON_SVG;
+
+            card.appendChild(numBadge);
+            card.appendChild(body);
+            card.appendChild(arrow);
+            listEl.appendChild(card);
+          }
+        }
+
+        homeView.classList.add("hidden");
+        detailView.classList.remove("hidden");
+        window.scrollTo(0, 0);
+
+        if (pushHash) {
+          var desiredHash = "#subject=" + encodeURIComponent(subjectId);
+          if (location.hash !== desiredHash) {
+            location.hash = desiredHash;
+          }
+        }
+      }
+
+      function showHome(fromHashChange) {
+        currentSubjectId = null;
+        document.getElementById("subject-view").classList.add("hidden");
+        document.getElementById("home-view").classList.remove("hidden");
+        window.scrollTo(0, 0);
+        if (!fromHashChange && location.hash) {
+          if (history.length > 1) {
+            history.back();
+          } else {
+            location.hash = "";
+          }
+        }
+      }
+
+      function syncFromHash() {
+        var hash = location.hash || "";
+        if (hash.indexOf("#subject=") === 0) {
+          var id = decodeURIComponent(hash.slice(9));
+          if (subjectMap[id]) {
+            openSubject(id, false);
+            return;
+          }
+        }
+        showHome(true);
+      }
+
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        applyTheme(getCurrentTheme() === "dark" ? "light" : "dark", true);
+      });
+
+      document.getElementById("back-to-subjects").addEventListener("click", function () {
+        showHome(false);
+      });
+
+      window.addEventListener("hashchange", syncFromHash);
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) updateCountdown();
+      });
+
+      buildSubjectsData();
+      updateCountdown();
+      renderHomeGrid();
+      applyTheme(getCurrentTheme(), false);
+      syncFromHash();
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

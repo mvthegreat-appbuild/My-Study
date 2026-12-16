@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>திருக்குறள் - இடம் நிரப்புக (1-20)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');
+
+  :root{
+    --palm:#e9dcb8;
+    --palm-dark:#dccb9a;
+    --ink:#3b2a1a;
+    --maroon:#7a2e1d;
+    --maroon-deep:#5c2116;
+    --gold:#a9772f;
+    --green:#2f6b3a;
+    --green-bg:#dcecd9;
+    --red:#9c2b23;
+    --red-bg:#f4dcd8;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at top left, rgba(169,119,47,0.10), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(122,46,29,0.08), transparent 55%),
+      var(--palm);
+    background-attachment:fixed;
+    font-family:'Noto Sans Tamil','Cormorant Garamond',serif;
+    color:var(--ink);
+    line-height:1.5;
+    padding:0 16px 64px;
+  }
+
+  .fiber{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0.05;
+    background-image: repeating-linear-gradient(90deg, #3b2a1a 0px, #3b2a1a 1px, transparent 1px, transparent 6px);
+  }
+
+  header{
+    max-width:760px;
+    margin:0 auto;
+    padding:48px 8px 28px;
+    text-align:center;
+    border-bottom:2px solid var(--maroon);
+  }
+
+  header .eyebrow{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--maroon);
+    letter-spacing:0.02em;
+    margin:0 0 6px;
+  }
+
+  header h1{
+    font-size:38px;
+    margin:0 0 10px;
+    color:var(--maroon-deep);
+    font-weight:700;
+  }
+
+  header p.sub{
+    font-size:17px;
+    color:#5c4a34;
+    margin:0;
+    font-family:'Cormorant Garamond',serif;
+  }
+
+  .toolbar{
+    max-width:760px;
+    margin:22px auto 0;
+    padding:0 8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+
+  .progress-wrap{ flex:1; min-width:200px; }
+  .progress-track{
+    height:6px;
+    border-radius:4px;
+    background:var(--palm-dark);
+    overflow:hidden;
+    border:1px solid rgba(59,42,26,0.2);
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg, var(--gold), var(--maroon));
+    transition:width 0.4s ease;
+  }
+  .progress-label{
+    font-size:14px;
+    color:#5c4a34;
+    margin-top:6px;
+    text-align:right;
+  }
+
+  .shuffle-btn{
+    background:var(--maroon-deep);
+    color:var(--palm);
+    border:none;
+    padding:9px 16px;
+    font-family:'Noto Sans Tamil',serif;
+    font-size:14.5px;
+    border-radius:2px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .shuffle-btn:hover{background:var(--maroon);}
+
+  main{
+    max-width:760px;
+    margin:24px auto 0;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+
+  .kural-card{
+    background:#f6efd9;
+    border:1px solid rgba(122,46,29,0.25);
+    border-radius:2px;
+    padding:22px 22px 20px;
+    position:relative;
+    box-shadow:0 1px 0 rgba(122,46,29,0.15);
+  }
+
+  .kural-card::before{
+    content:attr(data-num);
+    position:absolute;
+    top:-12px;
+    left:20px;
+    background:var(--maroon-deep);
+    color:var(--palm);
+    font-size:13px;
+    padding:3px 11px;
+    border-radius:1px;
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:0.03em;
+  }
+
+  .kural-text{
+    font-size:21px;
+    margin:14px 0 16px;
+    color:var(--ink);
+    line-height:1.65;
+  }
+
+  .blank-slot{
+    display:inline-block;
+    min-width:96px;
+    border-bottom:2px dashed var(--maroon);
+    text-align:center;
+    padding:0 4px;
+    color:var(--maroon-deep);
+    font-weight:600;
+  }
+  .blank-slot.filled{
+    border-bottom:2px solid transparent;
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  @media (max-width:420px){
+    .options{grid-template-columns:1fr;}
+  }
+
+  .opt{
+    font-family:'Noto Sans Tamil',serif;
+    font-size:17px;
+    background:#fffaf0;
+    border:1.5px solid rgba(122,46,29,0.35);
+    color:var(--ink);
+    padding:9px 12px;
+    border-radius:2px;
+    cursor:pointer;
+    text-align:center;
+    transition:transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .opt:hover:not(:disabled){
+    border-color:var(--maroon);
+    transform:translateY(-1px);
+  }
+  .opt:disabled{
+    cursor:default;
+  }
+  .opt.correct{
+    background:var(--green-bg);
+    border-color:var(--green);
+    color:var(--green);
+    font-weight:600;
+  }
+  .opt.wrong{
+    background:var(--red-bg);
+    border-color:var(--red);
+    color:var(--red);
+  }
+
+  .feedback{
+    min-height:20px;
+    margin-top:10px;
+    font-size:14.5px;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+  }
+  .feedback.ok{color:var(--green);}
+  .feedback.no{color:var(--red);}
+
+  footer{
+    max-width:760px;
+    margin:40px auto 0;
+    text-align:center;
+  }
+
+  #score-box{
+    background:var(--maroon-deep);
+    color:var(--palm);
+    border-radius:2px;
+    padding:20px 24px;
+    font-size:19px;
+    display:none;
+  }
+  #score-box strong{font-size:26px;}
+
+  .reset-btn{
+    margin-top:14px;
+    background:transparent;
+    border:1.5px solid var(--maroon-deep);
+    color:var(--maroon-deep);
+    padding:9px 20px;
+    font-family:'Noto Sans Tamil',serif;
+    font-size:15px;
+    border-radius:2px;
+    cursor:pointer;
+  }
+  .reset-btn:hover{background:rgba(122,46,29,0.08);}
+</style>
+</head>
+<body>
+<div class="fiber"></div>
+
+<header>
+  <p class="eyebrow">CBSE 10th Tamil — திருக்குறள்</p>
+  <h1>இடம் நிரப்புக</h1>
+  <p class="sub">அதிகாரம் 1 &amp; 2 — குறள் 1 முதல் 20 வரை</p>
+</header>
+
+<div class="toolbar">
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">0 / 20 பதிலளிக்கப்பட்டது</div>
+  </div>
+  <button class="shuffle-btn" id="shuffle-btn">புதிய இடங்கள் ↻</button>
+</div>
+
+<main id="quiz"></main>
+
+<footer>
+  <div id="score-box"></div>
+  <button class="reset-btn" id="reset-btn">மீண்டும் தொடங்குக</button>
+</footer>
+
+<script>
+// Each kural: full text, and 2-3 "candidate" blanks. One candidate is chosen
+// at random every time the page loads or the shuffle button is pressed.
+const data = [
+  {num:1, full:"ஒழுக்கம் விழுப்பம் தரலான் ஒழுக்கம் உயிரினும் ஓம்பப் படும்.",
+   candidates:[
+     {answer:"உயிரினும்", options:["உயிரினும்","மேலினும்","பொருளினும்","குடியினும்"]},
+     {answer:"விழுப்பம்", options:["விழுப்பம்","பெருமை","புகழ்","மேன்மை"]}
+   ]},
+  {num:2, full:"ஒழுக்கத்தின் எய்துவர் மேன்மை; இழுக்கத்தின் எய்துவர் எய்தாப் பழி.",
+   candidates:[
+     {answer:"மேன்மை", options:["மேன்மை","திரு","புகழ்","அறிவு"]},
+     {answer:"பழி", options:["பழி","பகை","தீமை","குறை"]}
+   ]},
+  {num:3, full:"உலகத்தோடு ஒட்ட ஒழுகல் பலகற்றும் கல்லார் அறிவிலாதார்.",
+   candidates:[
+     {answer:"கல்லார்", options:["கல்லார்","நல்லார்","புல்லார்","சொல்லார்"]},
+     {answer:"ஒழுகல்", options:["ஒழுகல்","நடத்தல்","வாழ்தல்","பழகல்"]}
+   ]},
+  {num:4, full:"எப்பொருள் எத்தன்மைத்தாயினும் அப்பொருள் மெய்ப்பொருள் காண்பது அறிவு.",
+   candidates:[
+     {answer:"அறிவு", options:["அறிவு","பொருள்","அறம்","திறன்"]},
+     {answer:"மெய்ப்பொருள்", options:["மெய்ப்பொருள்","மெய்யறிவு","உண்மைப்பொருள்","நற்பொருள்"]}
+   ]},
+  {num:5, full:"காமம் வெகுளி மயக்கம் இவை மூன்றன் நாமம் கெடக்கெடும் நோய்.",
+   candidates:[
+     {answer:"நோய்", options:["நோய்","பகை","தீமை","பழி"]},
+     {answer:"மூன்றன்", options:["மூன்றன்","இரண்டன்","நான்கின்","ஐந்தின்"]}
+   ]},
+  {num:6, full:"அரியவற்றுள் எல்லாம் அரிதே பெரியாரைப் பேணித் தமராக் கொளல்.",
+   candidates:[
+     {answer:"பெரியாரை", options:["பெரியாரை","சான்றோரை","நல்லாரை","கல்லாரை"]},
+     {answer:"அரிதே", options:["அரிதே","எளிதே","நன்றே","பெரிதே"]}
+   ]},
+  {num:7, full:"இடிப்பாரை இல்லாத ஏமரா மன்னன் கெடுப்பார் இலானும் கெடும்.",
+   candidates:[
+     {answer:"மன்னன்", options:["மன்னன்","குடிகள்","அமைச்சன்","புலவன்"]},
+     {answer:"கெடும்", options:["கெடும்","வாழும்","தளரும்","சிதையும்"]}
+   ]},
+  {num:8, full:"பல்லார் பகை கொளலின் பத்தடுத்த தீமைத்தே நல்லார் தொடர்கை விடல்.",
+   candidates:[
+     {answer:"விடல்", options:["விடல்","கொளல்","நாடல்","தேடல்"]},
+     {answer:"நல்லார்", options:["நல்லார்","பெரியார்","சான்றோர்","அறிஞர்"]}
+   ]},
+  {num:9, full:"வேலோடு நின்றான் இடுவென் றதுபோலும் கோலோடு நின்றான் இரவு.",
+   candidates:[
+     {answer:"கோலோடு", options:["கோலோடு","தாளோடு","பாணியொடு","வாளோடு"]},
+     {answer:"இரவு", options:["இரவு","வேண்டல்","கேட்டல்","இடுதல்"]}
+   ]},
+  {num:10, full:"நாள்தோறும் நாடி முறைசெய்யா மன்னவன் நாள்தோறும் நாடு கெடும்.",
+   candidates:[
+     {answer:"நாடு", options:["நாடு","குடி","கோல்","புகழ்"]},
+     {answer:"மன்னவன்", options:["மன்னவன்","அமைச்சன்","குடிகள்","புலவன்"]}
+   ]},
+  {num:11, full:"பண் என்னாம் பாடற்கியைபு இன்றேல் கண் என்னாம் கண்ணோட்டம் இல்லாத கண்.",
+   candidates:[
+     {answer:"பாடற்கியைபு", options:["பாடற்கியைபு","சொல்லியைபு","பண்ணியைபு","குறிப்பியைபு"]},
+     {answer:"கண்ணோட்டம்", options:["கண்ணோட்டம்","இரக்கம்","கருணை","பரிவு"]}
+   ]},
+  {num:12, full:"கருமம் சிதையாமல் கண்ணோட வல்லார்க்கு உரிமை உடைத்து இவ்வுலகு.",
+   candidates:[
+     {answer:"உரிமை", options:["உரிமை","பெருமை","அருமை","வலிமை"]},
+     {answer:"கருமம்", options:["கருமம்","செயல்","வினை","பொருள்"]}
+   ]},
+  {num:13, full:"பெயக்கண்டும் நஞ்சுண்டு அமைவர் நயத்தக்க நாகரிகம் வேண்டுபவர்.",
+   candidates:[
+     {answer:"நாகரிகம்", options:["நாகரிகம்","பெருமிதம்","தன்மை","தகைமை"]},
+     {answer:"நஞ்சுண்டு", options:["நஞ்சுண்டு","நீருண்டு","மருந்துண்டு","உணவுண்டு"]}
+   ]},
+  {num:14, full:"அருமை உடைத்தென்று அசாவாமை வேண்டும் பெருமை முயற்சி தரும்.",
+   candidates:[
+     {answer:"முயற்சி", options:["முயற்சி","ஊக்கம்","தாளாண்மை","வலிமை"]},
+     {answer:"அசாவாமை", options:["அசாவாமை","தயங்காமை","தளராமை","மறவாமை"]}
+   ]},
+  {num:15, full:"தாளாண்மை என்னும் தகைமைக்கண் தங்கிற்றே வேளாண்மை என்னுஞ் செருக்கு.",
+   candidates:[
+     {answer:"வேளாண்மை", options:["வேளாண்மை","ஆள்வினை","பெருமிதம்","முயற்சி"]},
+     {answer:"தாளாண்மை", options:["தாளாண்மை","ஆள்வினை","முயற்சி","ஊக்கம்"]}
+   ]},
+  {num:16, full:"முயற்சி திருவினை ஆக்கும்; முயற்றின்மை இன்மை புகுத்தி விடும்.",
+   candidates:[
+     {answer:"முயற்றின்மை", options:["முயற்றின்மை","ஊக்கமின்மை","அறிவின்மை","பொறியின்மை"]},
+     {answer:"திருவினை", options:["திருவினை","செல்வத்தை","வளத்தை","புகழினை"]}
+   ]},
+  {num:17, full:"பொறியின்மை யார்க்கும் பழியன்று; அறிவறிந்து ஆள்வினையின்மை பழி.",
+   candidates:[
+     {answer:"பழி", options:["பழி","குறை","தீமை","இழுக்கு"]},
+     {answer:"பொறியின்மை", options:["பொறியின்மை","அறிவின்மை","செயலின்மை","முயற்சியின்மை"]}
+   ]},
+  {num:18, full:"ஊழையும் உப்பக்கம் காண்பர் உலைவின்றித் தாழாது உஞற்றுபவர்.",
+   candidates:[
+     {answer:"தாழாது", options:["தாழாது","அசாவாது","அறியாது","மறவாது"]},
+     {answer:"உலைவின்றித்", options:["உலைவின்றித்","தளர்வின்றித்","ஓய்வின்றித்","மாற்றமின்றித்"]}
+   ]},
+  {num:19, full:"கொடுப்பதூஉம் துய்ப்பதூஉம் இல்லார்க்கு அடுக்கிய கோடி உண்டாயினும் இல்.",
+   candidates:[
+     {answer:"இல்", options:["இல்","கெடும்","இன்று","அரிது"]},
+     {answer:"கோடி", options:["கோடி","திரவியம்","செல்வம்","பொருள்"]}
+   ]},
+  {num:20, full:"நச்சப்படாதவன் செல்வம் நடுஊருள் நச்சு மரம் பழுத்தற்று.",
+   candidates:[
+     {answer:"பழுத்தற்று", options:["பழுத்தற்று","காய்த்தற்று","விழுந்தற்று","உலர்ந்தற்று"]},
+     {answer:"நச்சு", options:["நச்சு","விடம்","தீமை","கொடிய"]}
+   ]}
+];
+
+const quiz = document.getElementById('quiz');
+let answered = new Set();
+
+function pickCandidate(item, seedOffset){
+  const n = item.candidates.length;
+  const roll = Math.floor(Math.random() * n);
+  return item.candidates[roll];
+}
+
+function shuffleArray(arr, seed){
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderQuiz(){
+  quiz.innerHTML = '';
+  answered = new Set();
+  document.getElementById('score-box').style.display = 'none';
+
+  data.forEach((item, idx) => {
+    const chosen = pickCandidate(item);
+    // split the full sentence on the first occurrence of the answer word
+    const splitIdx = item.full.indexOf(chosen.answer);
+    const before = item.full.slice(0, splitIdx);
+    const after = item.full.slice(splitIdx + chosen.answer.length);
+
+    const card = document.createElement('div');
+    card.className = 'kural-card';
+    card.setAttribute('data-num', 'குறள் ' + item.num);
+
+    const textEl = document.createElement('div');
+    textEl.className = 'kural-text';
+    textEl.innerHTML = before + '<span class="blank-slot" id="blank-' + idx + '">______</span>' + after;
+    card.appendChild(textEl);
+
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'options';
+
+    const shuffledOpts = shuffleArray(chosen.options);
+
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback';
+    feedback.id = 'feedback-' + idx;
+
+    shuffledOpts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        const allBtns = optsWrap.querySelectorAll('.opt');
+        const blank = document.getElementById('blank-' + idx);
+        const isCorrect = opt === chosen.answer;
+
+        if (isCorrect) {
+          btn.classList.add('correct');
+          blank.textContent = chosen.answer;
+          blank.classList.add('filled');
+          feedback.textContent = 'சரியான விடை!';
+          feedback.className = 'feedback ok';
+          allBtns.forEach(b => b.disabled = true);
+          if (!answered.has(idx)) {
+            answered.add(idx);
+            updateProgress();
+          }
+        } else {
+          btn.classList.add('wrong');
+          feedback.textContent = 'மீண்டும் முயற்சிக்கவும்.';
+          feedback.className = 'feedback no';
+          btn.disabled = true;
+        }
+      };
+      optsWrap.appendChild(btn);
+    });
+
+    card.appendChild(optsWrap);
+    card.appendChild(feedback);
+    quiz.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function updateProgress(){
+  const count = answered.size;
+  document.getElementById('progress-fill').style.width = (count / data.length * 100) + '%';
+  document.getElementById('progress-label').textContent = count + ' / ' + data.length + ' பதிலளிக்கப்பட்டது';
+  if (count === data.length) {
+    const box = document.getElementById('score-box');
+    box.style.display = 'block';
+    box.innerHTML = 'வாழ்த்துகள்! <strong>' + count + ' / ' + data.length + '</strong> குறள்களை நிறைவு செய்தீர்கள்.';
+  }
+}
+
+document.getElementById('reset-btn').onclick = () => renderQuiz();
+document.getElementById('shuffle-btn').onclick = () => renderQuiz();
+
+renderQuiz();
+</script>
+
+</body>
+</html>
