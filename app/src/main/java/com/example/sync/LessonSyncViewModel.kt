@@ -35,15 +35,16 @@ class LessonSyncViewModel(application: Application) : AndroidViewModel(applicati
   )
   val uiState: StateFlow<SyncUiState> = _uiState.asStateFlow()
 
-  private var hasAttemptedAutoSync = false
+  private var lastAutoAttemptMs = 0L
 
-  fun maybeAutoSyncOnLaunch() {
-    if (hasAttemptedAutoSync) return
-    hasAttemptedAutoSync = true
+  fun maybeAutoSyncOnResume() {
     val url = repository.getSavedUrl()
-    if (url.isNotBlank() && repository.isAutoSyncEnabled()) {
-      syncNow(url = url, autoSync = true, silentIfUnchanged = true)
-    }
+    if (url.isBlank() || !repository.isAutoSyncEnabled()) return
+    if (_uiState.value.isSyncing) return
+    val now = System.currentTimeMillis()
+    if (now - lastAutoAttemptMs < 30_000L) return
+    lastAutoAttemptMs = now
+    syncNow(url = url, autoSync = true, silentIfUnchanged = true)
   }
 
   fun openSyncDialog() {

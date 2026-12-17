@@ -186,15 +186,26 @@ class LessonSyncRepository(context: Context) {
       .removeSuffix("/lessons.js")
       .trimEnd('/')
 
-    return listOf(
+    val candidates = mutableListOf(
       cleanBase,
       "$cleanBase/app/src/main/assets"
-    ).distinct()
+    )
+
+    // If GitHub Pages isn't enabled/updated yet, also fall back to raw repo assets
+    if (host.endsWith(".github.io") && segments.isNotEmpty()) {
+      val owner = host.removeSuffix(".github.io")
+      val repo = segments[0]
+      candidates += "https://raw.githubusercontent.com/$owner/$repo/main/app/src/main/assets"
+      candidates += "https://raw.githubusercontent.com/$owner/$repo/master/app/src/main/assets"
+    }
+
+    return candidates.distinct()
   }
 
   internal fun parseLessonFileNames(lessonsJs: String): List<String> {
     val pattern = Regex(
-      """\[\s*(['"])(?:\\.|(?!\1).)*\1\s*,\s*(['"])(?:\\.|(?!\2).)*\2\s*,\s*(['"])([^'"]+\.html?)\3"""
+      """\[\s*(['"])(?:\\.|(?!\1).)*\1\s*,\s*(['"])(?:\\.|(?!\2).)*\2\s*,\s*(['"])([^'"]+\.html?)\3""",
+      RegexOption.IGNORE_CASE
     )
     return pattern.findAll(lessonsJs)
       .map { it.groupValues[4].trim() }

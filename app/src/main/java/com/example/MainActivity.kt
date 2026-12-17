@@ -10,6 +10,7 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
@@ -30,6 +31,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -42,6 +44,9 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.sync.LessonSyncRepository
@@ -141,8 +146,17 @@ fun StudyWebShell(
   var handledReloadToken by remember { mutableIntStateOf(0) }
   var pendingHomeRefresh by remember { mutableStateOf(false) }
 
-  LaunchedEffect(Unit) {
-    syncViewModel.maybeAutoSyncOnLaunch()
+  val lifecycleOwner = LocalLifecycleOwner.current
+  DisposableEffect(lifecycleOwner) {
+    val observer = LifecycleEventObserver { _, event ->
+      if (event == Lifecycle.Event.ON_RESUME) {
+        syncViewModel.maybeAutoSyncOnResume()
+      }
+    }
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+    }
   }
 
   LaunchedEffect(syncState.snackbarMessage) {
@@ -163,6 +177,7 @@ fun StudyWebShell(
           pendingHomeRefresh = true
         } else {
           pendingHomeRefresh = false
+          wv.clearCache(true)
           wv.reload()
         }
       }
@@ -204,6 +219,7 @@ fun StudyWebShell(
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.defaultTextEncodingName = "UTF-8"
+            settings.cacheMode = WebSettings.LOAD_NO_CACHE
             settings.allowContentAccess = false
             settings.builtInZoomControls = false
             settings.displayZoomControls = false
@@ -244,7 +260,14 @@ fun StudyWebShell(
                 val syncedFile = repo.resolveSyncedFile(relPath) ?: return null
                 return try {
                   val (mime, encoding) = guessMimeType(relPath)
-                  WebResourceResponse(mime, encoding, FileInputStream(syncedFile))
+                  WebResourceResponse(
+                    mime,
+                    encoding,
+                    200,
+                    "OK",
+                    mapOf("Cache-Control" to "no-store, no-cache, must-revalidate"),
+                    FileInputStream(syncedFile)
+                  )
                 } catch (_: Exception) {
                   null
                 }
@@ -264,6 +287,7 @@ fun StudyWebShell(
                 canGoBack = view?.canGoBack() == true
                 if (pendingHomeRefresh && !currentUrl.contains("/lessons/")) {
                   pendingHomeRefresh = false
+                  view?.clearCache(true)
                   view?.reload()
                 }
               }

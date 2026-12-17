@@ -1175,10 +1175,20 @@
       if (window.AndroidSync && typeof window.AndroidSync.openSyncDialog === "function") {
         var syncBtn = document.getElementById("sync-btn");
         var syncDot = document.getElementById("sync-dot");
+        var configured = false;
         syncBtn.classList.remove("hidden");
         try {
-          if (typeof window.AndroidSync.isSyncConfigured === "function" && window.AndroidSync.isSyncConfigured()) {
+          configured = typeof window.AndroidSync.isSyncConfigured === "function" && window.AndroidSync.isSyncConfigured();
+          if (configured) {
             syncDot.classList.remove("hidden");
+          } else {
+            var footerEl = document.querySelector("footer");
+            if (footerEl) {
+              var hint = document.createElement("div");
+              hint.style.marginTop = "6px";
+              hint.textContent = "Tap ↻ above once to link GitHub for automatic updates";
+              footerEl.appendChild(hint);
+            }
           }
         } catch (e) {}
         syncBtn.addEventListener("click", function () {
