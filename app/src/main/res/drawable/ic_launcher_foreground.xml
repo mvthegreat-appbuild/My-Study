@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/mystudy_app_icon_1797397448802"
+        android:drawable="@drawable/vstudy_app_icon"
         android:gravity="center" />
 </layer-list>

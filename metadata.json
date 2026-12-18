@@ -1,5 +1,5 @@
 {
-  "name": "My Study",
+  "name": "V Study",
   "description": "CBSE Class 10 offline study hub with countdown to 16 February 2027 and interactive HTML lessons.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

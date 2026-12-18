@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "My Study"
+rootProject.name = "V Study"
 
 include(":app")

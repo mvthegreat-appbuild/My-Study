@@ -1,6 +1,6 @@
 {
-  "name": "My Study",
-  "short_name": "My Study",
+  "name": "V Study",
+  "short_name": "V Study",
   "description": "CBSE Class 10 study lessons and exam countdown",
   "start_url": "./index.html",
   "scope": "./",
