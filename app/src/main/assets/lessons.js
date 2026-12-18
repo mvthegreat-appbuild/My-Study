@@ -10,5 +10,5 @@ const LESSONS = [
   ["Tamil", "தமிழ் இலக்கணம் – 300 வினா விடை", "Tamil_Ilakkanam_300.html"],
   ["Science", "Class 10 Biology — Questions and Answers", "class10_biology_qa.html"],
   ["Science", "Class 10 Science – Chapter-wise MCQs (344 MCQs)", "QB_344_MCQs.html"],
-  ["Science", "Physics (secret document)", "Physics_secret_document.html"],
+  ["Science", "Secret Document", "Science_secret_document.html"],
 ];
