@@ -8,8 +8,9 @@ const LESSONS = [
   ["தமிழ் (Tamil)", "திருக்குறள் — இடம் நிரப்புக (குறள் 1–20)", "thirukkural_fillups_1_20.html"],
   ["தமிழ் (Tamil)", "திருக்குறள் — இடம் நிரப்புக (குறள் 21–40)", "thirukkural_fillups_21_40.html"],
   ["Tamil", "தமிழ் இலக்கணம் – 300 வினா விடை", "Tamil_Ilakkanam_300.html"],
-  ["Science", "QB_MCQs (344)", "QB_344_MCQs.html"],
-  ["Science", "QB_Short Answer (207)", "Science_short_answer.html"],
-  ["Science", "Secret Document", "Science_secret_document.html"],
-  ["Science", "Biology QnA (YT)", "class10_biology_qa.html"],
+  ["Science", "CBSE Class 10 Science Question Bank 2026–27", "Science_Question_Bank_2026-27.html"],
+["Science", "QB_MCQs (344)", "QB_344_MCQs.html"],
+["Science", "QB_Short Answer (207)", "Science_short_answer.html"],
+["Science", "Secret Document", "Science_secret_document.html"],
+["Science", "Biology QnA (YT)", "class10_biology_qa.html"],
 ];
