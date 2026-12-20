@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10th Important History Years &amp; Dates</title>
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e9f2 100%);
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --c1-primary: #e11d48;
+    --c1-light: #ffe4e6;
+    --c1-grad: linear-gradient(135deg, #f43f5e, #fb7185);
+    --c2-primary: #d97706;
+    --c2-light: #fef3c7;
+    --c2-grad: linear-gradient(135deg, #f59e0b, #fbbf24);
+    --c3-primary: #0284c7;
+    --c3-light: #e0f2fe;
+    --c3-grad: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 4rem;
+  }
+
+  header {
+    background: linear-gradient(120deg, #4f46e5, #7c3aed, #db2777);
+    color: #ffffff;
+    text-align: center;
+    padding: 3.5rem 1.5rem 4.5rem;
+    border-bottom-left-radius: 36px;
+    border-bottom-right-radius: 36px;
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.25);
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  header p {
+    font-size: 1.1rem;
+    opacity: 0.92;
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .search-wrap {
+    max-width: 540px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  #searchInput {
+    width: 100%;
+    padding: 0.9rem 1.4rem;
+    border-radius: 999px;
+    border: none;
+    font-size: 1rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    outline: none;
+    color: var(--text-main);
+  }
+
+  #searchInput::placeholder {
+    color: #94a3b8;
+  }
+
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: -1.6rem auto 2.5rem;
+    padding: 0 1rem;
+    max-width: 900px;
+  }
+
+  .pill {
+    background: #ffffff;
+    border: 2px solid transparent;
+    padding: 0.65rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+    color: var(--text-main);
+  }
+
+  .pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .pill.active[data-filter="all"] {
+    background: #1e293b;
+    color: #ffffff;
+  }
+
+  .pill.active[data-filter="europe"] {
+    background: var(--c1-primary);
+    color: #ffffff;
+  }
+
+  .pill.active[data-filter="india"] {
+    background: var(--c2-primary);
+    color: #ffffff;
+  }
+
+  .pill.active[data-filter="print"] {
+    background: var(--c3-primary);
+    color: #ffffff;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .chapter-section {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    transition: opacity 0.25s ease;
+  }
+
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .chapter-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .badge-count {
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+  }
+
+  .ch-europe .chapter-title { color: var(--c1-primary); }
+  .ch-europe .badge-count { background: var(--c1-light); color: var(--c1-primary); }
+
+  .ch-india .chapter-title { color: var(--c2-primary); }
+  .ch-india .badge-count { background: var(--c2-light); color: var(--c2-primary); }
+
+  .ch-print .chapter-title { color: var(--c3-primary); }
+  .ch-print .badge-count { background: var(--c3-light); color: var(--c3-primary); }
+
+  .timeline {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 4px;
+  }
+
+  .ch-europe .timeline::before { background: var(--c1-light); }
+  .ch-india .timeline::before { background: var(--c2-light); }
+  .ch-print .timeline::before { background: var(--c3-light); }
+
+  .event-card {
+    position: relative;
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+
+  .event-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .event-card:hover {
+    transform: translateX(4px);
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+  }
+
+  .event-card::before {
+    content: "";
+    position: absolute;
+    left: -1.75rem;
+    top: 1.35rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+  }
+
+  .ch-europe .event-card::before { background: var(--c1-primary); }
+  .ch-india .event-card::before { background: var(--c2-primary); }
+  .ch-print .event-card::before { background: var(--c3-primary); }
+
+  .year-tag {
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: #ffffff;
+    padding: 0.35rem 0.85rem;
+    border-radius: 10px;
+    min-width: 135px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  }
+
+  .ch-europe .year-tag { background: var(--c1-grad); }
+  .ch-india .year-tag { background: var(--c2-grad); }
+  .ch-print .year-tag { background: var(--c3-grad); }
+
+  .event-text {
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: var(--text-main);
+    padding-top: 0.15rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.85rem; }
+    .event-card { flex-direction: column; gap: 0.5rem; }
+    .year-tag { min-width: auto; align-self: flex-start; }
+    .chapter-section { padding: 1.35rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Class 10th Important Years &amp; Dates</h1>
+  <p>Quick-revision interactive history timeline covering Nationalism in Europe, Nationalism in India, and Print Culture.</p>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search by year, event, leader, or movement (e.g., 1930, Gandhi, Luther)...">
+  </div>
+</header>
+
+<div class="nav-pills">
+  <button class="pill active" data-filter="all">All Chapters (64)</button>
+  <button class="pill" data-filter="europe">Nationalism in Europe (19)</button>
+  <button class="pill" data-filter="india">Nationalism in India (29)</button>
+  <button class="pill" data-filter="print">Print Culture &amp; Modern World (16)</button>
+</div>
+
+<main class="container">
+
+  <!-- Chapter 1 -->
+  <section class="chapter-section ch-europe" data-chapter="europe">
+    <div class="chapter-header">
+      <h2 class="chapter-title">Ch - Nationalism in Europe</h2>
+      <span class="badge-count">19 Key Dates</span>
+    </div>
+    <div class="timeline">
+      <div class="event-card"><span class="year-tag">1789</span><div class="event-text">French Revolution</div></div>
+      <div class="event-card"><span class="year-tag">1815</span><div class="event-text">Defeat of Napoleon &amp; Vienna Protocol</div></div>
+      <div class="event-card"><span class="year-tag">1821</span><div class="event-text">Greek Struggle for Independence Begins</div></div>
+      <div class="event-card"><span class="year-tag">1830</span><div class="event-text">July Revolution in France</div></div>
+      <div class="event-card"><span class="year-tag">1831</span><div class="event-text">Use of Polish Language against Russian Domination</div></div>
+      <div class="event-card"><span class="year-tag">1832</span><div class="event-text">Treaty of Constantinople</div></div>
+      <div class="event-card"><span class="year-tag">1834</span><div class="event-text">Zollverein Customs Union Established</div></div>
+      <div class="event-card"><span class="year-tag">1848</span><div class="event-text">Paintings of Frédéric Sorrieu</div></div>
+      <div class="event-card"><span class="year-tag">1848</span><div class="event-text">Silesian Weavers' Protest &amp; Growing Demand for Nation States</div></div>
+      <div class="event-card"><span class="year-tag">1848</span><div class="event-text">Frankfurt Parliament</div></div>
+      <div class="event-card"><span class="year-tag">1859 Onwards</span><div class="event-text">Unification of Italy</div></div>
+      <div class="event-card"><span class="year-tag">1859</span><div class="event-text">Sardinia-Piedmont defeated the Austrian army</div></div>
+      <div class="event-card"><span class="year-tag">1861</span><div class="event-text">Victor Emmanuel II was proclaimed the king of united Italy</div></div>
+      <div class="event-card"><span class="year-tag">1866–1871</span><div class="event-text">Unification of Germany</div></div>
+      <div class="event-card"><span class="year-tag">January, 1871</span><div class="event-text">Kaiser Wilhelm proclaimed the Emperor of Germany in the Hall of Mirrors in the Palace of Versailles</div></div>
+      <div class="event-card"><span class="year-tag">1688</span><div class="event-text">English Parliament seized power from monarchy</div></div>
+      <div class="event-card"><span class="year-tag">1707</span><div class="event-text">Act of Union between England &amp; Scotland resulted in the formation of 'United Kingdom of Great Britain'</div></div>
+      <div class="event-card"><span class="year-tag">1801</span><div class="event-text">Ireland forcibly incorporated into the United Kingdom</div></div>
+      <div class="event-card"><span class="year-tag">1871 Onwards</span><div class="event-text">Balkan Conflict</div></div>
+    </div>
+  </section>
+
+  <!-- Chapter 2 -->
+  <section class="chapter-section ch-india" data-chapter="india">
+    <div class="chapter-header">
+      <h2 class="chapter-title">Ch - Nationalism in India</h2>
+      <span class="badge-count">29 Key Dates</span>
+    </div>
+    <div class="timeline">
+      <div class="event-card"><span class="year-tag">1915</span><div class="event-text">Gandhiji returned to India</div></div>
+      <div class="event-card"><span class="year-tag">1917</span><div class="event-text">Champaran &amp; Kheda Satyagraha</div></div>
+      <div class="event-card"><span class="year-tag">1918</span><div class="event-text">Ahmedabad mill strike</div></div>
+      <div class="event-card"><span class="year-tag">1918–1921</span><div class="event-text">Severe food crisis in India</div></div>
+      <div class="event-card"><span class="year-tag">1919</span><div class="event-text">Rowlatt Act</div></div>
+      <div class="event-card"><span class="year-tag">13th April, 1919</span><div class="event-text">Jallianwala Bagh massacre</div></div>
+      <div class="event-card"><span class="year-tag">1919</span><div class="event-text">Khilafat Committee</div></div>
+      <div class="event-card"><span class="year-tag">1920 (Nagpur)</span><div class="event-text">Non-Cooperation programme was adopted</div></div>
+      <div class="event-card"><span class="year-tag">1920</span><div class="event-text">Oudh Kisan Sabha by Jawaharlal Nehru &amp; Baba Ramchandra</div></div>
+      <div class="event-card"><span class="year-tag">1921</span><div class="event-text">Non-Cooperation-Khilafat movement began</div></div>
+      <div class="event-card"><span class="year-tag">1922</span><div class="event-text">Chauri Chaura incident</div></div>
+      <div class="event-card"><span class="year-tag">February, 1922</span><div class="event-text">Gandhiji called off the Non-Cooperation movement</div></div>
+      <div class="event-card"><span class="year-tag">1924</span><div class="event-text">Alluri Sitaram Raju captured &amp; executed</div></div>
+      <div class="event-card"><span class="year-tag">1926–1930</span><div class="event-text">Agricultural prices started to fall &amp; collapsed</div></div>
+      <div class="event-card"><span class="year-tag">1927</span><div class="event-text">Establishment of Federation of Indian Chambers of Commerce &amp; Industries (FICCI)</div></div>
+      <div class="event-card"><span class="year-tag">1928</span><div class="event-text">Simon Commission arrived in India</div></div>
+      <div class="event-card"><span class="year-tag">October, 1929</span><div class="event-text">Lord Irwin offered Dominion Status</div></div>
+      <div class="event-card"><span class="year-tag">December, 1929</span><div class="event-text">Lahore Session: Purna Swaraj Resolution</div></div>
+      <div class="event-card"><span class="year-tag">26th Jan, 1930</span><div class="event-text">Independence Day celebrated for the first time</div></div>
+      <div class="event-card"><span class="year-tag">31st Jan, 1930</span><div class="event-text">Gandhiji's letter to Lord Irwin with 11 demands</div></div>
+      <div class="event-card"><span class="year-tag">12th March, 1930</span><div class="event-text">Salt March started</div></div>
+      <div class="event-card"><span class="year-tag">6th April, 1930</span><div class="event-text">Gandhiji reached Dandi &amp; broke salt law. The start of Civil Disobedience Movement</div></div>
+      <div class="event-card"><span class="year-tag">April, 1930</span><div class="event-text">Angry mob demonstrated on the streets of Peshawar due to the arrest of Ghaffar Khan</div></div>
+      <div class="event-card"><span class="year-tag">March, 1931</span><div class="event-text">Gandhi-Irwin Pact &amp; The Civil Disobedience Movement called off</div></div>
+      <div class="event-card"><span class="year-tag">December, 1931</span><div class="event-text">Second Round Table Conference</div></div>
+      <div class="event-card"><span class="year-tag">1932</span><div class="event-text">Civil Disobedience Movement relaunched</div></div>
+      <div class="event-card"><span class="year-tag">September, 1932</span><div class="event-text">Poona Pact</div></div>
+      <div class="event-card"><span class="year-tag">1934</span><div class="event-text">Civil Disobedience Movement lost momentum</div></div>
+      <div class="event-card"><span class="year-tag">1942</span><div class="event-text">Quit India Resolution by Congress Working Committee</div></div>
+    </div>
+  </section>
+
+  <!-- Chapter 3 -->
+  <section class="chapter-section ch-print" data-chapter="print">
+    <div class="chapter-header">
+      <h2 class="chapter-title">Ch - Print Culture &amp; The Modern World</h2>
+      <span class="badge-count">16 Key Dates</span>
+    </div>
+    <div class="timeline">
+      <div class="event-card"><span class="year-tag">594 AD</span><div class="event-text">Books in China printed by rubbing paper</div></div>
+      <div class="event-card"><span class="year-tag">768–770 AD</span><div class="event-text">Hand Printing Technology introduced in Japan</div></div>
+      <div class="event-card"><span class="year-tag">868 AD</span><div class="event-text">First &amp; oldest Japanese book printed - Diamond Sutra</div></div>
+      <div class="event-card"><span class="year-tag">1295</span><div class="event-text">Marco Polo returned to Italy</div></div>
+      <div class="event-card"><span class="year-tag">1448</span><div class="event-text">Gutenberg's Printing Press established</div></div>
+      <div class="event-card"><span class="year-tag">1450–1550</span><div class="event-text">Printing Press spread all over Europe</div></div>
+      <div class="event-card"><span class="year-tag">1517</span><div class="event-text">Martin Luther wrote 95 Theses</div></div>
+      <div class="event-card"><span class="year-tag">1579</span><div class="event-text">First Tamil Book printed</div></div>
+      <div class="event-card"><span class="year-tag">1713</span><div class="event-text">The first Malayalam book printed</div></div>
+      <div class="event-card"><span class="year-tag">1780</span><div class="event-text">The Bengal Gazette began to be published</div></div>
+      <div class="event-card"><span class="year-tag">1810</span><div class="event-text">Ramcharitmanas of Tulsidas</div></div>
+      <div class="event-card"><span class="year-tag">1812</span><div class="event-text">Grimm Brothers published folk tales &amp; stories for children</div></div>
+      <div class="event-card"><span class="year-tag">1821</span><div class="event-text">Sambad Kaumudi began to be published</div></div>
+      <div class="event-card"><span class="year-tag">1867</span><div class="event-text">Deoband seminary established</div></div>
+      <div class="event-card"><span class="year-tag">1871</span><div class="event-text">Gulamgiri published</div></div>
+      <div class="event-card"><span class="year-tag">1878</span><div class="event-text">Vernacular Press Act</div></div>
+    </div>
+  </section>
+
+  <div class="empty-state" id="emptyState">No matching dates or events found. Try a different keyword!</div>
+
+</main>
+
+<footer>
+  Class 10th History Revision Guide &bull; All Key Dates Organized Chronologically
+</footer>
+
+<script>
+  const pills = document.querySelectorAll('.pill');
+  const sections = document.querySelectorAll('.chapter-section');
+  const searchInput = document.getElementById('searchInput');
+  const emptyState = document.getElementById('emptyState');
+
+  let activeFilter = 'all';
+
+  function filterContent() {
+    const query = searchInput.value.toLowerCase().trim();
+    let totalVisibleCards = 0;
+
+    sections.forEach(section => {
+      const chapter = section.getAttribute('data-chapter');
+      const matchesFilter = activeFilter === 'all' || activeFilter === chapter;
+
+      if (!matchesFilter) {
+        section.style.display = 'none';
+        return;
+      }
+
+      const cards = section.querySelectorAll('.event-card');
+      let visibleInSection = 0;
+
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(query)) {
+          card.style.display = 'flex';
+          visibleInSection++;
+          totalVisibleCards++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      section.style.display = visibleInSection > 0 ? 'block' : 'none';
+    });
+
+    emptyState.style.display = totalVisibleCards === 0 ? 'block' : 'none';
+  }
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeFilter = pill.getAttribute('data-filter');
+      filterContent();
+    });
+  });
+
+  searchInput.addEventListener('input', filterContent);
+</script>
+
+</body>
+</html>
