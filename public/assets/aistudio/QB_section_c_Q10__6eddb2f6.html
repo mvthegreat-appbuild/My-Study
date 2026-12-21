@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class X English (184) – Section C Q10 Study Guide (Sets 1–20)</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --surface: #111827;
+    --surface-2: #1a233a;
+    --border: #26334d;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #818cf8;
+    --cyan: #22d3ee;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --purple: #c084fc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at 15% 10%, #17203d 0%, var(--bg) 45%),
+                radial-gradient(circle at 85% 90%, #1e1635 0%, var(--bg) 50%);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* Header / Hero */
+  .hero {
+    padding: 3rem 1.5rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(129, 140, 248, 0.12) 0%, rgba(9, 13, 22, 0) 100%);
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: rgba(34, 211, 238, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, #e2e8f0, #818cf8, #22d3ee, #34d399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.6rem;
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .meta-chip {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+  }
+  .meta-chip strong { color: var(--amber); }
+
+  /* Sticky Controls */
+  .controls-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(9, 13, 22, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 1rem;
+  }
+  .controls-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 240px;
+    padding: 0.6rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+  }
+  .btn-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .action-btn {
+    padding: 0.55rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .action-btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateY(-1px);
+  }
+  .action-btn.primary {
+    background: linear-gradient(135deg, #6366f1, #06b6d4);
+    border: none;
+    color: #fff;
+  }
+  .action-btn.primary:hover {
+    opacity: 0.92;
+    color: #fff;
+  }
+
+  .pills-row {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: thin;
+  }
+  .pill {
+    text-decoration: none;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .pill:hover {
+    color: #fff;
+    border-color: var(--primary);
+    background: rgba(129, 140, 248, 0.2);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1120px;
+    margin: 2rem auto 4rem;
+    padding: 0 1.25rem;
+  }
+
+  .set-section {
+    margin-bottom: 2.75rem;
+    scroll-margin-top: 125px;
+  }
+  .set-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .set-header h2 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .set-sub {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--purple);
+    background: rgba(192, 132, 252, 0.12);
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid rgba(192, 132, 252, 0.25);
+  }
+  .set-note {
+    background: rgba(251, 191, 36, 0.1);
+    border-left: 4px solid var(--amber);
+    color: #fde68a;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.35rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .qa-card:hover {
+    border-color: #3b4f78;
+    transform: translateY(-2px);
+  }
+  .qa-card.accent-a { border-top: 4px solid var(--cyan); }
+  .qa-card.accent-b { border-top: 4px solid var(--emerald); }
+
+  .qa-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .q-badge {
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 8px;
+    letter-spacing: 0.03em;
+  }
+  .accent-a .q-badge {
+    background: rgba(34, 211, 238, 0.15);
+    color: var(--cyan);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+  }
+  .accent-b .q-badge {
+    background: rgba(52, 211, 153, 0.15);
+    color: var(--emerald);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tag {
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+  }
+
+  .block-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 0.35rem;
+  }
+  .ans-label { color: var(--emerald); margin-top: 0.65rem; }
+
+  .question-text {
+    font-size: 1.03rem;
+    color: #f8fafc;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .answer-wrapper {
+    border-top: 1px dashed var(--border);
+    padding-top: 0.85rem;
+  }
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(129, 140, 248, 0.12);
+    color: var(--primary);
+    border: 1px solid rgba(129, 140, 248, 0.3);
+    padding: 0.4rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .toggle-btn:hover {
+    background: rgba(129, 140, 248, 0.22);
+  }
+  .answer-content {
+    display: none;
+    margin-top: 0.85rem;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+  }
+  .answer-content.open { display: block; }
+
+  .dist-badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: #fde68a;
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 0.4rem;
+  }
+  .answer-text {
+    color: #e2e8f0;
+    font-size: 0.96rem;
+    text-align: justify;
+  }
+  .answer-list {
+    margin-top: 0.7rem;
+    padding-left: 1.25rem;
+    color: #e2e8f0;
+    font-size: 0.94rem;
+  }
+  .answer-list li { margin-bottom: 0.35rem; }
+
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* Print-Friendly Mode */
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .controls-bar, .toggle-btn, .hero-badge { display: none !important; }
+    .hero { border-bottom: 2px solid #000; padding: 1rem 0; }
+    .hero h1 { background: none; color: #000; -webkit-text-fill-color: #000; }
+    .qa-card { break-inside: avoid; background: #fff !important; border: 1px solid #999 !important; box-shadow: none !important; }
+    .answer-content { display: block !important; background: #f8fafc !important; border: 1px solid #ccc !important; }
+    .question-text, .answer-text, .answer-list, .set-header h2 { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="hero-badge">CBSE Class X • English Language & Literature (184)</span>
+  <h1>Section C – Q10 Study Material</h1>
+  <p>Vibrant Dark-Theme Revision Guide featuring <strong>Sets 1 to 20</strong> (Qp1–Qp20 & Ap1–Ap20) with Official Marking Scheme Answers & Active Recall Mode.</p>
+  <div class="meta-row">
+    <div class="meta-chip"><strong>20</strong> Complete Sets</div>
+    <div class="meta-chip"><strong>6 Marks</strong> Long Answer (100–120 words)</div>
+    <div class="meta-chip"><strong>2026–27</strong> Pre-Board Compilation</div>
+  </div>
+</header>
+
+<div class="controls-bar">
+  <div class="controls-inner">
+    <div class="top-controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search by chapter, poem, character, theme, or set (e.g. Amanda, Lencho, Seagull, Set 12)..." oninput="filterCards()">
+      <div class="btn-group">
+        <button class="action-btn" onclick="setAllAnswers(true)">Show All Answers</button>
+        <button class="action-btn" onclick="setAllAnswers(false)">Hide All (Self-Test)</button>
+        <button class="action-btn primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+    <div class="pills-row">
+      <a class="pill" href="#set-1">S1</a><a class="pill" href="#set-2">S2</a><a class="pill" href="#set-3">S3</a><a class="pill" href="#set-4">S4</a><a class="pill" href="#set-5">S5</a><a class="pill" href="#set-6">S6</a><a class="pill" href="#set-7">S7</a><a class="pill" href="#set-8">S8 & 9</a><a class="pill" href="#set-9">S10</a><a class="pill" href="#set-10">S11</a><a class="pill" href="#set-11">S12</a><a class="pill" href="#set-12">S13</a><a class="pill" href="#set-13">S14</a><a class="pill" href="#set-14">S15</a><a class="pill" href="#set-15">S16</a><a class="pill" href="#set-16">S17</a><a class="pill" href="#set-17">S18</a><a class="pill" href="#set-18">S19</a><a class="pill" href="#set-19">S20</a>
+    </div>
+  </div>
+</div>
+
+<main id="content">
+  
+    <section class="set-section" id="set-1" data-search="set 1 qp1 & ap1">
+        <div class="set-header">
+            <h2>Set 1</h2>
+            <span class="set-sub">Qp1 & Ap1</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">His First Flight</span><span class="tag">The Black Aeroplane</span><span class="tag">Comparison</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">The young seagull in <em>His First Flight</em> and the pilot in <em>The Black Aeroplane</em> encounter fear and uncertainty while flying. Compare how their experiences reveal different dimensions of fear, courage and decision-making.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Organization – 1 | Expression – 1 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both the young seagull and the pilot experience fear while flying, but its nature differs. The seagull's fear comes from self-doubt. He believes his wings will not support him and stays alone on the ledge while his brothers and sister fly. Hunger finally forces him to dive for the fish, and he discovers his own ability. The pilot's fear comes from real external danger: black storm clouds, a dead compass and radio, and little fuel. His decision to fly into the storm is risky, and he survives by trusting the mysterious black aeroplane. Thus, the seagull's courage is born of necessity and leads to self-confidence, while the pilot's experience shows that decisions must be weighed carefully and courage is needed to face their consequences.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">Amanda!</span><span class="tag">A Tiger in the Zoo</span><span class="tag">Confinement</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Both <em>Amanda!</em> and <em>A Tiger in the Zoo</em> present the theme of confinement, but through very different voices and settings. Compare the ways in which the two poets portray the emotional impact of restrictions and the longing for freedom.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Organization – 1 | Expression – 1 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both poems deal with confinement and a longing for freedom. In <em>Amanda!</em>, the restriction is emotional. Amanda is constantly nagged about her nails, posture, homework and room. Her silent thoughts, presented in alternate stanzas, show her escaping into imaginary worlds as a mermaid, an orphan and Rapunzel, where she can be alone and peaceful. In <em>A Tiger in the Zoo</em>, the confinement is physical. An observer describes the tiger stalking the few steps of his cage in quiet rage, ignoring visitors and staring at the stars at night, though he belongs in the forest. Amanda finds relief in fantasy, but the tiger has no such visible escape. Both poets show that restriction causes unhappiness and that freedom is a basic need.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-2" data-search="set 2 qp2 & ap2">
+        <div class="set-header">
+            <h2>Set 2</h2>
+            <span class="set-sub">Qp2 & Ap2</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">Amanda!</span><span class="tag">The Diary of Anne Frank</span><span class="tag">Dialogue</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Amanda is totally distraught by her mother's behaviour. She wants to leave everything and go to her own world. Then she happens to meet Anne and the latter tries to tell how parents always worried about their children's behaviour. Prepare a set of dialogues between Amanda and Anne based on the poem <em>'Amanda!'</em> and <em>'The Diary of Anne Frank'</em>. You may begin like this:<br><em>Amanda: I hate every one at home. How can they pester a child so much.</em><br><em>Anne Frank: Amanda, How can you even think like that. ................ .</em></p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    
+                    <ul class="answer-list"><li><strong>Amanda:</strong> I hate everyone at home. How can they pester a child so much?</li><li><strong>Anne Frank:</strong> Amanda, how can you think like that? Parents often worry about their children's behaviour because they want them to grow into responsible individuals.</li><li><strong>Amanda:</strong> But my mother keeps telling me what to do. She asks me to sit straight, finish my homework and clean my room. I just want some freedom!</li><li><strong>Anne Frank:</strong> I understand your feelings. Sometimes, constant instructions can make us feel restricted. But we must also try to understand our parents' concerns.</li><li><strong>Amanda:</strong> I wish I could escape into my own imaginary world, where nobody would disturb me.</li><li><strong>Anne Frank:</strong> I too needed a space where I could express my thoughts freely. That is why I began writing my diary, Kitty. It became my trusted companion.</li><li><strong>Amanda:</strong> Perhaps I should find a healthy way to express my feelings instead of withdrawing into my dreams.</li><li><strong>Anne Frank:</strong> Exactly! Try speaking calmly to your mother. Explain your feelings and listen to her point of view as well.</li><li><strong>Amanda:</strong> You are right, Anne. I should communicate instead of feeling misunderstood.</li><li><strong>Anne Frank:</strong> Yes, Amanda. Mutual understanding, patience and open communication can help parents and children build a stronger relationship.</li></ul>
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">The Sermon at Benares</span><span class="tag">The Black Aeroplane</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">"The message conveyed in the chapter <em>The Sermon at Benaras</em>, People must understand that thinking about bound situations will increase one's stress and lead to sorrow was diligently followed by the pilot in <em>The Black Aeroplane</em> as he religiously followed the plane and did not raise a question on its presence. If you had to use the message with reference to both the chapters it is relevant to both the chapters how will you elaborate it? Also, how...</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text"><em>The Sermon at Benares</em> teaches us that suffering, loss and death are unavoidable parts of life. Through Kisa Gotami's experience, Gautama Buddha explains that people must accept the realities of life instead of remaining trapped in grief. Acceptance helps us develop wisdom and peace of mind.<br><br>Similarly, in <em>The Black Aeroplane</em>, the pilot faces a dangerous situation while flying through storm clouds. He follows a mysterious aeroplane that guides him towards safety. His experience highlights the importance of remaining calm and acting decisively during uncertainty.<br><br>Both chapters teach us that difficult situations require courage, acceptance and a calm mind. Instead of allowing fear and worry to overwhelm us, we should focus on the situation and respond sensibly. Accepting uncertainty helps us face life's challenges with greater confidence.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-3" data-search="set 3 qp3 & ap3">
+        <div class="set-header">
+            <h2>Set 3</h2>
+            <span class="set-sub">Qp3 & Ap3</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">The Diary of Anne Frank</span><span class="tag">Character</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Anne wanted to write convincing arguments to prove the necessity of talking. What does this tell you about her? Did she possess a sense of humour?</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Anne Frank's desire to write convincing arguments to prove the necessity of talking reveals that she was intelligent, thoughtful, observant and witty. She understood that talking was an essential human need, especially because she was naturally talkative. She used logical reasoning and humour to defend her habit. Her argument that inherited traits could not simply be changed shows her sharp understanding and confidence in expressing her views.<br><br>Anne certainly possessed a good sense of humour. Instead of feeling embarrassed about being talkative, she presented her teacher's punishment in a humorous manner. Her creative essays, especially her amusing arguments about why talking was a student's natural trait, show her ability to find humour even in an unpleasant situation. Thus, Anne's wit, originality and positive attitude made her personality lively and engaging.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">The Sermon at Benares</span><span class="tag">Philosophy</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Through the story of Kisa Gotami what did the Buddha try to preach to the common man?</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">The lesson that Buddha taught through the story was that death and suffering are part and parcel of life. No one can avoid this truth. One has to meet one's destined end one day. Whoever has come into this world will die one day. Thus, in the hour of grief for a loved one who has died, one must remain calm and composed. Then, one shouldn't occupy oneself with grief. Otherwise, they will feel the pain more.<br><br>People who are wise never complain or lament over their loss. They never try to bring back to life their loved ones who are dead, as Gotami wanted to do. They accept the truth and overcome their sorrow. People who overcome their sorrow will be blessed.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-4" data-search="set 4 qp4 & ap4">
+        <div class="set-header">
+            <h2>Set 4</h2>
+            <span class="set-sub">Qp4 & Ap4</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">Madam Rides the Bus</span><span class="tag">Amanda!</span><span class="tag">Freedom</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Both Valli in <em>‘Madam Rides the Bus’</em> and Amanda! in the poem <em>‘Amanda!’</em> desire freedom, but their ideas and experiences of freedom are different. Compare how Valli and Amanda seek freedom and explain what their contrasting experiences reveal about a child’s need for independence and personal space. Support your answer with suitable references from both texts.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Valli and Amanda both desire freedom, but seek it differently. Eight-year-old Valli turns her wish into action. She listens carefully to passengers, saves sixty paise, plans the timing and rides to town alone, behaving confidently and resisting temptations such as the fair. Amanda, constantly scolded about her nails, homework and room, cannot act freely. She escapes only in imagination, picturing herself as a mermaid, an orphan and Rapunzel. Valli uses freedom to explore the real world, while Amanda uses fantasy to withdraw from a restrictive one. Their experiences reveal that children need trust and personal space to grow. Freedom accompanied by responsibility builds confidence, whereas constant control can make a child withdrawn and resentful.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">The Ball Poem</span><span class="tag">Dust of Snow</span><span class="tag">Transformation</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Both <em>‘The Ball Poem’</em> by John Berryman and <em>‘Dust of Snow’</em> by Robert Frost present moments that bring about a change in the speaker’s understanding of life. Compare how the two poems show that an ordinary incident can lead to an important emotional or personal transformation.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both poems show that an ordinary incident can change one's understanding of life. In <em>The Ball Poem</em>, a boy watches his ball bounce into the harbour. This small loss shakes him deeply, for the ball is linked with his childhood days. He begins to realise that money can buy another ball but cannot restore what is lost, and that he must learn to accept loss and stand up again. In <em>Dust of Snow</em>, a crow shakes snow from a hemlock tree onto the poet. This simple moment lifts his gloomy mood and saves the rest of a day he had regretted. While the first transformation is painful and leads to maturity, the second is pleasant and brings hope. Both show that small experiences can have a lasting impact.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-5" data-search="set 5 qp5 & ap5">
+        <div class="set-header">
+            <h2>Set 5</h2>
+            <span class="set-sub">Qp5 & Ap5</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">The Proposal</span><span class="tag">Humour</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">In <em>The Proposal</em>, Lomov and Natalya quarrel over trivial matters even though Lomov has come with a serious purpose. Discuss how the play uses humour to expose human weaknesses.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text"><em>The Proposal</em> uses humour and exaggerated quarrels to expose human weaknesses. Lomov arrives intending to propose marriage to Natalya, but instead of expressing his feelings, he begins arguing with her about the ownership of Oxen Meadows and the superiority of their dogs. Natalya is equally argumentative and refuses to let trivial matters go. Their parents also contribute to the comic confusion. The characters reveal how pride, possessiveness and stubbornness can interfere with important matters. Chekhov creates humour by placing serious intentions alongside absurd arguments. The play therefore shows how ordinary human weaknesses can make even a marriage proposal unexpectedly comic.</p>
+                    <ul class="answer-list"><li><strong>Key Value Points:</strong></li><li>Humour through absurd situations</li><li>Quarrels over trivial matters</li><li>Pride and stubbornness</li><li>Possessiveness</li><li>Comic characterisation</li><li>Contrast between marriage proposal and arguments</li></ul>
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">A Letter to God</span><span class="tag">Extrapolative</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Imagine that Lencho later learns that the money he received was collected by the post office employees. Write how he might reflect on faith, kindness and human goodness.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">An acceptable response may present Lencho as initially believing that God alone had helped him. On discovering that the post office employees had collected the money, he could experience surprise and gratitude. He might realise that kindness can come through ordinary human beings and that faith need not be separated from human goodness. His experience could teach him that people may help others without expecting anything in return. He might continue to have faith in God while also developing greater appreciation for the generosity and compassion of people around him.</p>
+                    <ul class="answer-list"><li><strong>Key Value Points:</strong></li><li>Discovery of the source of help</li><li>Surprise / gratitude</li><li>Faith & Human kindness</li><li>Compassion</li><li>Reflection / change in understanding <em>(Note: Logically developed responses should be accepted.)</em></li></ul>
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-6" data-search="set 6 qp6 & ap6">
+        <div class="set-header">
+            <h2>Set 6</h2>
+            <span class="set-sub">Qp6 & Ap6</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">Madam Rides the Bus</span><span class="tag">Maturity</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">During a class discussion on how travel experiences can change a person's understanding of life, a student says, “Valli's bus journey was more than just a trip to the city; it changed the way she looked at life.” How far do you agree with this observation? Analyse how the experiences during Valli's journey contributed to her understanding of life, death and growing up.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Valli’s journey becomes a learning experience rather than merely a bus ride. Her independent decision to travel shows curiosity and growing confidence. The sight of the dead cow on her return journey shocks her and makes her recognise the reality of death. She begins to understand that life is not only about excitement and pleasure but also involves loss and change. Thus, the journey marks an important step towards maturity. It broadens her understanding of the world beyond her village and helps her respond to life with greater awareness.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">A Letter to God</span><span class="tag">Postmaster</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Imagine that the postmaster had decided not to respond to Lencho's letter because he knew that the money could never be enough to replace the lost amount. How might this decision have changed the central message of “A Letter to God”? Analyse the qualities displayed by the postmaster and explain how his actions contribute to the story's message about faith, kindness and human compassion.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">If the postmaster had ignored Lencho’s letter, the story would have lost its important contrast between divine faith and human kindness. The postmaster responds sympathetically even though he cannot fulfil Lencho’s request completely. He collects money from his employees and friends and sends it to Lencho in the name of God. His action demonstrates generosity, empathy and faith in human goodness. It also strengthens the story’s message that compassion can become a source of hope for someone in distress.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-7" data-search="set 7 qp7 & ap7">
+        <div class="set-header">
+            <h2>Set 7</h2>
+            <span class="set-sub">Qp7 & Ap7</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">The Diary of Anne Frank</span><span class="tag">His First Flight</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">‘Consequences and Positive Reinforcements have a great impact in the process of learning and the behavior of the young’. Elucidate with reference to <em>‘The Diary of a Young Girl’</em> and <em>‘Two Stories about Flying - His First Flight’</em>.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Consequences and positive reinforcement greatly shape young people's behaviour. In <em>His First Flight</em>, the seagull's refusal to fly has a consequence: his parents leave him alone and hungry on the ledge. His mother then uses a piece of fish as an incentive, and hunger makes him dive for it. Once he flies, his family praises him, flies around him and offers him food, which strengthens his confidence. In Anne Frank's diary, Mr Keesing punishes her talkativeness with essays. Anne answers with clever arguments and a humorous poem. Instead of being offended, he enjoys the joke, reads it to the class and allows her to talk. Thus, firmness combined with encouragement and understanding brings positive change in the young.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">A Tiger in the Zoo</span><span class="tag">The Trees</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Compare and contrast the theme of artificial confinement imposed by humans on nature as presented in the poems, <em>‘A Tiger in the Zoo’</em> and <em>‘The Trees’</em>.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both poems criticise the way humans confine nature. In <em>A Tiger in the Zoo</em>, Leslie Norris shows a tiger locked in a concrete cell for people to watch. Its natural home of long grass and water holes is reduced to a few steps of a cage, where it stalks in quiet rage and stares at the stars. In <em>The Trees</em>, Adrienne Rich shows trees kept indoors, cut off from the forest where birds, insects and sunlight need them. However, their responses differ. The tiger remains helpless behind bars, while the trees struggle with roots, leaves and branches and move out into the night. Thus, the first poem is sad and sympathetic, whereas the second is energetic and hopeful about nature's power to free itself.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-8" data-search="set 8 & 9 qp8 / qp9 & ap9">
+        <div class="set-header">
+            <h2>Set 8 & 9</h2>
+            <span class="set-sub">Qp8 / Qp9 & Ap9</span>
+        </div>
+        <div class="set-note">ℹ️ In the uploaded documents, Qp8 and Qp9 share the exact same question paper content and correspond to Ap9.</div>
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">Nelson Mandela</span><span class="tag">The Diary of Anne Frank</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Both Nelson Mandela and Anne Frank were forced into isolation—one within the cold walls of a dark prison for decades, and the other within a cramped secret annex for years. Despite their severe confinement, how do their writings prove that human thoughts and the desire for freedom cannot be imprisoned? Analyse their resilience and optimism in 100–150 words.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Nelson Mandela and Anne Frank both prove that physical prison walls cannot break the freedom of human thought. Mandela spent nearly thirty years in prison, yet he used that time to turn his isolation into a powerful struggle against apartheid. He looked at his confinement not as a defeat, but as a stored-up energy to build a democratic and free society.<br><br>Similarly, thirteen-year-old Anne Frank was trapped inside a hidden annex to escape Nazi persecution. Instead of giving in to despair, she used her diary, Kitty, as a personal outlet to express her deep thoughts and dreams for a better world.<br><br>Both individuals showed incredible resilience. Mandela looked at the guards to find a glimmer of humanity, famously stating that man's goodness is a flame that can be hidden but never put out. Anne mirrored this deep optimism by writing that despite everything, she still believed people are truly good at heart. Ultimately, their shared journeys prove that while bodies can be locked away, a person's inner spirit and love for freedom remain completely un-shattered.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">The Ball Poem</span><span class="tag">The Trees</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text"><em>The Ball Poem</em> and <em>The Trees</em> deal with the theme of "breaking away and moving forward," whether it is a young boy letting go of his childhood or trees breaking free from an indoor greenhouse to reach the forest. Compare how both poems use these different losses or departures to teach a vital lesson about growth and independence.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both poems show that moving forward often involves leaving something behind. In <em>The Ball Poem</em>, a young boy grieves as his ball bounces into the harbour. With it, he seems to lose a part of his childhood. The poet does not offer to buy another ball, because the boy must learn for himself that possessions can be lost and that he has to stand up after such losses. This is the beginning of maturity and emotional independence. In <em>The Trees</em>, the trees confined indoors strain their roots, leaves and branches until they break out and move towards the empty forest. Their departure is a bold step to reclaim their natural freedom. Thus, growth may be painful, but it leads to strength and independence.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-9" data-search="set 10 qp10 & ap10">
+        <div class="set-header">
+            <h2>Set 10</h2>
+            <span class="set-sub">Qp10 & Ap10</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">The Ball Poem</span><span class="tag">The Trees</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text"><em>‘The Ball Poem’</em> and <em>‘The Trees’</em> present different responses to change or loss. Compare how the poets use a small, concrete event or image to suggest a larger truth.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both <em>‘The Ball Poem’</em> and <em>‘The Trees’</em> use a small, concrete event or image to suggest a larger truth about change and freedom. In <em>‘The Ball Poem’</em>, the boy’s loss of the ball becomes an early lesson in the permanence of loss and the need to learn to stand up after losing something valuable. The ordinary ball therefore becomes a symbol of the larger losses that are part of growing up. In <em>‘The Trees’</em>, the movement of the trees out of the house represents nature’s suppressed life breaking free from human confinement. The physical movement of roots, leaves and branches suggests the larger truth that nature seeks freedom and cannot remain permanently imprisoned.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">Madam Rides the Bus</span><span class="tag">The Proposal</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">How do Valli in <em>‘Madam Rides the Bus’</em> and Lomov in <em>‘The Proposal’</em> reveal their personalities through their approach to important decisions? Compare Valli’s self-confidence and planning with Lomov’s behaviour during his visit to Chubukov’s house.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Valli and Lomov reveal their personalities through the way they approach important decisions, but their behaviour is markedly different. Valli carefully observes the bus journey, calculates the fare and timing, saves money and plans her trip without depending on others. Her confidence is supported by preparation and self-control. Lomov, however, visits Chubukov with the intention of proposing to Natalya but becomes anxious and repeatedly loses sight of the purpose of his visit. He is easily provoked into arguments about Oxen Meadows and the dogs. Thus, Valli’s decision-making reflects curiosity, independence and planning, whereas Lomov’s reveals nervousness, impulsiveness and emotional instability.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-10" data-search="set 11 qp11 & ap11">
+        <div class="set-header">
+            <h2>Set 11</h2>
+            <span class="set-sub">Qp11 & Ap11</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">His First Flight</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">“Necessity is the mother of invention”. Prove this statement with reference to the story <em>“His First Flight”</em>, detailing how the young seagull’s family used starvation as a tool to compel him to fly.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">The saying that necessity is the mother of invention, meaning that need drives us to find a way, is well proved by the young seagull. He was afraid to fly, believing that his wings would not support him. His parents coaxed, scolded and threatened him, and finally left him on the ledge without food for twenty-four hours. Desperately hungry, he watched his family feed and ignored his fear only when his mother flew near him with a piece of fish. She halted just out of reach. Maddened by hunger, he dived at it and fell into space. Terrified for a moment, he soon felt his wings spread and flap. Thus, necessity made him discover an ability that he already possessed.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">The Tale of Custard the Dragon</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Belinda and her pets prided themselves on their bravery, but it was Custard who saved them in the end. Describe how the characters behaved before and after the Pirate’s entry.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Before the Pirate arrived, Belinda and her pets took great pride in their courage. Belinda was as brave as a barrel full of bears, while Ink and Blink could chase lions, and Mustard could face a tiger. Custard, though he had sharp teeth, spikes and scales, always cried for a nice safe cage, so they laughed at him. When the armed Pirate suddenly appeared, everything changed. Belinda cried for help, and Mustard, Ink and Blink fled or hid in fear. Only Custard attacked boldly, snorting like an engine, and gobbled up the Pirate. Afterwards, the others again boasted that they would have been braver, and Custard humbly agreed. The poem shows that true courage appears in action, not in boasting.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-11" data-search="set 12 qp12 & ap12">
+        <div class="set-header">
+            <h2>Set 12</h2>
+            <span class="set-sub">Qp12 & Ap12</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">Amanda!</span><span class="tag">The Trees</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Amanda seeks freedom through imagination, while the trees actively break free from confinement. Analyse what this contrast reveals about the desire for independence and self-expression.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">In <em>Amanda!</em> and <em>The Trees</em>, both Amanda and the trees express a deep desire for freedom, although their situations are different. Amanda feels restricted by constant instructions and criticism. Since she cannot physically escape, she uses imagination to create an independent world where she can be a mermaid, an orphan or Rapunzel. Her imagination becomes a form of emotional freedom and self-expression. In contrast, the trees in <em>The Trees</em> physically struggle to escape the confined house and return to the natural world. Their movement symbolises liberation from restriction. Thus, both works suggest that freedom is a fundamental need. While Amanda seeks psychological freedom through imagination, the trees seek physical freedom through movement, showing the universal desire to live independently and express oneself.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">The Ball Poem</span><span class="tag">Madam Rides the Bus</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">The boy in <em>‘The Ball Poem’</em> loses his ball and Valli in <em>‘Madam Rides the Bus’</em> encounters the death of a cow. What lesson did the two characters learn from their experience?</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">The boy in <em>The Ball Poem</em> and Valli in <em>Madam Rides the Bus</em> both experience events that introduce them to difficult realities of life. The boy learns about loss when he loses his ball and gradually understands that possessions cannot always be recovered. He begins learning the painful lesson of accepting loss and becoming emotionally mature. Valli’s experience is different but equally significant. During her bus journey, she sees the dead cow that she had earlier seen running joyfully. This shocks her and makes her confront the reality of death. Both experiences mark a movement from innocence towards maturity. The boy learns to accept loss, while Valli learns that life contains both happiness and sadness, and that death is an unavoidable part of existence.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-12" data-search="set 13 qp13 & ap13">
+        <div class="set-header">
+            <h2>Set 13</h2>
+            <span class="set-sub">Qp13 & Ap13</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">A Letter to God</span><span class="tag">The Sermon at Benares</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Both Lencho in <em>A Letter to God</em> and Kisa Gotami in <em>The Sermon at Benares</em> face overwhelming personal grief and loss. However, their comprehension of human vulnerability and divine will stands in sharp contrast. Compare and contrast how the two protagonists respond to their tragedy and what their reactions reveal about their spiritual maturity.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Lencho and Kisa Gotami both suffer a painful loss, but respond very differently. When hail destroys his crop, Lencho turns to God with complete faith and writes a letter asking for a hundred pesos. His faith is firm but simple and literal. When he receives only seventy, he does not doubt God; instead, he calls the post office employees a bunch of crooks. Kisa Gotami, overwhelmed by her son's death, goes from house to house seeking medicine. The Buddha asks her for mustard seeds from a home untouched by death. Her search teaches her that death is common to all. Lencho remains innocent and unchanged, whereas Kisa Gotami rises above selfish grief to wisdom and acceptance, showing greater spiritual maturity.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">A Tiger in the Zoo</span><span class="tag">The Trees</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">In <em>A Tiger in the Zoo</em> and <em>The Trees</em>, both poets portray entities that are unnaturally contained by human civilization yearning to reclaim their rightful ecological space. Analyse how Adrienne Rich and Leslie Norris employ the theme of confinement versus liberation to critique human domination over the natural world.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both poets criticise human control over nature. Leslie Norris presents a tiger confined in a concrete cell. Instead of lurking in long grass or hunting near a water hole, it paces a few steps in quiet rage while visitors stare at it. The contrast between the cage and the forest shows how captivity suppresses natural instincts. Adrienne Rich presents trees confined indoors, while the forest outside is empty. Their roots work to free themselves, leaves strain towards the glass and branches push outwards until they move into the night. The tiger's longing remains unfulfilled, but the trees actively reclaim their space. Together, the poems suggest that nature does not exist for human use or display and that its freedom must be respected.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-13" data-search="set 14 qp14 & ap14">
+        <div class="set-header">
+            <h2>Set 14</h2>
+            <span class="set-sub">Qp14 & Ap14</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">Glimpses of India</span><span class="tag">Coorg</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">No doubt Beauty bewitches all. “A thing of beauty is a joy forever” Validate the above statement in the light of the chapter <em>“Glimpses of India”</em> with reference to <em>“Coorg”</em>.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Coorg proves that a thing of beauty is a joy forever. Lying midway between Mysore and Mangalore, this land of rolling hills seems like a piece of heaven. Its evergreen rainforests, coffee plantations, spices and refreshing climate delight every visitor. The river Kaveri gets its water from these hills and forests. Kingfishers, squirrels, langurs and elephants add to its charm. Adventure lovers enjoy river rafting, canoeing, rock climbing and mountain biking, while the Brahmagiri hills offer a panoramic view of the misty landscape. The nearby Buddhist settlement at Bylakuppe adds cultural richness. The proud and hospitable people of Coorg make the visit even more memorable. Such natural beauty remains in one's memory and gives lasting joy.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">His First Flight</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Constant encouragement and support from our family help us overcome the inhibitions and emerge victoriously, substantiate with reference to the story the Seagull’s first flight.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Family support helps us overcome our inhibitions and succeed. The young seagull was afraid to fly, though his brothers and sister had already done so. His parents repeatedly called him, encouraged him and even scolded him. When this failed, they left him hungry on the ledge. This was not cruelty but a loving strategy to make him try. His mother then flew near him with a piece of fish, and he dived at it. As he fell, he heard the swoop of his mother's wings, and soon his own wings began to work. His whole family flew around him, praising him and offering him food. Their patience, firmness and joy helped him conquer fear and become confident and independent.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-14" data-search="set 15 qp15 & ap15">
+        <div class="set-header">
+            <h2>Set 15</h2>
+            <span class="set-sub">Qp15 & Ap15</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">Nelson Mandela</span><span class="tag">The Sermon at Benares</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Both <em>Nelson Mandela: Long Walk to Freedom</em> and <em>The Sermon at Benares</em> explore profound realisations about human suffering, resilience, and liberation. Compare how Mandela's vision of freedom for his people aligns with Kisa Gotami's realisation about the universal nature of mortality and grief.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both Nelson Mandela and the story of Kisa Gotami explore deep insights into suffering and liberation. Mandela realizes that true freedom is not merely casting off one's own chains, but living in a way that respects and enhances the freedom of others, recognizing that the oppressor is as much a prisoner of hatred as the oppressed. Similarly, Kisa Gotami undergoes a profound spiritual awakening when she wanders door-to-door looking for mustard seeds from a house untouched by death. She realizes that death is the universal leveller of all humankind and that grief can only be overcome through acceptance. Both texts emphasize that individual liberation and inner peace stem from understanding collective human empathy and universal truths.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">The Tale of Custard the Dragon</span><span class="tag">The Midnight Visitor</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Custard the Dragon in <em>The Tale of Custard the Dragon</em> is initially mocked as a coward, yet proves his mettle when real danger arrives. Discuss how external appearances often deceive, citing examples from the poem as well as <em>The Midnight Visitor</em>.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both <em>The Tale of Custard the Dragon</em> and <em>The Midnight Visitor</em> emphasize that true courage and capability have little to do with outward bravado. In the poem, Belinda and her pets boast of their fierce bravery (Ink, Blink, and Mustard comparing themselves to lions and tigers), while Custard is constantly crying for a nice safe cage and mocked as a coward. Yet, when a heavily armed pirate breaks in, the braggarts flee in terror, and only Custard bravely confronts and devours the pirate. Similarly, in <em>The Midnight Visitor</em>, Ausable looks nothing like a sleek, dangerous secret agent—he is fat and sluggish. Yet, his sharp intellect completely outsmarts the armed intruder Max. Both pieces prove that quiet competence and inner strength matter far more than flashy appearances.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-15" data-search="set 16 qp16 & ap16">
+        <div class="set-header">
+            <h2>Set 16</h2>
+            <span class="set-sub">Qp16 & Ap16</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">His First Flight</span><span class="tag">Madam Rides the Bus</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Both the young seagull in <em>‘His First Flight’</em> and Valli in <em>‘Madam Rides the Bus’</em> take a significant step towards independence. Compare and contrast the catalysts that push them to overcome their fears and the outcomes of their journeys.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both the seagull and Valli take a bold step towards independence, but for different reasons. The seagull is held back by fear that his wings will fail him. Hunger and his mother's clever trick with a piece of fish push him off the ledge. His flight is sudden and instinctive. Valli is driven by curiosity about the world beyond her village. She plans carefully, gathers information, saves money and travels alone with confidence. The seagull's journey ends in triumph as he flies and floats with his family. Valli enjoys her ride, but the sight of the dead cow teaches her a sobering truth about life and death. Thus, the seagull gains self-confidence, while Valli gains confidence and maturity.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">Dust of Snow</span><span class="tag">Fire and Ice</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">The poems <em>‘Dust of Snow’</em> and <em>‘Fire and Ice’</em> both deal with human emotions and their impact. How do the two poems present contrasting yet complementary views on the power of small moments and intense feelings?</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both poems by Robert Frost show the power of emotions, though in contrasting ways. In <em>Dust of Snow</em>, a crow shakes snow from a hemlock tree onto the poet. This tiny incident changes his gloomy mood and saves part of a day he had regretted. It shows that a small moment can heal and bring hope. In <em>Fire and Ice</em>, the poet considers how the world might end. Fire stands for desire, greed and passion, while ice stands for hatred, coldness and indifference. Either is strong enough to destroy the world. Thus, one poem presents a gentle positive change and the other warns of destruction. Together, they suggest that our feelings deeply affect life, so we should welcome joy and control harmful emotions.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-16" data-search="set 17 qp17 & ap17">
+        <div class="set-header">
+            <h2>Set 17</h2>
+            <span class="set-sub">Qp17 & Ap17</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">The Trees</span><span class="tag">A Tiger in the Zoo</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">How do <em>The Trees</em> and <em>A Tiger in the Zoo</em> explore the theme of freedom versus captivity through symbolism and imagery? Discuss how the trees and the tiger represent confinement and their longing for liberation.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Organisation/Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both poems explore freedom and captivity through vivid symbols and images. In <em>The Trees</em>, the trees stand for nature, and also for people struggling against restrictions. The images of roots working to free themselves, leaves straining towards the glass and stiff twigs trying to get out convey a determined struggle. Finally, they move towards the forest, suggesting liberation. In <em>A Tiger in the Zoo</em>, the caged tiger symbolises lost freedom and suppressed power. His vivid stripes, velvet paws and quiet rage contrast with the narrow concrete cell. The poet imagines him in the jungle, hunting freely, but in reality he can only stare at the stars. Both poems show that captivity is unnatural and every living being longs to be free.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">For Anne Gregory</span><span class="tag">The Sermon at Benares</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Both <em>For Anne Gregory</em> and <em>The Sermon at Benares</em> explore the idea that external beauty and physical existence are temporary. Examine how the two texts convey the message that outward appearances and worldly attachments are fleeting.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Organisation/Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both texts suggest that physical beauty and worldly attachments are temporary. In <em>For Anne Gregory</em>, a young man says that men are attracted by Anne's yellow hair rather than by her true self. Anne replies that she can dye it brown, black or carrot, which shows how changeable outward appearance is. The speaker concludes that only God could love her for herself alone. In <em>The Sermon at Benares</em>, the Buddha teaches that all who are born must die, just as ripe fruit must fall and earthen vessels break. Through her search for mustard seeds, Kisa Gotami realises that her attachment and grief cannot defeat death. Both texts encourage us to look beyond the temporary and value deeper truth and acceptance.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-17" data-search="set 18 qp18 & ap18">
+        <div class="set-header">
+            <h2>Set 18</h2>
+            <span class="set-sub">Qp18 & Ap18</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">The Sermon at Benares</span><span class="tag">The Ball Poem</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text"><em>'The Sermon at Benares'</em> and <em>'The Ball Poem'</em> both deal with loss, but they approach it at different stages of emotional development. Compare how the two texts present learning through loss.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both texts explore the universal theme of loss and how it acts as a profound learning curve. In <em>The Sermon at Benares</em>, Kisa Gotami undergoes immense grief over her child's death until the Buddha helps her realize that death is common to all mortals, leading to spiritual acceptance. Similarly, in <em>The Ball Poem</em>, a young boy loses his ball and experiences his first grief, learning the epistemology of loss that possessions are transient and one must learn to stand up and move on. While Kisa Gotami learns through mature realization and sorrow, the boy learns an early, poignant lesson in resilience.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">His First Flight</span><span class="tag">The Black Aeroplane</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">If both the young seagull and the pilot of the Dakota had chosen to stay in their comfort zones—remaining on the ledge or turning back from the storm clouds—what would have been the ultimate cost of their inaction?</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Inaction would have cost both characters dearly. If the young seagull had remained on the ledge, he would have stayed hungry, weak and dependent. He would never have discovered that his wings could support him, or known the joy of flying and floating with his family. If the pilot had turned back to Paris, he would have been safe from the storm, but he would have missed the English breakfast and holiday with his family that he longed for. He would also never have had his mysterious experience with the black aeroplane. However, his case shows that leaving safety can be dangerous too. The seagull's risk was necessary for survival, while the pilot's called for more careful judgement.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-18" data-search="set 19 qp19 & ap19">
+        <div class="set-header">
+            <h2>Set 19</h2>
+            <span class="set-sub">Qp19 & Ap19</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">Two Stories About Flying</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Motivation plays an important role in taking risks in life and in succeeding. Do you agree? Discuss with reference to the pilot of the old Dakota and the young seagull? <em>(Two Stories About Flying)</em></p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 (Organisation – 1 & Interpretation – 1) | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Yes, motivation plays a vital role in taking risks and succeeding. The pilot of the old Dakota was eager to reach England and enjoy breakfast with his family. This strong desire made him take the risk of flying into the black storm clouds. Though his compass and radio failed, he followed the guiding aeroplane and landed safely. However, his experience also shows that eagerness without caution can be dangerous. The young seagull, on the other hand, was too afraid to fly. Hunger and his mother's clever use of a piece of fish motivated him to dive from the ledge. He then discovered that he could fly. Thus, motivation gives us the courage to overcome fear and attempt what seems impossible.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">The Ball Poem</span><span class="tag">Nelson Mandela</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">In <em>“The Ball Poem,”</em> Berryman explores the themes of loss, growing up and transformation. Mandela also experienced loss of freedom and suffering along with his countrymen during his growing years on the basis of his race and colour. Compare and contrast the commonality of themes in both the texts. <em>(The Ball Poem and Nelson Mandela – Long Walk to Freedom)</em></p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 (Organisation – 1 & Interpretation – 1) | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both texts show that loss and suffering can lead to growth. In <em>The Ball Poem</em>, a boy loses his ball in the harbour and experiences deep grief. He learns that lost things cannot always be replaced and that he must stand up again. Mandela's loss was far greater. As he grew up, he realised that his boyhood freedom was an illusion and that apartheid denied him and his people dignity and opportunity because of their colour. This suffering made him join the struggle for liberation. The boy's loss is personal and material, while Mandela's is political and shared by a whole community. Yet both experiences bring understanding, resilience and maturity, showing that hardship can transform an individual.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+    <section class="set-section" id="set-19" data-search="set 20 qp20 & ap20">
+        <div class="set-header">
+            <h2>Set 20</h2>
+            <span class="set-sub">Qp20 & Ap20</span>
+        </div>
+        
+        <div class="cards-grid">
+            
+        <article class="qa-card accent-a">
+            <div class="qa-header">
+                <span class="q-badge">Q10. A</span>
+                <div class="tags"><span class="tag">A Letter to God</span><span class="tag">The Sermon at Benares</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Compare how Lencho (<em>A Letter to God</em>) uses absolute faith in God to handle sudden ruin, while Kisa Gotami (<em>The Sermon at Benares</em>) moves from raw grief to spiritual awakening by accepting the universal truth of mortality.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Lencho and Kisa Gotami deal with sudden misfortune in different ways. A hailstorm destroys Lencho's entire corn crop, leaving his family facing hunger. Instead of giving up, he places complete faith in God and writes to Him, asking for a hundred pesos to sow his field again and survive until the next harvest. His faith remains unshaken even when he receives less, and he blames the post office employees. Kisa Gotami, broken by her only son's death, goes from house to house seeking medicine to cure him. The Buddha sends her to collect mustard seeds from a home untouched by death. Finding none, she understands that death is universal. Lencho relies on divine help, while Kisa Gotami finds peace through acceptance.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        <article class="qa-card accent-b">
+            <div class="qa-header">
+                <span class="q-badge">Q10. B</span>
+                <div class="tags"><span class="tag">His First Flight</span><span class="tag">The Ball Poem</span></div>
+            </div>
+            <div class="question-block">
+                <div class="block-label">Question</div>
+                <p class="question-text">Analyse the psychological turning points in <em>His First Flight</em> and <em>The Ball Poem</em>, explaining how overcoming paralysing terror and experiencing profound loss help individuals grow resilient and mature.</p>
+            </div>
+            <div class="answer-wrapper">
+                <button class="toggle-btn" onclick="toggleAnswer(this)">
+                    <span class="btn-text">Hide Expected Answer</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="answer-content open">
+                    <div class="dist-badge">🎯 Content – 3 | Expression – 2 | Accuracy – 1</div>
+                    <div class="block-label ans-label">Expected Answer (Marking Scheme)</div>
+                    <p class="answer-text">Both works show a turning point that leads to maturity. The young seagull is paralysed by the fear that his wings will not support him. His turning point comes when, maddened by hunger, he dives at the fish in his mother's beak. After a moment of terror, his wings spread, and he soon flies, swims on the sea and gains confidence. In <em>The Ball Poem</em>, the turning point is the loss of the ball in the harbour. The boy stands rigid with grief as he faces the fact that some things cannot be recovered. He begins to learn how to accept loss and stand up again. Thus, facing fear and bearing loss, though painful, make individuals stronger, more resilient and more mature.</p>
+                    
+                </div>
+            </div>
+        </article>
+        
+        </div>
+    </section>
+    
+  <div class="empty-state" id="emptyState">No matching questions found. Try another keyword!</div>
+</main>
+
+<footer>
+  Class X English (184) • Section C – Q10 Compilation (Sets 1–20) • Designed for Focused Student Revision
+</footer>
+
+<script>
+  function toggleAnswer(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.toggle('open');
+    btn.querySelector('.btn-text').textContent = isOpen ? 'Hide Expected Answer' : 'Show Expected Answer';
+    btn.querySelector('.chevron').textContent = isOpen ? '▾' : '▸';
+  }
+
+  function setAllAnswers(open) {
+    document.querySelectorAll('.answer-content').forEach(el => {
+      el.classList.toggle('open', open);
+    });
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.querySelector('.btn-text').textContent = open ? 'Hide Expected Answer' : 'Show Expected Answer';
+      btn.querySelector('.chevron').textContent = open ? '▾' : '▸';
+    });
+  }
+
+  function filterCards() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const sections = document.querySelectorAll('.set-section');
+    let visibleCount = 0;
+
+    sections.forEach(sec => {
+      const setMeta = sec.getAttribute('data-search') || '';
+      const cards = sec.querySelectorAll('.qa-card');
+      let secHasMatch = false;
+
+      cards.forEach(card => {
+        const text = (card.innerText + ' ' + setMeta).toLowerCase();
+        const match = !query || text.includes(query);
+        card.style.display = match ? '' : 'none';
+        if (match) {
+          secHasMatch = true;
+          visibleCount++;
+        }
+      });
+
+      sec.style.display = secHasMatch ? '' : 'none';
+    });
+
+    document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+</script>
+</body>
+</html>
