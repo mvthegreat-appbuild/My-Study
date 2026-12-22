@@ -1,0 +1,1074 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBSE Class 10 SST — 3-Mark Study Material (QP1–QP20)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .answer-panel { display: block !important; }
+      .qa-card { break-inside: avoid; box-shadow: none !important; border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <!-- Top Header & Controls (scrollable so it does not freeze vertical space) -->
+  <header class="border-b border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900 no-print">
+    <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h1 class="text-lg font-bold tracking-tight sm:text-xl">
+            CBSE Class 10 SST — 3-Mark Study Material
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+            Section-wise Short Answer Questions &amp; Marking Scheme Answers (QP1–QP20)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="toggleAllBtn"
+            type="button"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          >
+            Hide All Answers
+          </button>
+          <button
+            id="printBtn"
+            type="button"
+            class="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-indigo-500"
+          >
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Search + QP Filter -->
+      <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div class="sm:col-span-2">
+          <label for="searchInput" class="sr-only">Search questions or answers</label>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search keywords (e.g., Zollverein, SHG, Satyagraha, GDP, Map)..."
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
+          />
+        </div>
+        <div>
+          <label for="qpSelect" class="sr-only">Filter by Question Paper</label>
+          <select
+            id="qpSelect"
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
+          >
+            <option value="ALL">All Question Papers (QP1–QP20)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Section Tabs -->
+      <nav aria-label="Sections" class="mt-3 flex gap-2 overflow-x-auto pb-1">
+        <button data-section="ALL" class="sec-tab rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap">
+          All Sections
+        </button>
+        <button data-section="A" class="sec-tab rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 whitespace-nowrap">
+          Section A – History
+        </button>
+        <button data-section="B" class="sec-tab rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 whitespace-nowrap">
+          Section B – Geography
+        </button>
+        <button data-section="C" class="sec-tab rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 whitespace-nowrap">
+          Section C – Political Science
+        </button>
+        <button data-section="D" class="sec-tab rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 whitespace-nowrap">
+          Section D – Economics
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    <div id="statusBar" class="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span id="resultCount">Loading study cards...</span>
+      <button id="resetFiltersBtn" type="button" class="font-medium text-indigo-600 hover:underline dark:text-indigo-400 no-print">
+        Reset filters
+      </button>
+    </div>
+
+    <div id="contentContainer" class="space-y-8"></div>
+
+    <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
+      <p class="text-sm font-medium text-slate-700 dark:text-slate-200">No matching questions found.</p>
+      <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Try clearing your search query or switching sections.</p>
+    </div>
+  </main>
+
+  <script>
+    // Structured study data derived from CBSE Class 10 SST QP1–QP20 (3-Mark Short Answer & Map items)
+    const STUDY_DATA = {
+      A: {
+        title: "Section A – History",
+        badge: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+        items: [
+          {
+            qp: "QP1",
+            qNo: "Q. 6",
+            question: "Suppose you are a student participating in the Civil Disobedience Movement in 1930. Explain why breaking the salt law became an effective way of challenging British rule and mobilising people. OR Explain how Gandhi's Salt March became a powerful symbol of resistance.",
+            mainAns: [
+              "Salt was an essential food item consumed by both the rich and the poor.",
+              "The British government's tax on salt and their monopoly over its production were seen as deeply oppressive.",
+              "Breaking this law served as a unifying, non-violent symbol of defiance that mobilised all classes of society against British policies."
+            ],
+            orAns: [
+              "Gandhi's 240-mile march from Sabarmati to Dandi demonstrated peaceful yet powerful public defiance.",
+              "By boiling seawater to make salt, Gandhi publicly challenged British authority, inspiring thousands to break colonial laws.",
+              "It successfully transformed the abstract concept of 'Swaraj' into a tangible, nationwide mass movement involving women and ordinary citizens."
+            ]
+          },
+          {
+            qp: "QP2",
+            qNo: "Q. 6",
+            question: "Explain the main provisions of the Treaty of Vienna of 1815.",
+            mainAns: [
+              "The Bourbon monarchy was restored in France.",
+              "France lost the territories it had annexed under Napoleon, and a series of states were set up on France's borders to prevent future French expansion.",
+              "The German Confederation of 39 states was left intact, and conservative monarchies were restored to maintain the old order in Europe."
+            ]
+          },
+          {
+            qp: "QP3",
+            qNo: "Q. 6.A / 6.B",
+            question: "Describe the process of German unification under Otto von Bismarck. OR Describe the impact of French Revolution on the spread of nationalism in Europe.",
+            mainAns: [
+              "Otto von Bismarck, the Chief Minister of Prussia, was the architect of German unification, following the policy of 'blood and iron' using the Prussian army and diplomacy.",
+              "Prussia fought three wars over seven years – against Denmark (1864), Austria (1866, excluding Austria from German affairs), and France (1870–71).",
+              "The German states were united under Prussian leadership, and in January 1871 William I was proclaimed German Emperor at the Palace of Versailles, establishing a German Empire."
+            ],
+            orAns: [
+              "The French Revolution introduced the ideas of liberty, equality and fraternity and transferred sovereignty from the monarchy to the citizens.",
+              "It promoted a common collective identity through the tricolour flag, renaming the Estates General as the National Assembly, new hymns, oaths, martyrs, a centralised administrative system, uniform laws, and abolition of internal customs duties.",
+              "Napoleon introduced the Napoleonic Code, which established equality before law and abolished privileges based on birth."
+            ]
+          },
+          {
+            qp: "QP4",
+            qNo: "Q. 6",
+            question: "What were the major changes introduced by Napoleon in France through the Civil Code of 1804? OR Why was Otto von Bismarck called the chief architect of German unification?",
+            mainAns: [
+              "Abolished privileges based on birth.",
+              "Established equality before law.",
+              "Secured right to property."
+            ],
+            orAns: [
+              "Played an important role in the German unification and carried out the process for the King of Prussia.",
+              "Fought three successful wars against Denmark, France and Austria in seven years.",
+              "Completed the German unification by 1871."
+            ]
+          },
+          {
+            qp: "QP5",
+            qNo: "Q. 6.A / 6.B",
+            question: "'Nationalism and economic integration developed together in Germany.' Justify. OR How did language and folk traditions help the Polish people preserve their national identity?",
+            mainAns: [
+              "German states were economically fragmented by internal tariff barriers, and the Zollverein abolished many tariff barriers among them.",
+              "It created a common market and encouraged trade and economic cooperation.",
+              "Economic integration strengthened the feeling of belonging to one nation and helped create conditions favourable to political unification."
+            ],
+            orAns: [
+              "Polish language preserved a common cultural identity, and folk songs, dances, customs, and traditions kept national culture alive.",
+              "Literature and poetry celebrated Polish history and national heroes.",
+              "Cultural practices united people despite political domination and helped preserve the desire for national independence."
+            ]
+          },
+          {
+            qp: "QP6",
+            qNo: "Q. 6.A / 6.B",
+            question: "Analyse three ways the First World War affected ordinary Indians. OR How did reinterpreting Indian history help develop nationalism?",
+            mainAns: [
+              "Defence expenditure increased, leading to higher taxes and customs duties.",
+              "Prices of essential goods increased sharply, causing economic hardship.",
+              "Villagers were forced to contribute soldiers and supplies, while crop failures and shortages added to their difficulties."
+            ],
+            orAns: [
+              "Nationalists highlighted India's ancient achievements and cultural heritage.",
+              "This helped create pride in India's past.",
+              "It encouraged people to believe that Indians shared a common historical and cultural identity."
+            ]
+          },
+          {
+            qp: "QP7",
+            qNo: "Q. 6",
+            question: "How did Romantic artists and writers highlighting common culture, traditions, and language help in nation-building in Europe?",
+            mainAns: [
+              "Role of Romanticism and Art: Romantic artists and poets criticised the exclusive glorification of science and reason, focusing instead on emotions, intuition, and mystical feelings to create a sense of a shared collective heritage.",
+              "Folk Culture and Music: Johann Gottfried Herder claimed true German culture was found among common people (Das Volk); composers like Karol Kurpiński celebrated national struggles through operas and dances (polonaise and mazurka).",
+              "Language as a Unifying Force: Vernacular and national languages carried nationalist messages (e.g., Polish in church gatherings against Russian domination), fostering common memory."
+            ]
+          },
+          {
+            qp: "QP8",
+            qNo: "Q. 6",
+            question: "Analyse how the Balkan region became a major source of nationalist tension in Europe leading up to 1914.",
+            mainAns: [
+              "Ethnic and nationalist identities (Slavic populations) sought independence from the declining Ottoman Empire.",
+              "Intense rivalries emerged among Balkan states over territorial expansion.",
+              "Great European powers (Russia, Germany, England, Austria-Hungary) competed for strategic control, leading to WWI."
+            ]
+          },
+          {
+            qp: "QP9",
+            qNo: "Q. 6",
+            question: "What were the three key changes Mr. Kahn experienced across Germany, the Dutch Republic, and Italy due to the Napoleonic Code of 1804?",
+            mainAns: [
+              "He was able to operate his entire business in one currency because all locations used the same currency.",
+              "He was able to carry his commodities and capital easily from one location to another due to improvement in transportation.",
+              "He was able to employ standardised weights and measurements across many places, and he was no longer required to pay taxes to any aristocrat."
+            ]
+          },
+          {
+            qp: "QP10",
+            qNo: "Q. 6",
+            question: "Evaluate the unification of Italy through revolutionary ideas, diplomacy, and military action. OR Assess the role of Prussia in German unification.",
+            mainAns: [
+              "Revolutionary ideas of Giuseppe Mazzini.",
+              "Role of Cavour and alliance with France.",
+              "Military action by Garibaldi."
+            ],
+            orAns: [
+              "The unification movement under the leadership of Otto von Bismarck.",
+              "Wars against Denmark, Austria, and France.",
+              "Formation of the German Empire under Prussia."
+            ]
+          },
+          {
+            qp: "QP11",
+            qNo: "Q. 6.A / 6.B",
+            question: "Explain how Romanticism contributed to nationalism in Europe. OR Describe historical factors behind nationalist tensions in the Balkans.",
+            mainAns: [
+              "Romanticism was a cultural movement that promoted folk songs, folk poetry, music, and stories through artists and poets.",
+              "Nationalists used language, music, and folk traditions to keep national feelings alive under foreign rule."
+            ],
+            orAns: [
+              "The Balkans were ruled by the Ottoman Empire, which had weakened, prompting groups to fight for independence.",
+              "The spread of romantic nationalism encouraged Balkan peoples to revive their cultural identities and fight for self-rule.",
+              "Russia, Austria-Hungary, and Germany competed for influence in the Balkans, using nationalist movements to their advantage, which helped initiate World War I."
+            ]
+          },
+          {
+            qp: "QP12",
+            qNo: "Q. 6",
+            question: "Explain any three effects of the Non-Cooperation movement on Indian society.",
+            mainAns: [
+              "Boycott of British institutions.",
+              "Promotion of Swadeshi products.",
+              "Mass participation of Indians such as peasants, workers, students, traders, and women in the movement."
+            ]
+          },
+          {
+            qp: "QP13",
+            qNo: "Q. 6.A / 6.B",
+            question: "Nationalism in India through cultural processes. OR Different social groups' interpretations of Swaraj in Non-Cooperation. (Note: AP13 marking scheme diverges from the question framing.)",
+            mainAns: [
+              "Allegory and symbols: Female figures like Marianne (France) and Germania (Germany) personified nations using symbols such as the red cap, tricolour, cockade, and oak-leaf crown.",
+              "Cultural revival: Note that AP13's marking scheme for Q. 6(A) focuses on European allegories rather than Indian cultural processes."
+            ],
+            orAns: [
+              "Administrative changes: Under the Civil Code of 1804, privileges based on birth were abolished, equality before law was established, and right to property was granted.",
+              "Economic and legal reforms: Note that AP13's marking scheme for Q. 6(B) focuses on Napoleon's reforms rather than Non-Cooperation Movement interpretations of Swaraj."
+            ]
+          },
+          {
+            qp: "QP14",
+            qNo: "Q. 6.A / 6.B",
+            question: "How did the Act of Union (1707) impact Scotland? OR Highlight significant provisions of the Treaty of Vienna (1815).",
+            mainAns: [
+              "Formation of Great Britain: The Act of Union (1707) formed the 'United Kingdom of Great Britain', allowing England to dominate the British Parliament.",
+              "Cultural suppression: Scotland's distinct culture and political institutions were suppressed.",
+              "Repression of clans: Catholic clans faced repression, including bans on Gaelic language and national dress, and forced displacement."
+            ],
+            orAns: [
+              "Restoration and borders: The Bourbon dynasty was restored, France lost Napoleonic annexations, and buffer states were created (e.g., Netherlands with Belgium; Genoa added to Piedmont).",
+              "Territorial adjustments: Prussia gained western territories and part of Saxony; Austria gained northern Italy; Russia received part of Poland.",
+              "German Confederation: Napoleon's 39-state German Confederation was left untouched."
+            ]
+          },
+          {
+            qp: "QP15",
+            qNo: "Q. 6.A / 6.B",
+            question: "Support with three arguments: 'The 1830s were years of great economic hardship in Europe.' OR Examine the role of Count Camillo de Cavour in Italian unification.",
+            mainAns: [
+              "Population explosion and unemployment: Job seekers far outnumbered available jobs across Europe.",
+              "Rural migration and slums: Mass migration to industrial towns led to overcrowded, unhygienic slums.",
+              "Competition and agricultural distress: Small producers faced cheap British machine-made imports, while bad harvests and rising food prices triggered riots and pauperism."
+            ],
+            orAns: [
+              "Political diplomacy: Cavour, Chief Minister of Piedmont-Sardinia, led unification without being a revolutionary or democrat.",
+              "Alliance with France: A diplomatic alliance with France helped defeat Austrian forces in 1859.",
+              "Integration of northern Italy: Secured northern states, paving the way for Garibaldi's southern campaign and Victor Emmanuel II becoming King of United Italy in 1861."
+            ]
+          },
+          {
+            qp: "QP16",
+            qNo: "Q. 6.A / 6.B",
+            question: "How did 16th-century sea routes bring different parts of the world closer? OR Examine consequences of Ireland's potato crop destruction.",
+            mainAns: [
+              "Sea routes linked Europe with Asia and the Americas, expanding global trade in spices, precious metals, and crops.",
+              "Migration of people, traders, and missionaries accelerated cultural and religious exchange across continents.",
+              "Columbian exchange introduced American crops (like potatoes and maize) to Europe and Asia, transforming diets and economies."
+            ],
+            orAns: [
+              "Widespread famine and starvation killed hundreds of thousands of impoverished Irish peasants.",
+              "Mass emigration forced large numbers to flee Ireland for America and elsewhere in search of survival.",
+              "Deepened rural distress and highlighted the dangers of over-dependence on a single staple crop."
+            ]
+          },
+          {
+            qp: "QP17",
+            qNo: "Q. 6",
+            question: "Critically evaluate whether post-1815 conservatives used Napoleonic modernisation to strengthen autocratic rule.",
+            mainAns: [
+              "Retained modern state machinery: Post-1815 conservatives kept a centralised bureaucracy and standing armies to collect taxes and enforce order more effectively.",
+              "Preserved economic and legal rationalisation: In parts of Europe, reforms like abolition of serfdom/feudal dues and uniform administration were retained to boost revenue and stability.",
+              "Limits of the argument: Despite using modernisation, they censored dissent and restored monarchs, showing conservatism was selective rather than purely progressive."
+            ]
+          },
+          {
+            qp: "QP18",
+            qNo: "Q. 6",
+            question: "Elaborate: 'National consciousness was built on more than just military conquest and border expansions; shared cultural values and traditions were vital.'",
+            mainAns: [
+              "Shared cultural past: Romantic artists and poets celebrated history, folklore, and traditions to build a common heritage.",
+              "Folk expressions: Folk songs, poetry, and dances made nationalism emotionally engaging for ordinary people.",
+              "Language and folklore: Promoting vernacular languages and collecting folklore preserved identity and spread nationalist ideas."
+            ]
+          },
+          {
+            qp: "QP19",
+            qNo: "Q. 6",
+            question: "'Satyagraha is a process of active resistance.' Explain. OR How did the First World War enhance nationalist feelings in India?",
+            mainAns: [
+              "Truth and non-violence: Satyagraha relies on the power of truth and moral persuasion rather than physical force.",
+              "Winning over the oppressor: It seeks to appeal to the conscience of the oppressor to see the truth."
+            ],
+            orAns: [
+              "Economic burdens: War defence spending raised taxes, customs duties, and prices, and introduced income tax.",
+              "Social distress: Forced army recruitment, crop failures (1918–21), and influenza bred widespread anger.",
+              "Political shift: Public discontent turned against British rule, strengthening nationalist sentiment."
+            ]
+          },
+          {
+            qp: "QP20",
+            qNo: "Q. 6.A / 6.B",
+            question: "State three ways cultural activities strengthen nationalism. OR State three features of liberal nationalism in the given scenario.",
+            mainAns: [
+              "Create a shared cultural identity among diverse people.",
+              "Preserve and popularise national traditions.",
+              "Encourage feelings of unity and belonging."
+            ],
+            orAns: [
+              "Individual freedom.",
+              "Equality before law.",
+              "Representative government through parliament."
+            ]
+          }
+        ]
+      },
+      B: {
+        title: "Section B – Geography",
+        badge: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+        items: [
+          {
+            qp: "QP12",
+            qNo: "Q. 14.A / 14.B",
+            question: "Describe technological and institutional reforms behind the Green Revolution. OR Describe the three cropping seasons of India.",
+            mainAns: [
+              "Technological reforms: Use of high-yielding variety (HYV) seeds, chemical fertilisers, and improved irrigation increased productivity.",
+              "Institutional reforms: Land reforms, credit access through cooperative societies and Grameen banks, and support like crop insurance and price support modernised agriculture."
+            ],
+            orAns: [
+              "Kharif season: Monsoon/summer season (June–September), with crops like rice and cotton.",
+              "Rabi season: Winter season (October–March), with crops such as wheat and mustard.",
+              "Zaid season: Short summer season (March–June) for crops like watermelons and vegetables."
+            ]
+          },
+          {
+            qp: "QP16",
+            qNo: "Q. 19 (Map)",
+            question: "Locate and label any three: 19.1 Nuclear power plant in UP, 19.2 Major dam on Chenab, 19.3 Software Technology Park in Tamil Nadu, 19.4 Major sea port in Gujarat.",
+            mainAns: [
+              "19.1 Narora Atomic Power Station (Uttar Pradesh).",
+              "19.2 Salal Dam (Chenab River, Jammu & Kashmir).",
+              "19.3 Chennai (Software Technology Park, Tamil Nadu) / 19.4 Kandla / Deendayal Port (Gujarat)."
+            ]
+          },
+          {
+            qp: "QP18",
+            qNo: "Q. 19 (Map)",
+            question: "I. Dam in Mahanadi basin OR Narmada River project in Gujarat. II. Any two: Iron & steel plant in Chhattisgarh, STP in UP, Rajiv Gandhi International Airport.",
+            mainAns: [
+              "I. Hirakud Dam (Odisha) OR Sardar Sarovar Dam (Gujarat).",
+              "II. (i) Bhilai Steel Plant (Chhattisgarh); (ii) Noida (Uttar Pradesh).",
+              "II. (iii) Hyderabad, Telangana (Rajiv Gandhi International Airport)."
+            ]
+          },
+          {
+            qp: "QP19",
+            qNo: "Q. 19 (Map)",
+            question: "Locate any three: (a) Kandla Sea port, (b) STP in Tamil Nadu, (c) Narora Nuclear power plant, (d) River Project in Mahanadi.",
+            mainAns: [
+              "Kandla (Deendayal Port) in Gujarat and Chennai (Software Technology Park) in Tamil Nadu.",
+              "Narora Atomic Power Station in Uttar Pradesh.",
+              "Hirakud Dam on the Mahanadi River in Odisha."
+            ]
+          },
+          {
+            qp: "QP20",
+            qNo: "Q. 19 (Map)",
+            question: "I. Multipurpose project on Mahanadi OR Sutlej. II. Any two: STP in Gujarat, Cotton textile industry in UP, Chhatrapati Shivaji International Airport.",
+            mainAns: [
+              "I. Hirakud Dam (Odisha) OR Bhakra Nangal Project (Himachal Pradesh/Punjab).",
+              "II. Gandhinagar (Software Technology Park in Gujarat); Kanpur (cotton textile industry in Uttar Pradesh).",
+              "II. Mumbai, Maharashtra (Chhatrapati Shivaji International Airport)."
+            ]
+          }
+        ]
+      },
+      C: {
+        title: "Section C – Political Science",
+        badge: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300",
+        items: [
+          {
+            qp: "QP1",
+            qNo: "Q. 26",
+            question: "Analyse with three arguments that elections are not solely about caste.",
+            mainAns: [
+              "No single parliamentary constituency in the country has a clear majority of one single caste; every candidate and party needs to win the confidence of more than one caste.",
+              "No party wins all the votes of a particular caste or community; 'vote banks' are not absolute.",
+              "The ruling party and sitting MPs/MLAs frequently lose elections in our country, which could not happen if all voting was strictly on static caste lines."
+            ]
+          },
+          {
+            qp: "QP2",
+            qNo: "Q. 26",
+            question: "Women political representation is very poor in India. Give reasons.",
+            mainAns: [
+              "Patriarchal social attitudes and gender stereotypes.",
+              "Unequal access to education, resources and political opportunities, as well as the influence of male-dominated political and social structures.",
+              "Domestic responsibilities and limited access to party networks can also restrict participation."
+            ]
+          },
+          {
+            qp: "QP3",
+            qNo: "Q. 26",
+            question: "Explain two sets of reasons why power sharing is desirable.",
+            mainAns: [
+              "Prudential reasons: Power sharing helps to reduce the possibility of conflict between social groups, prevents the majority community from imposing its will on minorities, ensures political stability, and reduces violence.",
+              "Moral reasons: Power sharing is the very spirit of democracy; people have a right to be consulted about how they are governed.",
+              "Citizens have the right to participate in the decision-making process, which increases the participation of different groups in governance."
+            ]
+          },
+          {
+            qp: "QP4",
+            qNo: "Q. 26",
+            question: "Even today women in India are treated badly. Explain with three examples.",
+            mainAns: [
+              "Being a patriarchal society, women in India face exploitation and harassment; female literacy rate is low compared to male literacy rate.",
+              "Number of women in high-paid jobs is very less, and despite the Equal Remuneration Act, women are paid less than men for the same work.",
+              "Child sex ratio is unfavourable to women, and women face harassment, discrimination, and domestic violence at home."
+            ]
+          },
+          {
+            qp: "QP5",
+            qNo: "Q. 26",
+            question: "Why is the expression of social divisions in politics not always harmful to democracy?",
+            mainAns: [
+              "Social groups may express their demands peacefully through democratic institutions.",
+              "Political representation allows disadvantaged or marginalised groups to participate in decision-making.",
+              "Democratic politics can accommodate differences through negotiation and power sharing; social divisions become harmful only when they produce exclusion, violence, or permanent hostility."
+            ]
+          },
+          {
+            qp: "QP6",
+            qNo: "Q. 26",
+            question: "'Caste can influence electoral politics, but it cannot be considered the sole basis on which people vote.' Analyse.",
+            mainAns: [
+              "No parliamentary constituency has a clear majority of one single caste.",
+              "No party wins the votes of all the members of the caste, and many parties may put up candidates from the same caste.",
+              "Sitting MPs tend to lose elections."
+            ]
+          },
+          {
+            qp: "QP7",
+            qNo: "Q. 26.A / 26.B",
+            question: "Why is caste-based mobilisation alone not enough in Indian politics? OR Justify 'India is a secular state' with constitutional provisions.",
+            mainAns: [
+              "People have multiple identities: Voters may identify themselves through caste, religion, language, region, class, gender, and other factors.",
+              "No single caste has a clear majority in most constituencies: Parties need support from different caste and social groups.",
+              "Caste interests are not uniform: Members of the same caste may have different economic conditions and political preferences."
+            ],
+            orAns: [
+              "There is no official religion for the Indian state, and the Constitution prohibits discrimination on grounds of religion.",
+              "The Constitution allows the state to intervene in matters of religion to ensure equality within religious communities.",
+              "Under the right to freedom of religion, all citizens have freedom to profess, practice, and propagate any religion without harming other religions."
+            ]
+          },
+          {
+            qp: "QP8",
+            qNo: "Q. 26",
+            question: "Discuss three ways women's political participation can be enhanced in India.",
+            mainAns: [
+              "Reserving minimum 33% seats for women in elected local self-government bodies (Panchayats and Municipalities).",
+              "Passing legislation for female reservation in Lok Sabha and State Legislative Assemblies.",
+              "Promoting internal party policies that mandate minimum female candidates during elections."
+            ]
+          },
+          {
+            qp: "QP9",
+            qNo: "Q. 27",
+            question: "'Women still lag behind men in India despite some improvements since independence.' Analyse.",
+            mainAns: [
+              "Women continue to face unequal access to education and employment in some parts of the country.",
+              "They often receive lower wages than men for similar work.",
+              "Women remain under-represented in higher-paying jobs and political decision-making, despite improvements since independence."
+            ]
+          },
+          {
+            qp: "QP10",
+            qNo: "Q. 26",
+            question: "Secularism is the very essence of Indian Constitution. Justify.",
+            mainAns: [
+              "There is no official religion for the Indian state.",
+              "The Constitution provides to all individuals and communities freedom to profess, practice, and propagate any religion, or not to follow any.",
+              "The Constitution prohibits discrimination on grounds of religion and allows the state to intervene in matters of religion to ensure equality within religious communities."
+            ]
+          },
+          {
+            qp: "QP11",
+            qNo: "Q. 26",
+            question: "Give three examples showing women's empowerment has improved their status in society.",
+            mainAns: [
+              "Passing of the Women's Reservation Bill, 2023, which aims to ensure greater political representation for women by reserving seats in legislatures.",
+              "Improved literacy rates among women.",
+              "Equal property rights and greater participation in decision-making."
+            ]
+          },
+          {
+            qp: "QP12",
+            qNo: "Q. 28",
+            question: "Mention any three constitutional provisions that make India a secular state.",
+            mainAns: [
+              "No official religion: Unlike Buddhism in Sri Lanka, Islam in Pakistan, or Christianity in England, the Indian Constitution does not give special status to any religion.",
+              "Freedom of religion: All individuals and communities have freedom to profess, practice, and propagate any religion, or not to follow any.",
+              "Non-discrimination and equality: The Constitution prohibits discrimination on grounds of religion and allows state intervention to ensure equality within religious communities."
+            ]
+          },
+          {
+            qp: "QP13",
+            qNo: "Q. 26",
+            question: "How is communalism a challenge in the functioning of our democracy?",
+            mainAns: [
+              "Everyday prejudices and violence: Involves religious stereotypes, beliefs in superiority of one religion, and can escalate into communal riots and massacres.",
+              "Economic disparities: Some religious groups face discrimination in employment and business opportunities.",
+              "Undermines constitutional ideals: Voters vote on religious lines, and representatives may prioritise community interests over national interests."
+            ]
+          },
+          {
+            qp: "QP14",
+            qNo: "Q. 26",
+            question: "How is communalism a challenge in the functioning of our democracy?",
+            mainAns: [
+              "Hinders democracy: Promotes division, intolerance, violence, political instability, and everyday religious prejudices/stereotypes.",
+              "Economic disparities: Can cause discrimination in employment and business opportunities for certain religious groups.",
+              "Undermines equality and unity: Encourages voting on religious considerations and representatives safeguarding community interests over national interests."
+            ]
+          },
+          {
+            qp: "QP15",
+            qNo: "Q. 26",
+            question: "Justify with three arguments: 'Gender division is not rooted in biology but in social expectations and patriarchal stereotypes.'",
+            mainAns: [
+              "Sexual division of labour: Women are stereotyped into domestic chores and caretaking, while men focus on outside income work.",
+              "Low political representation: Women's share in state assemblies and Parliament remains under 15%.",
+              "Discrimination and wage inequality: Women face literacy/dropout gaps, unequal wages for equal work, and gender-based violence."
+            ]
+          },
+          {
+            qp: "QP16",
+            qNo: "Q. 26",
+            question: "Suggest any three measures to strengthen political parties and promote internal democracy.",
+            mainAns: [
+              "Mandatory maintenance of an up-to-date register of party members and regular, transparent internal elections to organisational posts.",
+              "State funding of elections or stricter regulation of party finances to curb money power and opacity.",
+              "Enforcing representation quotas (e.g., for women and marginalised groups) and prohibiting dynastic concentration of tickets."
+            ]
+          },
+          {
+            qp: "QP17",
+            qNo: "Q. 26",
+            question: "What factors have brought about a change in the Indian Caste system in modern times?",
+            mainAns: [
+              "Socio-economic shifts: Economic development, large-scale urbanisation, growth of literacy/education, and occupational mobility weakened traditional caste hierarchies.",
+              "Agrarian changes: Weakening of the position of landlords in villages reduced rigid caste-based economic dependence.",
+              "Constitutional and political factors: Constitutional prohibition of caste discrimination, anti-injustice policies, and politicisation of caste identities reshaped how caste operates."
+            ]
+          },
+          {
+            qp: "QP18",
+            qNo: "Q. 26",
+            question: "'Role of women is gradually enhancing in the politics of the country.' Examine.",
+            mainAns: [
+              "Gradual rise in participation: Women's representation in political institutions has increased over time, especially in local bodies.",
+              "Institutional support: Seat reservations in Panchayats and Municipalities have encouraged women's entry into decision-making.",
+              "Remaining gaps: Unequal representation, social attitudes, and limited access to party tickets persist, so further progress is needed."
+            ]
+          },
+          {
+            qp: "QP19",
+            qNo: "Q. 26",
+            question: "Caste alone cannot determine election results in India. Give reasons. OR What are the various forms of Communalism in politics?",
+            mainAns: [
+              "No single caste has a clear majority in any parliamentary constituency, and no party wins all votes of a caste.",
+              "Multiple parties often field candidates from the same caste, and sitting MPs frequently lose elections."
+            ],
+            orAns: [
+              "Everyday prejudices, stereotypes, and religious dominance quests; political mobilisation along religious lines.",
+              "Communal riots, violence, and massacres."
+            ]
+          },
+          {
+            qp: "QP20",
+            qNo: "Q. 26",
+            question: "Evaluate positive and negative dimensions of social divisions in democratic politics from the given party scenario.",
+            mainAns: [
+              "Positive inclusion: Wider representation of women and disadvantaged groups makes democracy more inclusive and gives voice to under-represented sections.",
+              "Mobilisation benefits: Caste-based mobilisation can help marginalised communities claim recognition and representation.",
+              "Negative risks: Heavy reliance on caste or religious appeals deepens divisions, encourages communal politics, and sidelines developmental issues."
+            ]
+          }
+        ]
+      },
+      D: {
+        title: "Section D – Economics",
+        badge: "bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300",
+        items: [
+          {
+            qp: "QP1",
+            qNo: "Q. 35–37",
+            question: "Formal vs informal credit & risks (Q.35); SHGs & collateral (Q.36); IT/telecom & globalisation (Q.37).",
+            mainAns: [
+              "Formal sources (banks/cooperatives) are RBI-supervised with lower interest; informal sources lack supervision and charge high interest, risking debt traps and loss of collateral.",
+              "SHGs pool savings, build repayment trust via peer pressure, and enable bank loans without traditional collateral.",
+              "Telecommunications, Internet, and IT enable instant global coordination, e-commerce, and service outsourcing."
+            ]
+          },
+          {
+            qp: "QP2",
+            qNo: "Q. 35–37",
+            question: "Per capita income & limitation (Q.35); Sustainable development (Q.36); Organised vs unorganised sectors (Q.37).",
+            mainAns: [
+              "Per capita income compares average income across populations but hides income inequality.",
+              "Sustainable development meets present needs without compromising future generations (e.g., conserving groundwater and renewables).",
+              "Organised enterprises are registered with regulated hours and social security; unorganised workers often lack job security and benefits."
+            ]
+          },
+          {
+            qp: "QP3",
+            qNo: "Q. 35–37",
+            question: "Village A vs B development (Q.35); Expanding formal credit (Q.36); Technology & globalisation (Q.37).",
+            mainAns: [
+              "School attendance, healthcare access, and public facilities improve human development beyond income.",
+              "Expanding formal credit lowers interest rates, prevents exploitation by moneylenders, and reduces debt traps.",
+              "Modern ICT and transport cut costs and time, letting MNCs integrate production and global markets."
+            ]
+          },
+          {
+            qp: "QP4",
+            qNo: "Q. 35–37",
+            question: "MGNREGA as Right to Work (Q.35); RBI control of formal credit (Q.36); Protecting local industries (Q.37).",
+            mainAns: [
+              "MGNREGA guarantees 100 days of rural wage work (or unemployment allowance if delayed beyond 15 days).",
+              "RBI monitors cash reserves, priority lending, and periodic reports from banks and cooperatives.",
+              "Infant Indian industries needed protection from foreign competition after independence to survive and grow."
+            ]
+          },
+          {
+            qp: "QP5",
+            qNo: "Q. 35–37",
+            question: "Disguised unemployment (Q.35); Collateral, reserves & formal credit (Q.36); Liberalisation & technology (Q.37).",
+            mainAns: [
+              "Disguised unemployment occurs when surplus workers share limited land; rural industries, irrigation, and infrastructure create jobs.",
+              "Collateral secures loans, cash reserves meet daily withdrawals, and formal credit ensures fair terms.",
+              "Trade liberalisation, cheaper transport, and ICT accelerated global integration."
+            ]
+          },
+          {
+            qp: "QP6",
+            qNo: "Q. 35–37",
+            question: "Limits of income as development measure (Q.35); Unorganised workers (Q.36); Factors enabling globalisation (Q.37).",
+            mainAns: [
+              "Average income ignores distribution, public facilities (health/education), and quality of life.",
+              "Enforce labour laws, minimum wages, job security, and Provident Fund for unorganised workers.",
+              "Transport technology, ICT, and satellite communications drove rapid global interconnection."
+            ]
+          },
+          {
+            qp: "QP7",
+            qNo: "Q. 35–37",
+            question: "MGNREGA / Public vs Private sector (Q.35); SHGs empowering women (Q.36); IT in globalisation (Q.37).",
+            mainAns: [
+              "MGNREGA guarantees 100 days of work, 1/3rd women's share, and allowance; public sector serves welfare while private sector seeks profit.",
+              "SHGs provide low-cost credit, build income-generating assets, and foster social confidence.",
+              "Satellite telecom, e-banking, and the internet spread services and trade across borders."
+            ]
+          },
+          {
+            qp: "QP8",
+            qNo: "Q. 35–37",
+            question: "Organised vs unorganised (Q.35); Rural formal credit (Q.36); Table comparison of States X, Y, Z (Q.37).",
+            mainAns: [
+              "Differentiated by job security, fixed working hours, and paid leave/pension benefits.",
+              "Expand bank/RRB rural branches, strengthen SHGs, and simplify loan documentation.",
+              "State Y shows better overall human development with IMR 7 and literacy 95%."
+            ]
+          },
+          {
+            qp: "QP9",
+            qNo: "Q. 36–38",
+            question: "Sunil vs Raman job satisfaction (Q.36); Formal vs informal credit (Q.37); Globalisation & impacts (Q.38).",
+            mainAns: [
+              "Lack of job security, irregular hours/lower wages, and missing PF/pension/medical benefits.",
+              "Formal credit is RBI-regulated with transparent rates; informal credit has higher rates and exploitative terms.",
+              "Globalisation integrates markets; impacts include more FDI/MNCs, wider product choice, and tougher competition."
+            ]
+          },
+          {
+            qp: "QP10",
+            qNo: "Q. 35–37",
+            question: "Protection for unorganised workers (Q.35); SHGs (Q.36); MNC methods (Q.37).",
+            mainAns: [
+              "Unorganised jobs lack regular pay, overtime, paid leave, sick leave, and job security.",
+              "SHGs overcome collateral barriers, build rural organisations, and address health/social issues.",
+              "MNCs use joint ventures, buyouts of local firms, and subcontracting to small producers."
+            ]
+          },
+          {
+            qp: "QP11",
+            qNo: "Q. 35–37",
+            question: "Technology & globalisation (Q.35); SHGs (Q.36); World Bank vs UNDP criteria (Q.37).",
+            mainAns: [
+              "Faster freight, telecom/internet, and ICT outsourcing connect global business operations.",
+              "SHGs expand low-interest credit, skill training, and women's social empowerment.",
+              "World Bank uses per capita income; UNDP uses HDI (income, education, health)."
+            ]
+          },
+          {
+            qp: "QP12",
+            qNo: "Q. 35–37",
+            question: "Sector interdependence / Tertiary role (Q.35); SHG motive & functioning (Q.36); Rural lending (Q.37).",
+            mainAns: [
+              "Primary, secondary, and tertiary sectors depend on each other for raw materials, processing, and services.",
+              "SHGs pool savings for internal micro-loans, bank linkage, and social action.",
+              "Expanding formal lending curbs moneylenders, prevents debt traps, and boosts rural investment."
+            ],
+            orAns: [
+              "Tertiary services (transport, finance, communication) enable agriculture and manufacturing growth.",
+              "They move goods, supply capital, and support trade logistics.",
+              "Regulated credit helps poor borrowers start businesses equitably."
+            ]
+          },
+          {
+            qp: "QP13",
+            qNo: "Q. 35–37",
+            question: "Service sector growth (Q.35); Formal vs informal credit (Q.36); Globalisation factors (Q.37).",
+            mainAns: [
+              "Driven by basic public services, agro-industrial expansion, and rising incomes.",
+              "Formal sources are RBI-supervised with lower rates; informal sources carry arbitrary terms.",
+              "Trade liberalisation, FDI, ICT/transport, and global institutions (WTO, IMF, World Bank)."
+            ]
+          },
+          {
+            qp: "QP14",
+            qNo: "Q. 35–37",
+            question: "Globalisation impacts (Q.35); Cheap credit (Q.36); Agriculture as unorganised (Q.37).",
+            mainAns: [
+              "Positive: consumer choice & IT growth; Negative: pressure on small firms & flexible/low-wage jobs.",
+              "Affordable credit funds inputs, self-employment, asset creation, and prevents debt traps.",
+              "Small plots, lack of formal benefits, and reliance on informal loans characterise Indian agriculture."
+            ]
+          },
+          {
+            qp: "QP15",
+            qNo: "Q. 35–37",
+            question: "Disguised unemployment & policies (Q.35); Formal credit (Q.36); Globalisation factors (Q.37).",
+            mainAns: [
+              "Surplus farm labour with zero marginal output; irrigation, check-dams, and agro-processing create jobs.",
+              "Lower interest rates, RBI oversight, and debt-trap prevention.",
+              "Improved transport, ICT, and liberalisation of trade/investment policies."
+            ]
+          },
+          {
+            qp: "QP16",
+            qNo: "Q. 35–37",
+            question: "Globalisation factors (Q.35); Bank deposits (Q.36); Disguised unemployment (Q.37).",
+            mainAns: [
+              "Transport advances, ICT/satellites, and trade/investment liberalisation.",
+              "Safety from theft, interest income, and liquidity via cheques/UPI/cards.",
+              "Disguised unemployment: two extra family members have near-zero marginal productivity."
+            ]
+          },
+          {
+            qp: "QP17",
+            qNo: "Q. 35–37",
+            question: "MNC production methods (Q.35); Sector interdependence (Q.36); Banks as mediators (Q.37).",
+            mainAns: [
+              "Joint ventures, acquiring local firms, and contracting small producers.",
+              "Sugarcane farming (primary), sugar mills (secondary), and transport/banking (tertiary).",
+              "Accept deposits, lend funds (keeping reserves), and earn from the interest spread."
+            ]
+          },
+          {
+            qp: "QP18",
+            qNo: "Q. 35–37",
+            question: "Surplus farm workers (Q.35); SHGs & formal credit (Q.36); Globalisation effects (Q.37).",
+            mainAns: [
+              "Disguised unemployment (30 surplus workers); promote cottage industries, dairy, irrigation, and skills.",
+              "Savings pooling, fair bank linkage, and collective repayment accountability.",
+              "Export/technology access, heightened competition from imports, and wider consumer choice."
+            ]
+          },
+          {
+            qp: "QP19",
+            qNo: "Q. 35–37",
+            question: "Double coincidence of wants (Q.35); Globalisation factors (Q.36); Demand deposits / SHGs (Q.37).",
+            mainAns: [
+              "Money acts as an intermediate medium of exchange, splitting buying and selling.",
+              "Globalisation is rapid integration enabled by transport, ICT, and satellite tech.",
+              "Demand deposits can be withdrawn on demand and settled by cheque."
+            ],
+            orAns: [
+              "SHGs organise rural women to pool savings for working capital, releasing land, or assets.",
+              "Regular meetings address health, nutrition, and domestic violence."
+            ]
+          },
+          {
+            qp: "QP20",
+            qNo: "Q. 35–37",
+            question: "Organised vs unorganised (Q.35); Bank vs moneylender (Q.36); Globalisation factors (Q.37).",
+            mainAns: [
+              "Differentiated by compliance with rules, paid leave/social security, and regulated conditions.",
+              "Banks offer lower interest, transparent rules, higher net earnings, and lower debt risk.",
+              "Transport improvements, ICT/internet, and trade/investment liberalisation."
+            ]
+          }
+        ]
+      }
+    };
+
+    const state = {
+      section: "ALL",
+      qp: "ALL",
+      query: "",
+      answersVisible: true
+    };
+
+    const container = document.getElementById("contentContainer");
+    const qpSelect = document.getElementById("qpSelect");
+    const searchInput = document.getElementById("searchInput");
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    const printBtn = document.getElementById("printBtn");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+
+    // Populate QP dropdown (QP1–QP20)
+    for (let i = 1; i <= 20; i++) {
+      const opt = document.createElement("option");
+      opt.value = `QP${i}`;
+      opt.textContent = `QP${i}`;
+      qpSelect.appendChild(opt);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderList(points, label) {
+      const itemsHtml = points
+        .map((pt, idx) => `<li class="leading-relaxed"><span class="font-semibold text-slate-800 dark:text-slate-200">${idx + 1}.</span> ${escapeHtml(pt)}</li>`)
+        .join("");
+      return `
+        <div class="mt-3 rounded-xl bg-slate-50 p-3.5 dark:bg-slate-800/70">
+          <div class="mb-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">${label}</div>
+          <ol class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${itemsHtml}</ol>
+        </div>
+      `;
+    }
+
+    function render() {
+      const q = state.query.trim().toLowerCase();
+      const sections = state.section === "ALL" ? ["A", "B", "C", "D"] : [state.section];
+      let html = "";
+      let totalCards = 0;
+
+      sections.forEach((secKey) => {
+        const sec = STUDY_DATA[secKey];
+        const filtered = sec.items.filter((item) => {
+          const qpMatch = state.qp === "ALL" || item.qp === state.qp;
+          if (!qpMatch) return false;
+          if (!q) return true;
+          const haystack = [
+            item.qp,
+            item.qNo,
+            item.question,
+            ...(item.mainAns || []),
+            ...(item.orAns || [])
+          ]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (filtered.length === 0) return;
+        totalCards += filtered.length;
+
+        const cardsHtml = filtered
+          .map((item, idx) => {
+            const panelId = `ans-${secKey}-${item.qp}-${idx}`;
+            const orBlock = item.orAns ? renderList(item.orAns, "Answer (OR)") : "";
+            return `
+              <article class="qa-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="rounded-md bg-slate-900 px-2.5 py-0.5 text-xs font-semibold text-white dark:bg-slate-100 dark:text-slate-900">${item.qp}</span>
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${escapeHtml(item.qNo)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-target="${panelId}"
+                    class="single-toggle rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 no-print"
+                  >
+                    ${state.answersVisible ? "Hide Answer" : "Show Answer"}
+                  </button>
+                </div>
+
+                <h3 class="mt-3 text-sm font-semibold leading-relaxed text-slate-900 dark:text-slate-100 sm:text-base">
+                  ${escapeHtml(item.question)}
+                </h3>
+
+                <div id="${panelId}" class="answer-panel ${state.answersVisible ? "" : "hidden"}">
+                  ${renderList(item.mainAns, "Answer")}
+                  ${orBlock}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        html += `
+          <section aria-label="${sec.title}">
+            <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+              <div class="flex items-center gap-2.5">
+                <span class="rounded-lg px-2.5 py-1 text-xs font-bold ${sec.badge}">${sec.title}</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">${filtered.length} item${filtered.length === 1 ? "" : "s"}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+      emptyState.classList.toggle("hidden", totalCards > 0);
+      resultCount.textContent = `Showing ${totalCards} study card${totalCards === 1 ? "" : "s"} across ${sections.length === 4 ? "all sections" : "Section " + state.section}.`;
+
+      // Bind individual answer toggles
+      document.querySelectorAll(".single-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (!target) return;
+          const isHidden = target.classList.toggle("hidden");
+          btn.textContent = isHidden ? "Show Answer" : "Hide Answer";
+        });
+      });
+    }
+
+    // Section tab listeners
+    document.querySelectorAll(".sec-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.section = tab.dataset.section;
+        document.querySelectorAll(".sec-tab").forEach((t) => {
+          const active = t.dataset.section === state.section;
+          t.className = active
+            ? "sec-tab rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap"
+            : "sec-tab rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 whitespace-nowrap";
+        });
+        render();
+      });
+    });
+
+    qpSelect.addEventListener("change", (e) => {
+      state.qp = e.target.value;
+      render();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    toggleAllBtn.addEventListener("click", () => {
+      state.answersVisible = !state.answersVisible;
+      toggleAllBtn.textContent = state.answersVisible ? "Hide All Answers" : "Show All Answers";
+      render();
+    });
+
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      state.section = "ALL";
+      state.qp = "ALL";
+      state.query = "";
+      qpSelect.value = "ALL";
+      searchInput.value = "";
+      document.querySelectorAll(".sec-tab").forEach((t) => {
+        const active = t.dataset.section === "ALL";
+        t.className = active
+          ? "sec-tab rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap"
+          : "sec-tab rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 whitespace-nowrap";
+      });
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
+
+```

@@ -1,0 +1,413 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBSE Class 10 SST Study Guide (QP1–QP20)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300">
+  <!-- Header (unfrozen for maximum reading space) -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-bold shadow-sm">
+            SST
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight">CBSE Class 10 SST – VSA Compendium</h1>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Sections A, B &amp; C (QP1–QP20) + Section D Economics Note</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="expandAllBtn"
+            type="button"
+            class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition"
+          >
+            Expand All Answers
+          </button>
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            aria-label="Toggle dark mode"
+          >
+            Theme
+          </button>
+        </div>
+      </div>
+
+      <!-- Search + Section Tabs -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="sectionTabs" role="tablist">
+          <button data-section="ALL" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition">All Sections</button>
+          <button data-section="A" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition">Section A · History</button>
+          <button data-section="B" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition">Section B · Geography</button>
+          <button data-section="C" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition">Section C · Pol. Science</button>
+          <button data-section="D" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-200 transition">Section D · Economics</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search questions, keywords, topics..."
+            class="w-full sm:w-64 px-3.5 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition"
+          />
+          <select
+            id="qpFilter"
+            class="px-3.5 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 outline-none transition"
+          >
+            <option value="ALL">All Papers (QP1–QP20)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <!-- Stats Banner -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Section A · History</p>
+        <p class="text-2xl font-bold mt-1 text-indigo-600 dark:text-indigo-400">20 Qs</p>
+        <p class="text-xs text-slate-400 mt-0.5">QP1 – QP20 (2M VSA)</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Section B · Geography</p>
+        <p class="text-2xl font-bold mt-1 text-emerald-600 dark:text-emerald-400">20 Qs</p>
+        <p class="text-xs text-slate-400 mt-0.5">QP1 – QP20 (2M VSA)</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Section C · Pol. Science</p>
+        <p class="text-2xl font-bold mt-1 text-violet-600 dark:text-violet-400">40 Qs</p>
+        <p class="text-xs text-slate-400 mt-0.5">QP1 – QP20 (2M VSA)</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 shadow-sm">
+        <p class="text-xs font-medium text-amber-800 dark:text-amber-300">Section D · Economics</p>
+        <p class="text-2xl font-bold mt-1 text-amber-700 dark:text-amber-400">0 VSA</p>
+        <p class="text-xs text-amber-700/80 dark:text-amber-300/80 mt-0.5">No 2M VSA in QP1–QP20</p>
+      </div>
+    </section>
+
+    <!-- Section D Notice Card -->
+    <section id="econNotice" class="p-5 sm:p-6 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-200/80 text-amber-900 dark:bg-amber-900 dark:text-amber-200">
+          Section D – Economics Status
+        </span>
+        <h2 class="text-base sm:text-lg font-bold text-amber-950 dark:text-amber-100">
+          No Very Short Answer (2-Mark VSA) Questions Found in QP1–QP20
+        </h2>
+        <p class="text-sm text-amber-900/85 dark:text-amber-200/80">
+          Across all 20 question papers in this compilation, Economics items appear as 1-mark MCQs, 3-mark Short Answers (SAs), 4-mark Case-Based Questions (CBQs), and 5-mark Long Answers (LAs).
+        </p>
+      </div>
+    </section>
+
+    <!-- Results Count & Toast -->
+    <div class="flex items-center justify-between text-sm text-slate-500 dark:text-slate-400">
+      <span id="resultsCount">Showing all items</span>
+      <span id="toastMsg" class="text-emerald-600 dark:text-emerald-400 font-medium opacity-0 transition-opacity">Copied to clipboard!</span>
+    </div>
+
+    <!-- Cards Container -->
+    <section id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></section>
+  </main>
+
+  <script>
+    // Complete dataset compiled from QP1–QP20 VSA questions & answers
+    const DATA = [
+      // SECTION A - HISTORY
+      { section: 'A', qp: 'QP1', qNo: 'Q. 5', question: '"Romanticism, a cultural movement, sought to develop a particular form of nationalist sentiment." Justify the statement with two suitable arguments. [2]', answer: '1. Romantic artists and poets generally criticized the glorification of reason and science, focusing instead on emotions, intuition, and mystical feelings.\n2. They aimed to create a sense of a shared collective heritage and a common cultural past as the basis of a nation (e.g., collecting local folklore, folk songs, and dances).' },
+      { section: 'A', qp: 'QP2', qNo: 'Q. 5', question: 'Why did people travel in olden days? (2)', answer: 'People travelled in olden days mainly for trade and commerce, pilgrimage and religious journeys, migration, exploration and to seek employment or better opportunities. Trade routes also connected distant regions and helped in the exchange of goods, ideas and cultures.' },
+      { section: 'A', qp: 'QP3', qNo: 'Q. 5', question: '” Food offers many examples of long-distance cultural exchange” Support your answer with two examples. [2]', answer: 'Accept any TWO:\n• Noodles travelled westwards from China and may have become spaghetti in Europe.\n• Arab traders may have taken pasta to Sicily in Italy.\n• Foods such as potatoes, soya, groundnuts, maize, tomatoes, chillies and sweet potatoes were introduced to Europe and Asia from the Americas after the discovery of the Americas.\n• Traders and travellers introduced new crops to the lands they travelled to.' },
+      { section: 'A', qp: 'QP4', qNo: 'Q. 5', question: '‘Silk Route provides best example for vibrant pre modern cultural and trade exchange between distant parts of the world. Explain [2]', answer: '(Any 2 points)\n• Connected vast area of Asia with Europe and Africa.\n• Chinese silk was the main cargo traded through this route.\n• Several silk routes covering land and sea.\n• Came into existence before Christian Era and continued till 15th century.\n• Other major goods traded through this route include Chinese pottery, spices and textiles from India and Southeast Asia.\n• Used by Buddhist monks, Christian missionaries and Muslim preachers to spread their ideas.' },
+      { section: 'A', qp: 'QP5', qNo: 'Q. 5', question: 'How did the discovery of the Americas change world trade? [2]', answer: '• New crops and food products from the Americas entered world markets.\n• Precious metals from the Americas increased European trade and wealth.\n• New sea routes connected Europe more closely with Asia, Africa and the Americas.\n• Colonial trade expanded, including the slave trade.' },
+      { section: 'A', qp: 'QP6', qNo: 'Q. 5', question: '(A). A middle-class businessman in nineteenth-century Europe demanded freedom for markets and equality before law but did not support universal voting rights. What does this reveal about the meaning of liberalism at that time?\nOR\n(B). Who was described by Metternich as “the most dangerous enemy of our social order”? Why did Metternich consider him dangerous? [2]', answer: 'Liberalism promoted individual freedom, equality before law and economic freedom. However, political rights were often restricted to property-owning men, so it did not initially mean universal suffrage.\nOR\nThe person was Giuseppe Mazzini. Metternich considered him dangerous because Mazzini promoted nationalism, republicanism and the creation of a united Italy, challenging the conservative monarchical order in Europe.' },
+      { section: 'A', qp: 'QP7', qNo: 'Q. 5', question: 'The Silk Routes are a prime historical example of how trade and cultural exchange always went hand in hand. Give two historical examples to support this statement. [2]', answer: 'Monks, pilgrims, and scholars traveled with merchants along the Silk Routes, building monasteries and stupas that carried Buddhist teachings, art, and philosophy into Central and East Asia. Even pottery from China, textile and spices from India and South Asia also travelled the same route.' },
+      { section: 'A', qp: 'QP8', qNo: 'Q. 5', question: '‘Silk route are a good example of vibrant pre - modern trade and cultural link between distant parts of the world’. Examine the statement. (2)', answer: 'I) Historians have identified several silk routes, over land and by sea, knitting together vast regions of Asia, and linking Asia with Europe and northern Africa.\nII) Chinese pottery also travelled the same route, as did textiles and spices from India and Southeast Asia.\nIII) In return, precious metals – gold and silver – flowed from Europe to Asia.' },
+      { section: 'A', qp: 'QP9', qNo: 'Q. 5', question: 'The silk route are a good example of trade and cultural link between distant parts of the world.Explain with examples. (2 Marks)', answer: '• They connected distant regions such as China, Central Asia, Europe and North Africa through trade in silk and other goods.\n• Along these routes, religions such as Buddhism, Christianity and Islam, as well as ideas, technologies and cultural practices, also spread.' },
+      { section: 'A', qp: 'QP10', qNo: 'Q. 5', question: 'The Silk Routes are a good example of vibrant pre-modern trade and cultural links between distant parts of the world. Justify the statement by giving two examples. [2]', answer: 'Exchanged silk, spices, textiles and other goods and precious stones; also exchanged religions, ideas, art and culture like Christianity and Buddhism.' },
+      { section: 'A', qp: 'QP11', qNo: 'Q. 5', question: 'During the Spanish conquest of America, a disease brought by the European conquerors spread rapidly among the indigenous people, who had no immunity to it. Identify the disease and explain how it helped the Spanish conquerors. [2]', answer: '1. Smallpox.\n2. Spread rapidly, killed a large number of people, and reduced their ability to resist the Spanish conquerors.' },
+      { section: 'A', qp: 'QP12', qNo: 'Q. 5', question: 'Why did Europeans flee to America in the 19th Century? Give two reasons. [2]', answer: '(i) Poverty and hunger were common in Europe at the beginning of the 19th century.\n(ii) Cities were overcrowded and people feared deadly diseases.\n(iii) Religious conflicts were frequent as protesters were persecuted.' },
+      { section: 'A', qp: 'QP13', qNo: 'Q. 5', question: '(A) Why did many Europeans migrate to America during the nineteenth century? Explain any two reasons.\nOR\n(B) How did the spread of smallpox help European conquerors establish control over the indigenous population of America? [2]', answer: '(A) 1. Poverty and unemployment drove people to seek jobs and better living conditions.\n2. Religious and political persecution pushed people to seek freedom and security.\nOR\n(B) Indigenous people had no immunity to smallpox, so it spread rapidly, killed many, and weakened their resistance.' },
+      { section: 'A', qp: 'QP14', qNo: 'Q. 5', question: '“The pre modern world changed with the discovery of new sea routes to America”. Support the statement with two suitable arguments. [2]', answer: '1. New crops like potatoes, maize, and tomatoes improved diets and life expectancy in Europe and Asia.\n2. Silver from Peru and Mexico financed European trade with Asia.\n3. Smallpox decimated indigenous communities, aiding conquest.' },
+      { section: 'A', qp: 'QP15', qNo: 'Q. 5', question: 'How did smallpox help the Spanish conquerors in the conquest of America? [2]', answer: 'Smallpox was an infectious disease to which the indigenous people of America had no immunity, causing mass deaths and weakening their armies and communities.' },
+      { section: 'A', qp: 'QP16', qNo: 'Q. 5', question: '(A) Analyse two messages conveyed by the cartoon of Garibaldi helping Victor Emmanuel II regarding Italian unification.\nOR\n(B) Analyse two limitations of the Vienna Settlement from a nationalist perspective. [2]', answer: '(A) 1. Garibaldi helped complete unification. 2. Victor Emmanuel II represented the unified monarchy. 3. Boot-shaped Italy symbolises territorial unity.\nOR\n(B) 1. Restored conservative monarchies. 2. Redrew boundaries ignoring popular wishes.' },
+      { section: 'A', qp: 'QP17', qNo: 'Q. 5', question: 'Many a times introduction of new crops makes the difference between life and death. Explain with the example of the potato crop in Europe. (2)', answer: 'Potatoes helped Europe’s poor eat better and live longer. However, over-dependence on potatoes in Ireland meant that when blight destroyed the crop in the mid-1840s, hundreds of thousands died of starvation.' },
+      { section: 'A', qp: 'QP18', qNo: 'Q. 5', question: 'Provide two arguments supporting the claim that the Spanish conquerors\' most decisive asset was an unconventional tool rather than traditional military arms. [2]', answer: 'Smallpox spread ahead of armies across the Americas, wiping out communities with no immunity and collapsing indigenous resistance before traditional battles could even be sustained.' },
+      { section: 'A', qp: 'QP19', qNo: 'Q. 5', question: 'The Polish language was used as a weapon against Russian dominance. How?\nOR\nWhat did Liberal Nationalism mean from the economic point of view? [2]', answer: 'Polish clergy used the Polish language in church gatherings and religious instruction as resistance after Russian was imposed in schools.\nOR\nEconomic liberalism stood for free markets and abolition of state-imposed restrictions on goods and capital.' },
+      { section: 'A', qp: 'QP20', qNo: 'Q. 5', question: 'The silk routes are a good example of vibrant pre-modern trade and cultural links between distant parts of the world. Substantiate with illustration. [2]', answer: 'Silk Routes linked Asia, Europe, and North Africa—moving silk, spices, and textiles alongside Buddhism, Christianity, Islam, and technical knowledge.' },
+
+      // SECTION B - GEOGRAPHY
+      { section: 'B', qp: 'QP1', qNo: 'Q. 16', question: 'Explain two ways in which industrial effluents pollute freshwater bodies, and suggest one specific control measure for each. [2]', answer: '1. Chemical pollution (heavy metals/toxic waste): Treat effluents via primary, secondary, and tertiary processes.\n2. Thermal pollution (hot water): Use cooling ponds or cooling towers before discharge.' },
+      { section: 'B', qp: 'QP2', qNo: 'Q. 16', question: 'Suggest any two measures for the conservation of water resources. [2]', answer: 'Any two: rainwater harvesting, watershed management, drip/sprinkler irrigation, effluent treatment, recycling/reuse, or regulating groundwater extraction.' },
+      { section: 'B', qp: 'QP3', qNo: 'Q. 16', question: 'Compare Primitive subsistence farming and commercial farming. [2]', answer: 'Primitive subsistence uses small plots, basic tools, and family labour for self-consumption; commercial farming uses larger scale, HYV seeds, machinery, and inputs for market sale.' },
+      { section: 'B', qp: 'QP4', qNo: 'Q. 16', question: 'Why do we need to conserve flora and fauna. [2]', answer: 'Conservation preserves ecological diversity, life-support systems (air, water, soil), and genetic diversity for species growth and breeding.' },
+      { section: 'B', qp: 'QP5', qNo: 'Q. 16', question: 'A new dam is proposed in a region. Mention one benefit and one possible social or environmental problem. [2]', answer: 'Benefit: Irrigation, hydel power, or flood control.\nProblem: Displacement of people, submergence, or loss of forests/biodiversity.' },
+      { section: 'B', qp: 'QP6', qNo: 'Q. 16', question: 'A farmer shifts from flood irrigation to drip irrigation. How can this change help conserve water? [2]', answer: 'Drip irrigation delivers water directly to plant roots, cutting evaporation and runoff while raising water-use efficiency.' },
+      { section: 'B', qp: 'QP7', qNo: 'Q. 16', question: 'Predict two long-term consequences of shifting from millets to paddy/sugarcane using deep tube-wells. [2]', answer: '1. Groundwater depletion and falling water tables.\n2. Waterlogging and soil salinisation reducing fertility.' },
+      { section: 'B', qp: 'QP8', qNo: 'Q. 16', question: 'Highlight two environmental problems caused by over-exploitation of groundwater in northwestern India. (2)', answer: '1. Depletion of underground aquifers and lower water tables.\n2. Waterlogging and salinization of arable land.' },
+      { section: 'B', qp: 'QP9', qNo: 'Q. 16', question: 'Multi-purpose river projects are “Temples of Modern India”? (2 Marks)', answer: 'Jawaharlal Nehru used this phrase because dams integrate irrigation, hydel power, flood control, water supply, and industrial growth.' },
+      { section: 'B', qp: 'QP10', qNo: 'Q. 16', question: 'Analyse any two reasons why multi-purpose projects and large dams face opposition. [2]', answer: 'Any two: disrupted natural river flow/sedimentation, barriers to aquatic migration, submergence of vegetation, flood risks, or induced seismicity/water-borne diseases.' },
+      { section: 'B', qp: 'QP11', qNo: 'Q. 16', question: 'Why is the success of Jal Jeevan Mission closely linked with sustainable water management? [2]', answer: 'Preventing over-exploitation and conserving aquifers ensures long-term, reliable availability of safe tap water for households.' },
+      { section: 'B', qp: 'QP12', qNo: 'Q. 13', question: 'Which crop is known as the “Golden fibre”? Explain two geographical conditions for its cultivation. [2]', answer: 'Jute. Requires a hot, humid climate with high rainfall and well-drained fertile floodplain soils.' },
+      { section: 'B', qp: 'QP13', qNo: 'Q. 16', question: 'How have technological and institutional reforms contributed to Indian agriculture? Mention one measure each. [2]', answer: 'Technological: Modern machinery/HYV inputs raise productivity.\nInstitutional: KCC, Grameen banks, and MSP support credit and incomes.' },
+      { section: 'B', qp: 'QP14', qNo: 'Q. 16', question: 'Why is groundwater depletion a serious concern in intensive agriculture areas? Give two reasons. [2]', answer: '1. Excessive irrigation over-extracts aquifers.\n2. Falling water tables threaten future access and agricultural sustainability.' },
+      { section: 'B', qp: 'QP15', qNo: 'Q. 16', question: 'Differentiate between Rooftop Rainwater Harvesting and Bamboo Drip Irrigation. [2]', answer: 'Rooftop harvesting (arid/semi-arid regions like Rajasthan) stores rainwater in tankas for drinking; Bamboo drip (Meghalaya) channels spring water drop-by-drop to crops.' },
+      { section: 'B', qp: 'QP16', qNo: 'Q. 16', question: 'Identify the farming system on small land with high labour, irrigation, and modern inputs. [2]', answer: 'Intensive subsistence farming—practised on small holdings with high labour and modern inputs to maximize output.' },
+      { section: 'B', qp: 'QP17', qNo: 'Q. 16', question: 'Why is rainwater harvesting practiced in semi-arid regions like Rajasthan? (2 Marks)', answer: 'Structures like tankas, khadins, and johads store drinking water and recharge soil moisture during prolonged dry spells.' },
+      { section: 'B', qp: 'QP18', qNo: 'Q. 16', question: 'Mention two problems faced by people in a drought-prone region of Rajasthan during water scarcity. [2]', answer: '1. Long walks for women to fetch water.\n2. Reduced irrigation, crop stress, and distress migration.' },
+      { section: 'B', qp: 'QP19', qNo: 'Q. 16', question: 'How do minerals occur in igneous and sedimentary rocks? [2]', answer: 'Igneous/metamorphic: cracks, crevices, faults, or joints (veins and lodes).\nSedimentary: beds or layers formed by deposition and concentration.' },
+      { section: 'B', qp: 'QP20', qNo: 'Q. 16', question: 'Identify the major cause of declining groundwater despite sufficient rainfall and state one measure. [2]', answer: 'Cause: Over-exploitation of groundwater for irrigation.\nMeasure: Efficient irrigation (drip/sprinkler) and rainwater conservation.' },
+
+      // SECTION C - POLITICAL SCIENCE
+      { section: 'C', qp: 'QP1', qNo: 'Q. 24', question: 'Justify that India exemplifies democratic power sharing with two valid points. [2]', answer: '1. Horizontal power-sharing among legislature, executive, and judiciary.\n2. Vertical federalism across Union, State, and Local tiers (plus reserved seats).' },
+      { section: 'C', qp: 'QP1', qNo: 'Q. 25', question: 'Why is decentralized local government an essential pillar of democracy? [2]', answer: '1. Resolves local issues using local knowledge.\n2. Enables direct citizen participation in decision-making.' },
+      { section: 'C', qp: 'QP2', qNo: 'Q. 24', question: 'What is meant by a coalition government? Give one reason for its formation. [2]', answer: 'A government formed by two or more parties when no single party wins a clear majority.' },
+      { section: 'C', qp: 'QP2', qNo: 'Q. 25', question: 'Why is power sharing essential? [2]', answer: 'Reduces social conflict and political instability while accommodating diverse groups and strengthening democracy.' },
+      { section: 'C', qp: 'QP3', qNo: 'Q. 24', question: 'Give two examples of discrimination or disadvantage faced by women in India. [2]', answer: 'Any two: wage gaps, lower literacy in pockets, unpaid domestic work, under-representation in leadership, or son preference.' },
+      { section: 'C', qp: 'QP3', qNo: 'Q. 25', question: 'Which type of federation does India have? Mention two features. [2]', answer: 'Holding-together federation: powers are divided between Union and States, with the Centre generally holding stronger powers.' },
+      { section: 'C', qp: 'QP4', qNo: 'Q. 24', question: 'Why is horizontal power sharing called a system of checks and balances? [2]', answer: 'Legislature, executive, and judiciary sit at the same level and check one another to prevent unlimited power.' },
+      { section: 'C', qp: 'QP4', qNo: 'Q. 25', question: 'Support India’s flexible language policy with two arguments. [2]', answer: 'No single national language; 22 Scheduled languages are protected, and English continues alongside Hindi for official use.' },
+      { section: 'C', qp: 'QP5', qNo: 'Q. 24', question: 'What problem arises from majoritarianism, and how does power sharing prevent it? [2]', answer: 'Majoritarianism alienates minorities and fuels conflict; power sharing gives minorities representation and voice.' },
+      { section: 'C', qp: 'QP5', qNo: 'Q. 25', question: 'Why might a multi-party system suit a diverse country? Give two reasons. [2]', answer: '1. Represents varied social, regional, and linguistic interests.\n2. Offers voters broader political choices and coalition space.' },
+      { section: 'C', qp: 'QP6', qNo: 'Q. 24', question: 'Why is federalism effective for accommodating diversity? [2]', answer: 'Divides authority across tiers and grants regional autonomy so states can address local aspirations.' },
+      { section: 'C', qp: 'QP6', qNo: 'Q. 25', question: 'Analyse: “Women’s political representation has increased, but gender inequality continues.” [2]', answer: 'Legislatures still under-represent women, and disparities persist in education, wages, and job security.' },
+      { section: 'C', qp: 'QP7', qNo: 'Q. 24', question: 'State two consequences of concentration of power in a political party. [2]', answer: '1. Weak internal democracy and limited member voice.\n2. Dynastic succession and favouritism.' },
+      { section: 'C', qp: 'QP7', qNo: 'Q. 25', question: 'Whose language demand is more likely to be accepted: Annette (Belgium) or Selvi (Sri Lanka)? Why? [2]', answer: 'Annette’s demand in Belgium, because Belgium uses accommodation/consociational power sharing, unlike Sri Lanka’s majoritarian model.' },
+      { section: 'C', qp: 'QP8', qNo: 'Q. 24', question: 'Mention two constitutional provisions making India a Secular State. [2]', answer: 'Answer not verified in source marking scheme (e.g., no state religion; freedom to profess, practise, and propagate any religion).' },
+      { section: 'C', qp: 'QP8', qNo: 'Q. 25', question: 'How does a coalition government exemplify power sharing? [2]', answer: 'Parties with different ideologies share executive power through consensus and policy accommodation.' },
+      { section: 'C', qp: 'QP9', qNo: 'Q. 25', question: 'State the idea of a Community Government in Belgium. (2 Marks)', answer: 'Elected by people of one language group (Dutch, French, or German) to manage cultural, educational, and language matters.' },
+      { section: 'C', qp: 'QP9', qNo: 'Q. 26', question: 'Discuss ruling and opposition party functions: (a) Law-making (b) Criticising policies. (2 Marks)', answer: 'Ruling parties introduce and pass laws to govern; opposition parties scrutinise bills, critique policies, and offer alternatives.' },
+      { section: 'C', qp: 'QP10', qNo: 'Q. 24', question: 'Analyse two causes behind demands for an independent Tamil Eelam by the 1980s. [2]', answer: '1956 Act making Sinhala the sole official language, preferential policies in jobs/universities, and constitutional protection of Buddhism.' },
+      { section: 'C', qp: 'QP10', qNo: 'Q. 25', question: 'Suggest two measures to improve women’s political representation in India. [2]', answer: 'Reservation of seats in legislatures and encouraging active participation/tickets within political parties.' },
+      { section: 'C', qp: 'QP11', qNo: 'Q. 24', question: 'How does sharing decision-making across communities maintain unity and stability? [2]', answer: 'Reduces grievances and inter-group conflict by respecting diverse interests within governance.' },
+      { section: 'C', qp: 'QP11', qNo: 'Q. 25', question: 'Differentiate between a one-party and two-party system with examples. [2]', answer: 'One-party allows only one ruling party (e.g., China); two-party alternates power mainly between two parties (e.g., USA, UK).' },
+      { section: 'C', qp: 'QP12', qNo: 'Q. 26', question: 'State two distinctions between coming-together and holding-together federations. [2]', answer: 'Coming-together unites independent states with equal state power (USA); holding-together divides a country with a stronger Centre (India).' },
+      { section: 'C', qp: 'QP12', qNo: 'Q. 27', question: 'Explain three measures Belgium used to accommodate linguistic communities. [2]', answer: 'Equal Dutch/French ministers at the Centre, devolution of powers to regional governments, and Community Government.' },
+      { section: 'C', qp: 'QP13', qNo: 'Q. 24', question: 'Is the Union demanding prior permission for a State List law consistent with federalism? [2]', answer: 'No; State List subjects fall under exclusive state jurisdiction and derive authority directly from the Constitution.' },
+      { section: 'C', qp: 'QP13', qNo: 'Q. 25', question: 'Justify: “Despite progress, women still face several disadvantages in India.” [2]', answer: 'Gaps in literacy, sex ratio imbalances, and domestic violence/unpaid care burdens persist.' },
+      { section: 'C', qp: 'QP14', qNo: 'Q. 24', question: 'Justify with two points that gender division is not purely biological. [2]', answer: 'Socially assigned household roles and unequal access to education, wages, and leadership stem from social norms.' },
+      { section: 'C', qp: 'QP14', qNo: 'Q. 25', question: 'Identify horizontal power sharing and state its importance. [2]', answer: 'Divides power among legislature, executive, and judiciary so each checks the others and prevents abuse.' },
+      { section: 'C', qp: 'QP15', qNo: 'Q. 24', question: 'How did Belgium’s Community Government help resolve cultural disputes? [2]', answer: 'Gives each linguistic group authority over culture, education, and language regardless of residence, curbing majoritarianism.' },
+      { section: 'C', qp: 'QP15', qNo: 'Q. 25', question: 'Mention two institutional challenges regarding dynastic succession and money/muscle power. [2]', answer: 'Dynastic succession blocks meritocratic rise; money and muscle power distort candidate selection and fair elections.' },
+      { section: 'C', qp: 'QP16', qNo: 'Q. 24', question: 'Explain any two essential features of a federal system. [2]', answer: 'Two or more tiers of government, constitutional division of powers, independent judiciary, and dedicated revenue sources.' },
+      { section: 'C', qp: 'QP16', qNo: 'Q. 25', question: 'Explain two factors that weakened the traditional caste system in India. [2]', answer: 'Urbanisation, modern education, occupational mobility, economic growth, and constitutional anti-discrimination safeguards.' },
+      { section: 'C', qp: 'QP17', qNo: 'Q. 24', question: 'What is a Political Party? (2)', answer: 'A group of people with shared ideology who contest elections, shape policy, and form/run the government.' },
+      { section: 'C', qp: 'QP17', qNo: 'Q. 25', question: 'How did alienation develop among Sri Lankan Tamils? (2)', answer: 'The 1956 Sinhala-only Act, job/university preferences, and lack of political sensitivity alienated Tamils.' },
+      { section: 'C', qp: 'QP18', qNo: 'Q. 24', question: 'Give two reasons why sharing power makes people more powerful. [2]', answer: 'Gives communities a voice in decisions, prevents power concentration, and protects minority rights.' },
+      { section: 'C', qp: 'QP18', qNo: 'Q. 25', question: 'State two advantages of a multi-party system. [2]', answer: 'Representing diverse social/regional groups and offering voters wider, meaningful choices.' },
+      { section: 'C', qp: 'QP19', qNo: 'Q. 24', question: 'State ECI criteria for recognising a State Party and a National Party. [2]', answer: 'State party: ≥6% votes in State Assembly election & ≥2 seats. National party: ≥6% votes in Lok Sabha/4 states & ≥4 Lok Sabha seats.' },
+      { section: 'C', qp: 'QP19', qNo: 'Q. 25', question: 'Justify that Belgium showed political wisdom in handling linguistic diversity. [2]', answer: 'Four constitutional amendments created federalism, equal cabinet representation, regional autonomy, and Community Government.' },
+      { section: 'C', qp: 'QP20', qNo: 'Q. 24', question: 'How could shifting from majoritarianism to accommodation prevent political division? [2]', answer: 'Sharing power and recognising minority language/culture reduces resentment, builds belonging, and prevents conflict.' },
+      { section: 'C', qp: 'QP20', qNo: 'Q. 25', question: 'Identify horizontal power distribution and state its significance. [2]', answer: 'Prevents concentration of power across legislature, executive, and judiciary through mutual checks and balances.' },
+    ];
+
+    const sectionMeta = {
+      A: { label: 'Section A · History', badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300' },
+      B: { label: 'Section B · Geography', badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' },
+      C: { label: 'Section C · Political Science', badge: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300' },
+    };
+
+    // Populate QP dropdown
+    const qpFilter = document.getElementById('qpFilter');
+    for (let i = 1; i <= 20; i++) {
+      const opt = document.createElement('option');
+      opt.value = `QP${i}`;
+      opt.textContent = `QP${i}`;
+      qpFilter.appendChild(opt);
+    }
+
+    let activeSection = 'ALL';
+    let expandAll = false;
+
+    const cardsContainer = document.getElementById('cardsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const resultsCount = document.getElementById('resultsCount');
+    const econNotice = document.getElementById('econNotice');
+    const toastMsg = document.getElementById('toastMsg');
+
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toastMsg.classList.remove('opacity-0');
+      setTimeout(() => toastMsg.classList.add('opacity-0'), 1600);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedQp = qpFilter.value;
+
+      // Toggle Section D notice visibility
+      if (activeSection === 'D') {
+        econNotice.classList.remove('hidden');
+        cardsContainer.innerHTML = `
+          <div class="col-span-full p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+            <p class="text-lg font-bold">Section D – Economics has no 2-mark VSA questions in QP1–QP20</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Switch to Section A, B, or C to browse the compiled Very Short Answer questions.</p>
+          </div>
+        `;
+        resultsCount.textContent = '0 VSA items in Section D (Economics)';
+        return;
+      } else {
+        econNotice.classList.toggle('hidden', query !== '' || selectedQp !== 'ALL');
+      }
+
+      const filtered = DATA.filter((item) => {
+        const matchesSection = activeSection === 'ALL' || item.section === activeSection;
+        const matchesQp = selectedQp === 'ALL' || item.qp === selectedQp;
+        const matchesQuery =
+          !query ||
+          item.question.toLowerCase().includes(query) ||
+          item.answer.toLowerCase().includes(query) ||
+          item.qp.toLowerCase().includes(query);
+        return matchesSection && matchesQp && matchesQuery;
+      });
+
+      resultsCount.textContent = `Showing ${filtered.length} of ${DATA.length} VSA questions`;
+
+      if (!filtered.length) {
+        cardsContainer.innerHTML = `
+          <div class="col-span-full p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+            <p class="font-semibold">No matching questions found.</p>
+            <p class="text-sm text-slate-500 mt-1">Try clearing your search or switching sections.</p>
+          </div>
+        `;
+        return;
+      }
+
+      cardsContainer.innerHTML = filtered
+        .map((item, idx) => {
+          const meta = sectionMeta[item.section];
+          const hiddenClass = expandAll ? '' : 'hidden';
+          return `
+            <article class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${meta.badge}">${meta.label}</span>
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${item.qp} · ${item.qNo}</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="${idx}"
+                    class="copy-btn text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+                  >
+                    Copy Q&amp;A
+                  </button>
+                </div>
+                <h3 class="text-sm sm:text-base font-semibold leading-snug">${escapeHtml(item.question)}</h3>
+              </div>
+
+              <div class="space-y-2">
+                <button
+                  type="button"
+                  data-toggle="${idx}"
+                  class="toggle-btn w-full text-left px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition flex items-center justify-between"
+                >
+                  <span>${expandAll ? 'Hide Answer' : 'Show Answer'}</span>
+                  <span>${expandAll ? '−' : '+'}</span>
+                </button>
+                <div id="ans-${idx}" class="${hiddenClass} p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-sm whitespace-pre-line leading-relaxed text-slate-700 dark:text-slate-300">${escapeHtml(item.answer)}</div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Attach toggle & copy handlers
+      cardsContainer.querySelectorAll('.toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle');
+          const box = document.getElementById(`ans-${id}`);
+          const isHidden = box.classList.toggle('hidden');
+          btn.firstElementChild.textContent = isHidden ? 'Show Answer' : 'Hide Answer';
+          btn.lastElementChild.textContent = isHidden ? '+' : '−';
+        });
+      });
+
+      cardsContainer.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = filtered[Number(btn.getAttribute('data-copy'))];
+          const text = `${item.qp} ${item.qNo}: ${item.question}\nAnswer: ${item.answer}`;
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`Copied ${item.qp} ${item.qNo}`);
+        });
+      });
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSection = btn.getAttribute('data-section');
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          if (b.getAttribute('data-section') !== 'D') {
+            b.classList.add('bg-slate-100', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-slate-200');
+          }
+        });
+        if (activeSection !== 'D') {
+          btn.classList.remove('bg-slate-100', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-slate-200');
+          btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+        }
+        render();
+      });
+    });
+
+    searchInput.addEventListener('input', render);
+    qpFilter.addEventListener('change', render);
+
+    document.getElementById('expandAllBtn').addEventListener('click', (e) => {
+      expandAll = !expandAll;
+      e.target.textContent = expandAll ? 'Collapse All Answers' : 'Expand All Answers';
+      render();
+    });
+
+    // Dark mode toggle
+    const themeBtn = document.getElementById('themeToggleBtn');
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    render();
+  </script>
+</body>
+</html>
+
+```
