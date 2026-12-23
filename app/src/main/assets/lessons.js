@@ -15,6 +15,7 @@ const LESSONS = [
   ["தமிழ் (Tamil)", "திருக்குறள் — இடம் நிரப்புக (குறள் 1–20)", "thirukkural_fillups_1_20.html"],
   ["தமிழ் (Tamil)", "திருக்குறள் — இடம் நிரப்புக (குறள் 21–40)", "thirukkural_fillups_21_40.html"],
   ["Tamil", "தமிழ் இலக்கணம் – 300 வினா விடை", "Tamil_Ilakkanam_300.html"],
+  ["Tamil", "தமிழ் இலக்கணம் — வினா–விடை (40)", "tamil_ilakkanam_quiz.html"],
   ["Science", "QB_MCQs (344)", "QB_344_MCQs.html"],
   ["Science", "QB_Short Answer (207)", "Science_short_answer.html"],
   ["Science", "QB_Science — Pre-Board Practice (Sets 1–20)", "QB_Sciece_Sets 1 - 20.html"],
@@ -22,5 +23,7 @@ const LESSONS = [
   ["Science", "Biology QnA (YT)", "class10_biology_qa.html"],
   ["SST", "01_QB_VSA_20 set", "01_QB_VSA_20_set.html"],
   ["SST", "02_QB_SA_20 set", "02_QB_SA_20_set.html"],
-  ["SST", "History Time-Line", "class_10_history_dates.html"],
+  ["SST", "03_QB_CBQ_20 set", "03_QB_CBQ_20_set.html"],
+  ["SST", "04_QB_LA_5M_20 set", "04_QB_LA_5M_20_set.html"],
+  ["SST", "05_History Time-Line", "class_10_history_dates.html"],
 ];

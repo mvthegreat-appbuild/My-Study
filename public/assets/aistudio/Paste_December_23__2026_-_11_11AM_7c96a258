@@ -1,0 +1,1121 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class X Social Science – 5-Mark Master Study Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .answer-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+    .answer-content.open {
+      grid-template-rows: 1fr;
+    }
+    .answer-inner {
+      overflow: hidden;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .answer-content { grid-template-rows: 1fr !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen">
+
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">087</span>
+        <h1 class="text-base sm:text-xl font-extrabold">Social Science 5-Mark Guide</h1>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="toggleAll(true)" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">Expand All</button>
+        <button type="button" onclick="toggleAll(false)" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">Collapse All</button>
+        <button type="button" onclick="toggleTheme()" aria-label="Toggle theme" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-4 space-y-5">
+    <!-- 4 Section Pill Icons in 2 Rows (2x2 Grid) -->
+    <section aria-label="Sections" class="no-print">
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" data-pill="history" onclick="openSection('history')" class="sec-pill flex items-center gap-3 px-4 py-3.5 rounded-full border text-left font-bold text-sm transition shadow-sm bg-orange-50 text-orange-800 border-orange-200 hover:bg-orange-100 dark:bg-orange-950/40 dark:text-orange-200 dark:border-orange-800">
+          <span class="w-8 h-8 rounded-full bg-orange-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0">1</span>
+          <span class="truncate">Section A History</span>
+        </button>
+
+        <button type="button" data-pill="geography" onclick="openSection('geography')" class="sec-pill flex items-center gap-3 px-4 py-3.5 rounded-full border text-left font-bold text-sm transition shadow-sm bg-green-50 text-green-800 border-green-200 hover:bg-green-100 dark:bg-green-950/40 dark:text-green-200 dark:border-green-800">
+          <span class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0">2</span>
+          <span class="truncate">Section B Geography</span>
+        </button>
+
+        <button type="button" data-pill="polsci" onclick="openSection('polsci')" class="sec-pill flex items-center gap-3 px-4 py-3.5 rounded-full border text-left font-bold text-sm transition shadow-sm bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-800">
+          <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0">3</span>
+          <span class="truncate">Section C Political Science</span>
+        </button>
+
+        <button type="button" data-pill="economics" onclick="openSection('economics')" class="sec-pill flex items-center gap-3 px-4 py-3.5 rounded-full border text-left font-bold text-sm transition shadow-sm bg-purple-50 text-purple-800 border-purple-200 hover:bg-purple-100 dark:bg-purple-950/40 dark:text-purple-200 dark:border-purple-800">
+          <span class="w-8 h-8 rounded-full bg-purple-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0">4</span>
+          <span class="truncate">Section D Economics</span>
+        </button>
+      </div>
+
+      <div id="allBtnWrap" class="hidden mt-3 flex justify-center">
+        <button type="button" onclick="openSection('all')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition">
+          Show All 4 Sections
+        </button>
+      </div>
+    </section>
+
+    <div id="sectionsContainer" class="space-y-8"></div>
+  </main>
+
+  <script>
+    const studyData = [
+      {
+        id: "history",
+        number: "1",
+        title: "Section A History",
+        subtitle: "QP1–QP20 • Complete 5-Mark Questions & Answers",
+        color: "orange",
+        items: [
+          {
+            qp: "QP1", qno: "Q. 7",
+            altA: {
+              q: "Imagine you are a rich peasant leader participating in the Civil Disobedience Movement. Construct an argument explaining why your community joined the movement enthusiastically and why you felt deeply disappointed when the movement was called off in 1931 without revenue rates being revised.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Reason for joining:</strong> Rich peasant communities like the Patidars of Gujarat and Jats of Uttar Pradesh were hard hit by the trade depression and falling prices. As their cash income disappeared, they found it impossible to pay the government's revenue demands.</li><li><strong>Action:</strong> They organized their communities, sometimes forcing reluctant members to participate in boycott programs. For them, the fight for Swaraj was a struggle against high revenues.</li><li><strong>Disappointment:</strong> They were deeply disappointed when the movement was called off in 1931 without the revenue rates being revised. When the movement restarted in 1932, many refused to participate.</li></ol>"
+            },
+            altB: {
+              q: "Explain the role of different social groups such as rich peasants, business groups, women and industrial workers in the Civil Disobedience Movement.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Rich Peasants:</strong> Participated to protest against high land revenue rates.</li><li><strong>Business Classes:</strong> Demanded protection against the import of foreign goods and a favorable rupee-sterling exchange rate; formed FICCI; provided financial assistance.</li><li><strong>Women:</strong> Participated in protest marches, manufactured salt, and picketed foreign cloth and liquor shops.</li><li><strong>Industrial Workers:</strong> Generally stayed aloof, except in the Nagpur region; some selectively adopted Gandhian ideas (boycott of foreign goods) as part of their own movements against low wages and poor working conditions.</li></ol>"
+            }
+          },
+          {
+            qp: "QP2", qno: "Q. 7",
+            altA: {
+              q: "Explain the role played by French revolutionaries to create nationalism in France.",
+              a: "<p>French revolutionaries promoted nationalism by introducing ideas of liberty, equality and fraternity; transferring sovereignty from the monarchy to the nation/citizens; introducing a common national flag and civic symbols; creating a centralised administrative system and uniform laws; and abolishing internal customs duties and other restrictions. French became the common national language, helping create a sense of collective identity.</p>"
+            },
+            altB: {
+              q: "Briefly explain the unification process of Italy.",
+              a: "<p>The unification of Italy developed through the efforts of Mazzini, Cavour, Garibaldi and Victor Emmanuel II. Mazzini spread the idea of a united republican Italy through Young Italy. Cavour, the Chief Minister of Sardinia-Piedmont, used diplomacy and an alliance with France to defeat Austria in 1859 and helped unite northern Italy. Garibaldi and his Red Shirts conquered the Kingdom of the Two Sicilies in 1860 and handed the territories to Victor Emmanuel II. In 1861, Victor Emmanuel II was proclaimed king of united Italy. Venetia was added in 1866 and Rome in 1870, completing unification.</p>"
+            }
+          },
+          {
+            qp: "QP3", qno: "Q. 7",
+            altA: {
+              q: "How did people belonging to different communities, regions or language groups in India develop a sense of collective belonging? Elucidate.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Bharat Mata:</strong> The image of Bharat Mata was created as a symbol of the nation, giving people a visual representation of the motherland.</li><li><strong>Folklore and songs:</strong> Nationalists collected and recorded folk tales, songs and legends to revive India's traditional culture and build pride in common heritage.</li><li><strong>Reinterpretation of history:</strong> Nationalists wrote about India's glorious past to counter the colonial portrayal of Indians as backward.</li><li><strong>National symbols:</strong> Symbols such as the tricolour flag, national songs and images helped unite people across regions and communities.</li><li><strong>Nationalist movements:</strong> The Non-Cooperation and Civil Disobedience Movements brought diverse groups into a common struggle against colonial rule.</li></ol>"
+            },
+            altB: {
+              q: "How was the Civil Disobedience Movement different from the Non-Cooperation Movement?",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>CDM started in 1930 with the Salt March; NCM began in 1921 as part of the Non-Cooperation–Khilafat Movement.</li><li>CDM asked people to break colonial laws; NCM asked people to refuse cooperation with the colonial government.</li><li>CDM involved breaking salt laws and refusing certain taxes/revenue; NCM focused on boycotting schools, colleges, courts and foreign cloth.</li><li>Women participated in large numbers in CDM compared to NCM.</li><li>CDM was suspended after the Gandhi-Irwin Pact (1931) and resumed; NCM was withdrawn in February 1922 after Chauri Chaura.</li></ol>"
+            }
+          },
+          {
+            qp: "QP4", qno: "Q. 7",
+            altA: {
+              q: "How did the First World War help to strengthen nationalist movement in India?",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>British increased customs duty and introduced income tax to meet war expenditure.</li><li>Prices of all goods doubled in India between 1913 and 1918.</li><li>Compulsory recruitment to the British army from Indian villages.</li><li>Crop failure in 1918–19 and 1920–21.</li><li>Spread of influenza epidemic killed about 13 million people.</li></ol>"
+            },
+            altB: {
+              q: "How did the middle class people of towns and cities participate in the Non-Cooperation Movement? What were its economic impacts?",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Students and teachers left colonial schools and colleges; lawyers boycotted courts.</li><li>Elections to provincial legislative assemblies were boycotted except in Madras presidency.</li><li>Picketing of shops selling foreign goods and liquor.</li><li>Import of foreign cloth was halved between 1921–1922 and burned in huge quantities.</li><li>Indian traders refused to deal in foreign goods and people adopted khadi.</li></ol>"
+            }
+          },
+          {
+            qp: "QP5", qno: "Q. 7",
+            altA: {
+              q: "\"Nationalism developed through a combination of political movements and cultural processes.\" Explain the role of folklore, songs, history and symbols in creating national consciousness.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Folklore and folk traditions created a sense of shared cultural heritage.</li><li>Folk songs and poetry spread national feelings among ordinary people.</li><li>History and memories of a common past created collective identity.</li><li>National heroes and historical events were remembered and celebrated.</li><li>Allegories, national flags and symbols gave the nation a recognisable form.</li></ol>"
+            },
+            altB: {
+              q: "\"The Civil Disobedience Movement was different from the Non-Cooperation Movement.\" Analyse by comparing their methods and objectives.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Non-Cooperation began in 1920; Civil Disobedience began in 1930.</li><li>NCM involved surrendering titles and boycotting schools, courts and foreign cloth.</li><li>CDM involved openly breaking colonial laws, beginning with the Salt Law.</li><li>CDM included refusal to pay certain taxes and violation of forest laws.</li><li>Both aimed to weaken colonial rule, while CDM was explicitly linked with Purna Swaraj.</li></ol>"
+            }
+          },
+          {
+            qp: "QP6", qno: "Q. 7",
+            altA: {
+              q: "The Balkans became one of the most important areas of nationalist tension in Europe. Analyse the major reasons for this development.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>The Balkans consisted of many ethnic, linguistic and cultural groups.</li><li>Large parts of the region were under the control of the Ottoman Empire.</li><li>As Ottoman power declined, different groups demanded independence and national unity.</li><li>Balkan states competed with one another over territories and claims to nationhood.</li><li>European powers' rivalries over influence intensified nationalist tensions and conflicts.</li></ol>"
+            },
+            altB: {
+              q: "Germany was unified through a process in which Prussia played the leading role. Analyse the major stages of German unification.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>In 1862, Otto von Bismarck became the Chief Minister of Prussia.</li><li>He followed a policy of \"blood and iron\", using military strength and diplomacy.</li><li>Prussia fought Denmark in 1864.</li><li>Prussia defeated Austria in 1866 and fought France in 1870–71.</li><li>In 1871, the German Empire was proclaimed at Versailles with William I as Emperor.</li></ol>"
+            }
+          },
+          {
+            qp: "QP7", qno: "Q. 7",
+            altA: {
+              q: "The term 'Swaraj' did not mean the same thing to all participants of the Non-Cooperation Movement. Substantiate by comparing Awadh peasants, tribal nationalists, and plantation workers.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Awadh Peasants:</strong> Led by Baba Ramchandra, they fought high rents, illegal cesses and begar; Swaraj meant lower revenue, abolition of begar and social boycott of landlords.</li><li><strong>Tribal Nationalists:</strong> In Gudem Hills (Andhra Pradesh), Alluri Sitaram Raju led guerrilla resistance against forest laws blocking grazing and fuelwood; Swaraj meant traditional forest rights.</li><li><strong>Plantation Workers:</strong> In Assam, workers confined under the Inland Emigration Act (1859) saw Swaraj as freedom to move and return to their home villages.</li></ol>"
+            },
+            altB: {
+              q: "Explain the attitude of the Indian merchants and industrialists towards the Civil Disobedience Movement.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Colonial policies restricted their business activities.</li><li>They wanted protection against foreign imports and a favourable exchange rate.</li><li>They saw Swaraj as ending colonial business restrictions.</li><li>Industrialists like G. D. Birla supported Gandhi financially and boycotted imported goods.</li><li>They formed the Indian Industrial and Commercial Congress (1920) and FICCI (1927).</li></ol>"
+            }
+          },
+          {
+            qp: "QP8", qno: "Q. 7",
+            altA: {
+              q: "Explain how Satyagraha emphasized truth and non-violence according to Mahatma Gandhi, and how it was implemented in early peasant struggles.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Emphasized truth and non-violent resistance without physical force or hatred toward the oppressor.</li><li><strong>Champaran (1917):</strong> Against oppressive indigo plantation systems.</li><li><strong>Kheda (1917):</strong> Supporting peasants unable to pay revenue due to crop failure.</li><li><strong>Ahmedabad (1918):</strong> Organising cotton mill workers for better wages.</li></ol>"
+            },
+            altB: {
+              q: "How did different social groups, including Awadh peasants and Gudem Hills tribals, interpret Swaraj during the Non-Cooperation Movement?",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Awadh peasants under Baba Ramchandra fought high rents (talukdars) and forced labour (begar).</li><li>Gudem Hills tribals under Alluri Sitarama Raju used guerrilla warfare against forest restrictions.</li><li>Assam plantation workers defied the Inland Emigration Act of 1859 to return to native villages.</li></ol>"
+            }
+          },
+          {
+            qp: "QP9", qno: "Q. 7",
+            altA: {
+              q: "How was the social and political situation of India affected by the First World War?",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Defence expenditure increased, leading to higher taxes and prices.</li><li>Prices of essential goods rose sharply, causing hardship for ordinary people.</li><li>Villagers were forcibly recruited into the army in some areas.</li><li>Crop failures and the influenza epidemic of 1918–19 added to suffering.</li><li>These conditions strengthened anti-colonial and nationalist sentiment.</li></ol>"
+            },
+            altB: {
+              q: "\"History and fiction, folklore and songs, popular prints and symbols all played a part in the making of nationalism in India.\" Support the statement.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Nationalists revived stories and legends of India's glorious past.</li><li>Folk songs and folklore spread nationalist ideas among ordinary people.</li><li>Images such as Bharat Mata created a symbolic representation of the nation.</li><li>Popular prints and literature promoted unity and national pride.</li><li>National flags, symbols and reinterpretations of history built shared identity.</li></ol>"
+            }
+          },
+          {
+            qp: "QP10", qno: "Q. 7",
+            altA: {
+              q: "Analyse the participation of middle-class in the Non-Cooperation Movement.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Participation of students, teachers and lawyers.</li><li>Boycott of foreign goods and promotion of khadi.</li><li>Many educated Indians gave up titles and honours.</li><li>In towns the movement slowed because khadi was often more expensive and alternative institutions were scarce.</li></ol>"
+            },
+            altB: {
+              q: "Analyse the role of women in the Civil Disobedience Movement.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Large-scale participation in protest marches, salt making and picketing foreign cloth/liquor shops.</li><li>Many went to jail.</li><li>Did not necessarily bring a radical change in how women's position was viewed.</li><li>Congress was reluctant to grant women authority inside the organisation, favouring symbolic presence.</li></ol>"
+            }
+          },
+          {
+            qp: "QP11", qno: "Q. 7",
+            altA: {
+              q: "Explain how different social groups' experiences and expectations influenced the course of the Indian national movement.",
+              a: "<p>Awadh peasants (Baba Ramchandra), tribal communities in Gudem Hills (Alluri Sitaram Raju), plantation workers, business groups and rich peasants all joined with distinct hopes and grievances while sharing the broader goal of freedom from colonial rule.</p>"
+            },
+            altB: {
+              q: "Explain any five ways through which a sense of collective belonging was developed among Indians.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Image of Bharat Mata</li><li>Folk songs and folklore</li><li>Reinterpretation of history</li><li>National symbols</li><li>Revival of Indian traditions</li></ol>"
+            }
+          },
+          {
+            qp: "QP12", qno: "Q. 7",
+            altA: {
+              q: "How did the Balkan region become a source of nationalist tension in Europe after 1871?",
+              a: "<p>The Balkan region was home to many ethnic groups seeking independence. As the Ottoman Empire weakened, groups competed for land and influence while Russia, Germany, Austria-Hungary and Britain expanded their control, turning it into a centre of nationalist tension.</p>"
+            },
+            altB: {
+              q: "How was the formation of a nation-state in Britain different from that of the rest of Europe?",
+              a: "<p>Britain formed through a long, gradual process of legal and political unions—such as the 1707 Act of Union and 1801 Act of Union with Ireland—whereas many European nations emerged from revolutions or empire breakups based on shared culture and ethnicity.</p>"
+            }
+          },
+          {
+            qp: "QP13", qno: "Q. 7",
+            altA: {
+              q: "\"The creation of a sense of collective identity was a deliberate process rather than something that existed naturally.\" Explain with reference to 19th-century Europe.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><em>La patrie</em> and <em>le citoyen</em> emphasised equal rights under a Constitution.</li><li>Tricolour replaced the royal standard.</li><li>Estates General became the elected National Assembly.</li><li>New hymns, oaths, martyr commemorations, centralised administration and uniform laws.</li><li>Abolition of internal customs duties, uniform weights/measures, and French as common language.</li></ol>"
+            },
+            altB: {
+              q: "\"The Balkan region became a centre of conflict because several forces operated simultaneously.\" Identify and explain these forces.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Conflicting Slavic nationalisms and mutual jealousy.</li><li>Disintegration of the Ottoman Empire.</li><li>Territorial claims based on historical independence.</li><li>Big-power rivalry (Russia, Germany, England, Austro-Hungary).</li><li>Competition over trade, colonies and military/naval superiority.</li></ol>"
+            }
+          },
+          {
+            qp: "QP14", qno: "Q. 7",
+            altA: {
+              q: "\"Nationalism spread in India not only through political movements but also through cultural symbols and collective experiences.\" Examine with examples.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Bharat Mata:</strong> Bankim Chandra Chattopadhyay (<em>Vande Mataram</em>) and Abanindranath Tagore's painting.</li><li><strong>Folklore:</strong> Rabindranath Tagore in Bengal and Natesa Sastri (<em>The Folklore of Southern India</em>).</li><li><strong>Swaraj Flag:</strong> Tricolour designs with spinning wheel representing self-help.</li><li><strong>Reinterpretation of History:</strong> Highlighting past achievements in science, art and culture.</li><li><strong>Collective Experiences:</strong> Rowlatt Act, Jallianwala Bagh and mass movements.</li></ol>"
+            },
+            altB: {
+              q: "\"The participation of women in the Civil Disobedience Movement was significant, but their role did not lead to an immediate transformation of their position in society.\" Explain.",
+              a: "<p>Women actively joined marches, picketed shops, made salt and faced jail (led by figures like Sarojini Naidu and Kamaladevi Chattopadhyay). However, traditional social expectations persisted and political participation did not immediately bring social equality or authority within Congress.</p>"
+            }
+          },
+          {
+            qp: "QP15", qno: "Q. 7",
+            altA: {
+              q: "Explain how peasants and tribals participated in the Non-Cooperation Movement (1920–1922). What were their grievances and expectations?",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Awadh Peasants:</strong> Baba Ramchandra led protests against high rents, begar and landlords (Nai-Dhobi bandhs).</li><li><strong>Gudem Hills Tribals:</strong> Alluri Sitaram Raju opposed forest laws restricting grazing and fuelwood.</li><li><strong>Interpretation of Swaraj:</strong> Many expected land redistribution, free forest access and militant action against police stations.</li></ol>"
+            },
+            altB: {
+              q: "Describe the main features of the Civil Disobedience Movement of 1930, women's participation, and colonial response.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Features:</strong> Dandi Salt March (12 March–6 April 1930), breaking salt law, boycotts and tax refusal.</li><li><strong>Women:</strong> Urban and rural women joined marches, made salt and picketed shops.</li><li><strong>Response:</strong> Mass arrests (Gandhi, Khan Abdul Ghaffar Khan), lathi charges and over 1,00,000 jailed.</li></ol>"
+            }
+          },
+          {
+            qp: "QP16", qno: "Q. 7",
+            altA: {
+              q: "In Britain, the formation of the nation-state was a long-drawn-out process rather than a sudden revolution. Analyse with reasons.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>English Parliament gradually gained power over the monarchy.</li><li>Act of Union, 1707 united England and Scotland into Great Britain.</li><li>Act of Union, 1801 incorporated Ireland into the United Kingdom.</li><li>English culture, language and institutions dominated the union.</li><li>Gradual political unions shaped the British nation-state.</li></ol>"
+            },
+            altB: {
+              q: "Examine how Romanticism contributed to nationalist sentiment in Europe.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Emphasised emotion, intuition and cultural heritage.</li><li>Promoted folk songs, poetry and stories.</li><li>Collected and celebrated national traditions.</li><li>Created a shared cultural identity.</li><li>Opposed universal and foreign cultural models.</li></ol>"
+            }
+          },
+          {
+            qp: "QP17", qno: "Q. 7",
+            altA: {
+              q: "What was the Civil Code of 1804 (Napoleonic Code)? Discuss its major features and how it revolutionized Europe's administrative system.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Removed birth privileges:</strong> Established equality before the law.</li><li><strong>Right to property:</strong> Protected private property for peasants and middle class.</li><li><strong>Abolished feudalism:</strong> Freed peasants from serfdom and manorial dues.</li><li><strong>Administrative simplification:</strong> Uniform legal code across territories.</li><li><strong>Transport &amp; trade:</strong> Better communications, uniform weights/measures and currency.</li></ol>"
+            }
+          },
+          {
+            qp: "QP18", qno: "Q. 7",
+            altA: {
+              q: "Assess the contribution of Mahatma Gandhi towards India's freedom struggle.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Satyagraha:</strong> Champaran (1916), Kheda (1917) and Ahmedabad (1918).</li><li><strong>Mass mobilisation:</strong> Unified peasants, tribals, workers and industrialists in NCM (1920–22).</li><li><strong>Unjust laws:</strong> Salt March (1930) sparking CDM.</li><li><strong>Social reform:</strong> Anti-untouchability, Hindu-Muslim unity, Khadi and Swadeshi.</li><li><strong>Quit India (1942):</strong> \"Do or Die\" mass confrontation.</li></ol>"
+            }
+          },
+          {
+            qp: "QP19", qno: "Q. 7",
+            altA: {
+              q: "How did people belonging to different communities, regions and language groups develop a sense of collective belonging in India?",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>The united struggle</li><li>Cultural tradition of folklore and folk music</li><li>Idea of Bharat Mata</li><li>Discovery of India's past glory</li><li>National leaders</li></ol>"
+            },
+            altB: {
+              q: "What were the limits of the Civil Disobedience Movement?",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Not all communities/areas were included; Dalits were less involved.</li><li>Swaraj remained unclear.</li><li>Opposition to separate electorates and the Poona Pact created suspicion.</li><li>Muslim League was less active and communalism grew.</li></ol>"
+            }
+          },
+          {
+            qp: "QP20", qno: "Q. 7",
+            altA: {
+              q: "Evaluate the significance of the Rowlatt Act, Jallianwala Bagh incident and Non-Cooperation Movement in strengthening anti-colonial feelings.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Rowlatt Act (1919) allowed imprisonment without trial.</li><li>Gandhi organised Satyagraha against the Act.</li><li>Jallianwala Bagh massacre triggered widespread anger.</li><li>NCM (1920) joined with Khilafat.</li><li>Boycotts of schools, colleges, courts and foreign goods expanded mobilisation.</li></ol>"
+            },
+            altB: {
+              q: "Examine the significance of Champaran, Kheda and Ahmedabad movements in Gandhian politics.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Champaran (1917):</strong> Relief for indigo peasants; mass leadership.</li><li><strong>Kheda (1918):</strong> Revenue relief after crop failure; non-violent resistance.</li><li><strong>Ahmedabad (1918):</strong> Wage dispute support for textile workers.</li><li>Broadened social base and established Satyagraha for nationwide movements.</li></ol>"
+            }
+          }
+        ]
+      },
+      {
+        id: "geography",
+        number: "2",
+        title: "Section B Geography",
+        subtitle: "QP1–QP20 • Complete 5-Mark Questions & Answers",
+        color: "green",
+        items: [
+          {
+            qp: "QP1", qno: "Q. 17",
+            altA: {
+              q: "Describe the institutional reform programmes introduced by the Government of India in the interest of farmers during the post-independence period.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Crop insurance against drought, flood, cyclone, fire and disease.</li><li>Grameen banks, cooperative societies and banks for low-interest loans.</li><li>Kisan Credit Card (KCC).</li><li>Personal Accident Insurance Scheme (PAIS).</li><li>Special weather bulletins, radio/TV agricultural programmes and Minimum Support Price (MSP).</li></ol>"
+            },
+            altB: {
+              q: "Classify manufacturing industries on the basis of their main-use products, giving two examples for each category.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li><strong>Basic or Key Industries:</strong> Supply products/raw materials to manufacture other goods (e.g., iron &amp; steel, copper/aluminium smelting).</li><li><strong>Consumer Industries:</strong> Direct use by consumers (e.g., sugar, toothpaste, paper, sewing machines, fans).</li></ol>"
+            }
+          },
+          {
+            qp: "QP2", qno: "Q. 17",
+            altA: {
+              q: "Explain the steps taken by the government for the development of agriculture.",
+              a: "<p>Land reforms and consolidation of holdings; irrigation facilities; agricultural research and extension; HYV seeds, fertilisers and modern technology; institutional credit; crop insurance; MSP and procurement; storage and marketing.</p>"
+            },
+            altB: {
+              q: "Describe the contributions of agriculture to the Indian economy.",
+              a: "<p>Provides employment, food supply, raw materials to agro-based industries (cotton, jute, sugar, textiles), national income and exports, and supports rural livelihoods (dairy, animal husbandry, horticulture).</p>"
+            }
+          },
+          {
+            qp: "QP3", qno: "Q. 17",
+            altA: {
+              q: "Why are manufacturing industries considered the backbone of economic development?",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Modernises agriculture and reduces dependence on farm income.</li><li>Eradicates unemployment and poverty; reduces regional disparities.</li><li>Exports expand trade and earn foreign exchange.</li><li>Adds value to raw materials and supports other economic sectors.</li></ol>"
+            },
+            altB: {
+              q: "Explain five factors responsible for the location of jute mills along the Hugli river.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Proximity to jute-producing areas.</li><li>Inexpensive water transport and rail/road connectivity.</li><li>Abundant water for processing and cheap labour from nearby states.</li><li>Kolkata provides banking, insurance and export port facilities.</li></ol>"
+            }
+          },
+          {
+            qp: "QP4", qno: "Q. 17",
+            altA: {
+              q: "Give five reasons why multi-purpose river valley projects face scrutiny and opposition.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Sedimentation of river beds and damage to aquatic ecosystems.</li><li>Blocking aquatic migration for spawning.</li><li>Submerging vegetation and settlements.</li><li>Failure to prevent floods during heavy rainfall.</li><li>Induced earthquakes and water pollution.</li></ol>"
+            },
+            altB: {
+              q: "Describe briefly any five traditional water harvesting measures adopted in India.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Western Himalaya diversion channels: kuls and guls.</li><li>West Bengal inundation channels.</li><li>Rajasthan rainfed storage fields: khadins and johads.</li><li>Tankas in arid Rajasthan (Barmer, Phalodi, Bikaner).</li></ol>"
+            }
+          },
+          {
+            qp: "QP5", qno: "Q. 17",
+            altA: {
+              q: "Why do farmers in different parts of India follow different cropping patterns? Explain physical and economic factors.",
+              a: "<p>Relief, soil type, temperature, rainfall and irrigation determine suitability; market demand, prices, input costs, government support policies and transport/storage shape farmers' choices.</p>"
+            },
+            altB: {
+              q: "Analyse the factors responsible for regional variation in cotton production in India.",
+              a: "<p>Cotton requires high temperature, frost-free days, moderate rainfall/irrigation and moisture-retentive black soil. Differences in climate, soil, inputs and processing facilities cause regional variation.</p>"
+            }
+          },
+          {
+            qp: "QP6", qno: "Q. 17",
+            altA: {
+              q: "Elucidate how manufacturing contributes to economic development.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Employment generation</li><li>Value addition to raw materials</li><li>Support to agricultural development</li><li>Promotion of exports and foreign exchange</li><li>Balanced regional development</li></ol>"
+            },
+            altB: {
+              q: "Explain how NTPC's environmentally responsible practices promote sustainable industrial development.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Pollution-control equipment</li><li>Scientific utilisation of fly ash</li><li>Water conservation and recycling</li><li>Afforestation and green-belt development</li><li>Renewable and cleaner energy adoption</li></ol>"
+            }
+          },
+          {
+            qp: "QP7", qno: "Q. 17",
+            altA: {
+              q: "Compare Cotton and Jute in terms of growth requirements, major states, and industrial significance.",
+              a: "<p><strong>Cotton:</strong> Warm climate, moderate rain, black soil; Gujarat, Maharashtra, Telangana, Karnataka, MP; textile &amp; garment raw material. <strong>Jute:</strong> Hot/humid, heavy rain, alluvial soil; West Bengal, Bihar, Assam, Odisha; eco-friendly bags, ropes, mats.</p>"
+            },
+            altB: {
+              q: "Explain five institutional and technical reforms introduced by the Indian government for agriculture.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Land reforms (consolidation, abolition of intermediaries)</li><li>Green Revolution (HYV seeds, fertilisers, irrigation)</li><li>Crop insurance</li><li>Institutional credit (banks, cooperatives)</li><li>Minimum Support Price (MSP)</li></ol>"
+            }
+          },
+          {
+            qp: "QP8", qno: "Q. 17",
+            altA: {
+              q: "Explain any five technological and institutional reforms in Indian agriculture.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Zamindari abolition and land consolidation</li><li>Crop insurance</li><li>Bank and cooperative credit</li><li>Minimum Support Price (MSP)</li><li>Kisan Credit Card (KCC) and Personal Accident Insurance Scheme (PAIS)</li></ol>"
+            },
+            altB: {
+              q: "Compare intensive subsistence farming with commercial farming.",
+              a: "<p><strong>Intensive Subsistence:</strong> Small fragmented plots, high labour, basic tools, family consumption. <strong>Commercial:</strong> Large holdings, capital-intensive, HYV/fertilisers/machinery, market profit.</p>"
+            }
+          },
+          {
+            qp: "QP9", qno: "Q. 17",
+            altA: {
+              q: "Analyse the interdependent relationship between agriculture and manufacturing with examples.",
+              a: "<p>Agriculture supplies raw materials (cotton, sugarcane, jute, oilseeds) to industries; manufacturing provides machinery, fertilisers, pumps and irrigation tools. Higher rural incomes boost industrial demand (e.g., textiles, sugar mills).</p>"
+            },
+            altB: {
+              q: "(a) Why were post-independence institutional reforms needed? (b) Three steps to financially empower farmers.",
+              a: "<p><strong>(a)</strong> To remove zamindari/exploitative tenancy and secure cultivator ownership. <strong>(b)</strong> Institutional credit via banks/cooperatives, Kisan Credit Cards, and crop insurance/support pricing.</p>"
+            }
+          },
+          {
+            qp: "QP10", qno: "Q. 17",
+            altA: {
+              q: "Differentiate between Intensive Subsistence Farming and Commercial Farming in India.",
+              a: "<p><strong>Intensive Subsistence:</strong> High population pressure, labour-intensive, biochemical inputs/irrigation, small holdings. <strong>Commercial:</strong> Modern inputs, higher productivity, larger farms, hired labour, machinery, plantations.</p>"
+            },
+            altB: {
+              q: "Name two important fibre crops in India and specify geographical conditions for their growth.",
+              a: "<p><strong>Cotton:</strong> Drier black soil, high temperature, light rain/irrigation, 210 frost-free days, kharif (6–8 months). <strong>Jute:</strong> Golden fibre, well-drained fertile floodplain soil, high temperature.</p>"
+            }
+          },
+          {
+            qp: "QP11", qno: "Q. 17",
+            altA: {
+              q: "How can a small farmer like Ramesh overcome fragmented land, monsoon reliance and debt traps through reforms?",
+              a: "<p><strong>Technological:</strong> HYV seeds, fertilisers, pesticides, irrigation, farm machinery. <strong>Institutional:</strong> Land consolidation/reforms, crop insurance, low-interest bank/cooperative loans, KCC, radio/TV weather bulletins.</p>"
+            },
+            altB: {
+              q: "Suggest any five measures to make agriculture more successful and profitable in India.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Gene revolution</li><li>Organic farming</li><li>Cooperative farming</li><li>Diversification of cropping pattern</li><li>High-value crops, land reforms, crop insurance, subsidies, storage &amp; marketing</li></ol>"
+            }
+          },
+          {
+            qp: "QP12", qno: "Q. 15",
+            altA: {
+              q: "Explain the main factors responsible for the concentration of jute mills along the Hugli river.",
+              a: "<p>Proximity to jute-producing areas, abundant processing water, inexpensive water transport, cheap labour from West Bengal and neighbouring states, and Kolkata's banking, insurance and export port facilities.</p>"
+            },
+            altB: {
+              q: "Why are sugar mills shifting and concentrating in southern and western states of India?",
+              a: "<p>Higher sucrose content in sugarcane, longer crushing season due to cooler climate, greater success of cooperative sugar mills, and better water resources.</p>"
+            }
+          },
+          {
+            qp: "QP13", qno: "Q. 17",
+            altA: {
+              q: "Explain five factors responsible for iron and steel industries in the Chhotanagpur Plateau.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Rich iron ore, coal, limestone and manganese at low cost.</li><li>Thermal and hydroelectric power.</li><li>Cheap and abundant labour.</li><li>Well-developed rail and road transport.</li><li>Water from Damodar, Subarnarekha and Kharkai rivers.</li></ol>"
+            },
+            altB: {
+              q: "Justify why the manufacturing sector is the backbone of India's economic development.",
+              a: "<p>Employs millions, contributes nearly one-fourth of GDP, raises national income, produces essentials (steel, cement, medicines), earns foreign exchange and drives technological self-reliance.</p>"
+            }
+          },
+          {
+            qp: "QP14", qno: "Q. 17",
+            altA: {
+              q: "Differentiate between subsistence agriculture and commercial agriculture.",
+              a: "<p>Subsistence uses small holdings (&lt;2 ha), family labour, hand tools, manure and monsoon rain for self-consumption; commercial uses larger holdings (&gt;2 ha), machinery, hired labour, chemical fertilisers and irrigation for markets.</p>"
+            },
+            altB: {
+              q: "Which crop group should a farmer shift to amid declining groundwater, and why?",
+              a: "<p><strong>Millets</strong> (jowar, bajra, ragi): reduce groundwater pressure, diversify risk, tolerate dry/semi-arid conditions (50–100 cm rain, 25–30°C), grow in less fertile soils and offer high nutrition.</p>"
+            }
+          },
+          {
+            qp: "QP15", qno: "Q. 17",
+            altA: {
+              q: "Compare climatic, soil and operational requirements for Rice and Wheat in India.",
+              a: "<p><strong>Rice:</strong> &gt;25°C, high humidity, &gt;100 cm rain (or irrigation), alluvial clayey soil (plains/deltas). <strong>Wheat:</strong> Cool growing season, bright sunshine at ripening, 50–75 cm rain, well-drained loamy soil (Ganga-Satluj &amp; Deccan black soil).</p>"
+            },
+            altB: {
+              q: "Describe geographical conditions for sugarcane and operational challenges of the sugar industry.",
+              a: "<p><strong>Conditions:</strong> 21–27°C, 75–100 cm rain, alluvial/black soil, manual labour. <strong>Challenges:</strong> Short crushing season, old machinery lowering sucrose yield, transport delays causing sucrose loss.</p>"
+            }
+          },
+          {
+            qp: "QP16", qno: "Q. 17",
+            altA: {
+              q: "Explain five reasons why India needs to conserve conventional energy and promote renewables.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Conventional sources are exhaustible.</li><li>Reserves are limited.</li><li>Energy demand is rising continuously.</li><li>Excessive use causes pollution.</li><li>Renewables cut dependence on finite fuels and support sustainable development.</li></ol>"
+            },
+            altB: {
+              q: "Explain the negative impacts of mining on human health and the environment.",
+              a: "<p>Mining causes land degradation, deforestation, water/air pollution, occupational health hazards, mine accidents, displacement and biodiversity loss.</p>"
+            }
+          },
+          {
+            qp: "QP17", qno: "Q. 17",
+            altA: {
+              q: "Differentiate between commercial agriculture and subsistence agriculture.",
+              a: "<p><strong>Subsistence:</strong> Entire crop consumed by family, small fragmented plots, food crops, old tools, monsoon-dependent. <strong>Commercial:</strong> Sold in market, large holdings, cash crops (cotton, jute, sugarcane, groundnut), HYV/fertilisers/tractors.</p>"
+            }
+          },
+          {
+            qp: "QP18", qno: "Q. 17",
+            altA: {
+              q: "Explain five reasons why a poor farmer in Odisha still practices subsistence agriculture.",
+              a: "<p>Fragmented/small landholdings, large family dependence, lack of capital for inputs, heavy reliance on monsoon, traditional tools and low productivity.</p>"
+            },
+            altB: {
+              q: "Analyse how technological and institutional reforms have helped farmers.",
+              a: "<p><strong>Technological:</strong> Green/White Revolution, crop insurance, KCC, bank loans, MSP. <strong>Institutional:</strong> First Five-Year Plan land reforms (consolidation, cooperatives, zamindari abolition) and 1980s–90s Land Development Programme.</p>"
+            }
+          },
+          {
+            qp: "QP19", qno: "Q. 17",
+            altA: {
+              q: "Explain the technological and institutional reforms introduced in India to improve agriculture.",
+              a: "<p><strong>Technological:</strong> HYV seeds, chemical fertilisers, pesticides, irrigation, farm machinery. <strong>Institutional:</strong> Land consolidation/reforms, crop insurance, cheap cooperative/rural loans, KCC, radio/TV weather bulletins.</p>"
+            },
+            altB: {
+              q: "Suggest any five ways to make agriculture successful and profitable in India.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Gene revolution</li><li>Organic farming</li><li>Cooperative farming</li><li>Diversification of cropping pattern</li><li>Production of high-value crops</li></ol>"
+            }
+          },
+          {
+            qp: "QP20", qno: "Q. 17",
+            altA: {
+              q: "Examine conditions required for maize cultivation and mention major producing states.",
+              a: "<p>Food and fodder crop; mainly kharif; 21°C–27°C; old alluvial soil; HYV seeds, fertilisers and irrigation. Major states: Karnataka, MP, UP, Bihar, Andhra Pradesh and Telangana.</p>"
+            },
+            altB: {
+              q: "Analyse suitability of pulses for dry conditions and their role in soil fertility.",
+              a: "<p>Need less moisture; tur, urad, moong, masur, peas and gram are protein-rich. As leguminous crops, they fix atmospheric nitrogen and maintain soil fertility in crop rotation.</p>"
+            }
+          }
+        ]
+      },
+      {
+        id: "polsci",
+        number: "3",
+        title: "Section C Political Science",
+        subtitle: "QP1–QP20 • Complete 5-Mark Questions & Answers",
+        color: "blue",
+        items: [
+          {
+            qp: "QP1", qno: "Q. 27",
+            altA: {
+              q: "Examine major challenges confronting political parties and suggest practical reforms.",
+              a: "<p><strong>Challenges:</strong> Lack of internal democracy, dynastic succession, money and muscle power, lack of meaningful voter choice. <strong>Reforms:</strong> Anti-Defection Law, mandatory property/criminal affidavits, organisational elections and income tax returns.</p>"
+            },
+            altB: {
+              q: "Explain the structural changes introduced by the Constitutional Amendment of 1992 for local government.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Mandatory regular elections to local bodies.</li><li>Seat reservations for SC, ST and OBC.</li><li>At least one-third seats reserved for women.</li><li>Independent State Election Commission.</li><li>Sharing powers and revenue with local bodies.</li></ol>"
+            }
+          },
+          {
+            qp: "QP2", qno: "Q. 28",
+            altA: {
+              q: "What are the key features of Indian federalism?",
+              a: "<p>Two or more government tiers; same citizens governed by different levels; constitutional division of powers; rigid amendment rules; courts settle disputes; revenue division; strengthened by linguistic states, language policy and decentralisation.</p>"
+            },
+            altB: {
+              q: "Explain the objectives of the Panchayati Raj system in India.",
+              a: "<p>Strengthen local self-government, deepen democracy via citizen participation, meet local needs, improve programme execution and increase women's and disadvantaged groups' representation.</p>"
+            }
+          },
+          {
+            qp: "QP3", qno: "Q. 27",
+            altA: {
+              q: "State the various functions political parties perform in a democracy.",
+              a: "<p>Contest elections, put forward policies/programmes, make laws, form and run governments, act as opposition, shape public opinion, provide access to welfare schemes and recruit leaders.</p>"
+            },
+            altB: {
+              q: "What are the various challenges faced by political parties?",
+              a: "<p>Lack of internal democracy, dynastic succession, money and muscle power, lack of meaningful choice and shifting ideologies/alliances.</p>"
+            }
+          },
+          {
+            qp: "QP4", qno: "Q. 27",
+            altA: {
+              q: "Write any five functions of political parties in a representative democracy.",
+              a: "<p>Contest elections, present policies/programmes, decisive role in law-making, form/run government, act as opposition, shape public opinion and link citizens to welfare schemes.</p>"
+            },
+            altB: {
+              q: "What changes were introduced in India in 1992 to strengthen local governments?",
+              a: "<p>Mandatory elections, SC/ST/OBC reservations, minimum 1/3rd seats for women, State Election Commission and power/resource transfer.</p>"
+            }
+          },
+          {
+            qp: "QP5", qno: "Q. 27",
+            altA: {
+              q: "How does federalism help manage social, cultural and linguistic diversity in India?",
+              a: "<p>Divides power across Union, State and Local levels; linguistic state reorganisation; protective language policy; accommodation of regional/cultural differences.</p>"
+            },
+            altB: {
+              q: "Why was decentralisation necessary in India? Explain five features of local self-government.",
+              a: "<p>Brings decisions closer to people. 73rd/74th Amendments provide regular polls, SC/ST/women reservations, 5-year term, State Election &amp; Finance Commissions and devolved functions.</p>"
+            }
+          },
+          {
+            qp: "QP6", qno: "Q. 27",
+            altA: {
+              q: "Explain why political parties are essential by analysing their major functions.",
+              a: "<p>Contest elections, form/run government, formulate policies, shape public opinion, act as opposition and provide access to government machinery.</p>"
+            },
+            altB: {
+              q: "Explain five major challenges faced by political parties in India.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Dynastic succession</li><li>Money and muscle power</li><li>No meaningful choice</li><li>Widespread corruption and malpractices</li><li>Lack of internal democracy</li></ol>"
+            }
+          },
+          {
+            qp: "QP7", qno: "Q. 27",
+            altA: {
+              q: "Explain decentralisation changes in the Constitution after 1992.",
+              a: "<p>Mandatory elections, SC/ST/OBC reservations, 1/3rd (33%) seats for women, State Election Commission, and required sharing of powers and revenue.</p>"
+            },
+            altB: {
+              q: "Justify with major features that India is a federal country.",
+              a: "<p>Two/three tiers of government, Union/State/Concurrent lists, constitutional supremacy, independent judiciary and financial autonomy.</p>"
+            }
+          },
+          {
+            qp: "QP8", qno: "Q. 27",
+            altA: {
+              q: "In which ways do political parties play an important role in a democracy?",
+              a: "<p>Contest elections, propose policies, make laws, form governments and act as opposition holding rulers accountable.</p>"
+            },
+            altB: {
+              q: "Analyse major institutional challenges and suggest reforms for political parties in India.",
+              a: "<p><strong>Challenges:</strong> Internal democracy, dynasty, money/muscle, limited choice. <strong>Reforms:</strong> Anti-defection law, financial audits, asset/criminal affidavits, state funding.</p>"
+            }
+          },
+          {
+            qp: "QP9", qno: "Q. 28",
+            altA: {
+              q: "\"Constitutional provisions are necessary for the success of federalism.\" Explain in India's context.",
+              a: "<p>Clear power division (Union, State, Concurrent lists), protected autonomy, amendment safeguards and independent judicial dispute resolution.</p>"
+            },
+            altB: {
+              q: "What amendments made the third tier of democracy more powerful and effective?",
+              a: "<p>Mandatory elections, SC/ST/women reservations, fixed 5-year term, State Election Commissions and State Finance Commissions.</p>"
+            }
+          },
+          {
+            qp: "QP10", qno: "Q. 27",
+            altA: {
+              q: "Explain any five key features of federalism.",
+              a: "<p>Two/more tiers, governing same citizens, specified jurisdictions, non-unilateral constitutional change, judicial interpretation and specified revenue sources.</p>"
+            },
+            altB: {
+              q: "Explain five factors contributing to the success of federalism in India.",
+              a: "<p>Union/State/Concurrent &amp; residuary powers, linguistic states, flexible language policy, centre-state power sharing and decentralisation.</p>"
+            }
+          },
+          {
+            qp: "QP11", qno: "Q. 27",
+            altA: {
+              q: "Mention five features that make India a federal country.",
+              a: "<p>Two/more levels, own jurisdiction, constitutional specification, mutual consent for changes, court interpretation and Supreme Court as umpire.</p>"
+            },
+            altB: {
+              q: "Explain five main features of the Panchayati Raj system under the 1992 Amendment.",
+              a: "<p>Third tier of government, regular elections, SC/ST/OBC reservations, women's reservation and State Election Commission.</p>"
+            }
+          },
+          {
+            qp: "QP12", qno: "Q. 29",
+            altA: {
+              q: "Explain in brief the serious challenges before political parties.",
+              a: "<p>Lack of internal democracy, dynastic succession, money and muscle power, lack of meaningful choices and need for greater transparency.</p>"
+            },
+            altB: {
+              q: "Explain the significant role of political parties in democracy.",
+              a: "<p>Contest elections, put forward policies, make laws, shape public opinion, form/run governments, act as opposition and link citizens to welfare schemes.</p>"
+            }
+          },
+          {
+            qp: "QP13", qno: "Q. 27",
+            altA: {
+              q: "Justify that political parties are essential by explaining five functions.",
+              a: "<p>Contesting elections, formulating policies/programmes, making laws, forming/running government and acting as opposition.</p>"
+            },
+            altB: {
+              q: "Explain any four major challenges faced by political parties in India.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Lack of internal democracy</li><li>Growing influence of money and muscle power</li><li>Dynastic succession</li><li>Lack of meaningful choice</li></ol>"
+            }
+          },
+          {
+            qp: "QP14", qno: "Q. 27",
+            altA: {
+              q: "Has federalism succeeded in India? Substantiate with policies.",
+              a: "<p><strong>Linguistic States:</strong> United diversity. <strong>Language Policy:</strong> No single national language; Hindi + 21 scheduled languages; English continued. <strong>Centre-State Relations:</strong> Coalition era boosted autonomy. <strong>Decentralisation:</strong> Local bodies deepened democracy.</p>"
+            },
+            altB: {
+              q: "Justify that local governments have made a significant impact yet face difficulties.",
+              a: "<p><strong>Impact:</strong> Deepened democracy and empowered women (1/3rd seats). <strong>Difficulties:</strong> Irregular gram sabhas, limited transferred powers and inadequate funds.</p>"
+            }
+          },
+          {
+            qp: "QP15", qno: "Q. 27",
+            altA: {
+              q: "Explain how federalism is practised in India (Linguistic States, Language Policy, Centre-State Relations).",
+              a: "<p>Reorganisation from 1956 strengthened unity; no single national language (Hindi + 21 scheduled + English); post-1990 coalitions and Article 356 safeguards increased state autonomy.</p>"
+            },
+            altB: {
+              q: "Differentiate between 'Coming Together' and 'Holding Together' federations.",
+              a: "<p><strong>Coming Together:</strong> Independent states pool sovereignty with equal powers (USA, Switzerland, Australia). <strong>Holding Together:</strong> Large country divides power; stronger centre/asymmetrical units (India, Spain, Belgium).</p>"
+            }
+          },
+          {
+            qp: "QP16", qno: "Q. 27",
+            altA: {
+              q: "Analyse the flexible approach towards regional diversity in India's federalism.",
+              a: "<p>Linguistic reorganisation, avoiding sole imposition of Hindi, and accommodating regional demands in Centre-State relations strengthened unity in diversity.</p>"
+            },
+            altB: {
+              q: "Justify decentralisation with reference to the 1992 Amendment and local governments.",
+              a: "<p>Constitutional status, regular polls, reservations, devolved functions, State Election &amp; Finance Commissions strengthened grassroots democracy.</p>"
+            }
+          },
+          {
+            qp: "QP17", qno: "Q. 27",
+            altA: {
+              q: "Why has federalism succeeded in India? Explain the policies adopted.",
+              a: "<p>Three-fold constitutional lists, democratic culture respecting diversity, linguistic states (e.g., Nagaland, Uttarakhand, Jharkhand, Telangana) and post-1990 coalition politics.</p>"
+            }
+          },
+          {
+            qp: "QP18", qno: "Q. 27",
+            altA: {
+              q: "Justify that creating linguistic states was the first and major test for Indian democracy.",
+              a: "<p>Despite early fears of disunity, the States Reorganisation Act, 1956 accommodated linguistic/regional aspirations while preserving national unity.</p>"
+            }
+          },
+          {
+            qp: "QP19", qno: "Q. 27",
+            altA: {
+              q: "What steps were taken by the government to decentralise power in India?",
+              a: "<p>1992 Constitutional Amendment made elections mandatory, reserved SC/ST/OBC and 1/3rd women's seats, created State Election Commissions and mandated power/revenue sharing.</p>"
+            },
+            altB: {
+              q: "Explain the language policy of independent India.",
+              a: "<p>No single national language; 22 scheduled languages; central exams can be taken in them; states have regional official languages; English continued alongside Hindi.</p>"
+            }
+          },
+          {
+            qp: "QP20", qno: "Q. 27",
+            altA: {
+              q: "Analyse features establishing a country as a federal system.",
+              a: "<p>Multiple levels, constitutional division of powers, constitutional supremacy, independent judiciary and political cooperation/coalitions.</p>"
+            },
+            altB: {
+              q: "Analyse constitutional and political conditions for federalism to function effectively.",
+              a: "<p>Clear division, constitutional supremacy, autonomy, impartial judiciary, adequate financial resources and mutual respect/cooperation.</p>"
+            }
+          }
+        ]
+      },
+      {
+        id: "economics",
+        number: "4",
+        title: "Section D Economics",
+        subtitle: "QP1–QP20 • Complete 5-Mark Questions & Answers",
+        color: "purple",
+        items: [
+          {
+            qp: "QP1", qno: "Q. 38",
+            altA: {
+              q: "States X (IMR 32, Lit 78%, NAR 61%), Y (IMR 8, Lit 96%, NAR 91%), Z (IMR 40, Lit 65%, NAR 50%): 38.1 Why are Literacy & IMR critical? 38.2 Why is PCI incomplete? 38.3 Two policy areas for Z.",
+              a: "<p><strong>38.1:</strong> They reflect actual health, education and quality of life. <strong>38.2:</strong> Averages hide inequality and ignore non-material essentials (healthcare, education, safety, clean environment). <strong>38.3:</strong> Upgrade healthcare/maternal care to lower IMR, and improve primary/secondary schooling.</p>"
+            },
+            altB: {
+              q: "Define sustainable development and explain why it is crucial for India.",
+              a: "<p>Meeting present needs without compromising future generations. India relies on finite groundwater and fossil fuels; pollution hurts health and productivity, so sustainable planning prevents ecological collapse.</p>"
+            }
+          },
+          {
+            qp: "QP2", qno: "Q. 38",
+            altA: {
+              q: "Explain development. Why do different people have different developmental goals?",
+              a: "<p>Improvement in quality of life (income plus education, health, security, equality, freedom). Goals differ due to situations, occupations, income, social background and aspirations, and can conflict.</p>"
+            },
+            altB: {
+              q: "Why is income alone not an adequate indicator of development?",
+              a: "<p>People value health, education, equality, security, freedom and clean environment; averages mask inequality and living conditions.</p>"
+            }
+          },
+          {
+            qp: "QP3", qno: "Q. 38",
+            altA: {
+              q: "Classify economic sectors by nature of activity with main features.",
+              a: "<p><strong>Primary:</strong> Direct use of natural resources (agriculture, mining, fishing). <strong>Secondary:</strong> Manufacturing/processing (construction, textiles). <strong>Tertiary:</strong> Services (transport, banking, health, education).</p>"
+            },
+            altB: {
+              q: "Compare employment conditions in Organised and Unorganised sectors.",
+              a: "<p><strong>Organised:</strong> Registered, regulated, job security, fixed hours/overtime, PF/gratuity/paid leave. <strong>Unorganised:</strong> Outside control, scattered, low/irregular pay, insecure, no benefits.</p>"
+            }
+          },
+          {
+            qp: "QP4", qno: "Q. 38",
+            altA: {
+              q: "How does the World Bank classify countries on development, and what are its drawbacks?",
+              a: "<p>Uses per capita income (high/middle/low groups). Drawback: average hides inequality and ignores health, education and public facilities.</p>"
+            },
+            altB: {
+              q: "Justify why UNDP criteria are better than World Bank criteria.",
+              a: "<p>UNDP's HDI combines health (life expectancy), education (enrolment/literacy) and PPP per capita income, capturing human well-being beyond averages.</p>"
+            }
+          },
+          {
+            qp: "QP5", qno: "Q. 38",
+            altA: {
+              q: "Name one non-income indicator, explain its importance, and give two limits of income alone.",
+              a: "<p><strong>Indicator:</strong> Literacy rate / life expectancy / IMR. <strong>Importance:</strong> Shows quality of health and education. <strong>Limits:</strong> Hides income distribution and omits public facilities.</p>"
+            },
+            altB: {
+              q: "What does Kerala's lower PCI but stronger health/education show?",
+              a: "<p>Income is only one dimension; literacy and public healthcare/education facilities strongly shape quality of life.</p>"
+            }
+          },
+          {
+            qp: "QP6", qno: "Q. 38",
+            altA: {
+              q: "Compare formal and informal credit; why expand formal credit?",
+              a: "<p>Formal (banks, cooperatives) charges lower, RBI-regulated rates with documentation; informal (moneylenders, traders) charges high rates with fewer formalities. Expanding formal credit prevents debt traps.</p>"
+            },
+            altB: {
+              q: "Analyse five advantages of Self-Help Groups (SHGs).",
+              a: "<p>Regular savings, reasonable loans, lower moneylender reliance, bank loan access, self-employment, financial awareness, collective support and empowerment.</p>"
+            }
+          },
+          {
+            qp: "QP7", qno: "Q. 38",
+            altA: {
+              q: "Why is sustainability important for development? Give examples of threats.",
+              a: "<p>Balances present and future needs, monitors resource degradation, controls pollution and replenishes resources (e.g., replanting trees).</p>"
+            },
+            altB: {
+              q: "Explain limitations of using average per capita income.",
+              a: "<p>Narrow metric, masks rich–poor divides, ignores literacy/health/life expectancy and neglects extreme poverty.</p>"
+            }
+          },
+          {
+            qp: "QP8", qno: "Q. 38",
+            altA: {
+              q: "Analyse the role of the Tertiary sector in Indian growth and three reasons for expansion.",
+              a: "<p>Driven by government basic services, demand from agriculture/industry (transport, storage, trade), rising incomes (tourism, private health/education) and ICT growth.</p>"
+            }
+          },
+          {
+            qp: "QP9", qno: "Q. 39",
+            altA: {
+              q: "Explain 'Human Development' and three UNDP indicators using Country X vs Y.",
+              a: "<p>Expanding choices and capabilities. UNDP HDI: (1) Health (life expectancy), (2) Education (mean/expected schooling), (3) Standard of living (GNI per capita PPP). High PCI without health/education yields lower HDI.</p>"
+            },
+            altB: {
+              q: "Justify: \"Consequences of environmental degradation do not respect boundaries.\"",
+              a: "<p>Pollution crosses borders, rivers carry contaminants, greenhouse gases drive global climate change and biodiversity loss requires cooperation.</p>"
+            }
+          },
+          {
+            qp: "QP10", qno: "Q. 38",
+            altA: {
+              q: "Justify that environmental degradation does not respect boundaries.",
+              a: "<p>Linked futures, global pollution, depletion of fossil fuels and groundwater, and global warming.</p>"
+            },
+            altB: {
+              q: "How do UNDP indicators differ from World Bank indicators?",
+              a: "<p>World Bank uses per capita income (WDR); UNDP's HDR uses education, health status and per capita income.</p>"
+            }
+          },
+          {
+            qp: "QP11", qno: "Q. 38",
+            altA: {
+              q: "Explain five features distinguishing organised (Manohar) vs unorganised (Narayanan) workers.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Registration &amp; legal compliance</li><li>Job security</li><li>Fixed working hours &amp; overtime</li><li>Regular salaries &amp; leave/PF/gratuity</li><li>Social security &amp; safe conditions</li></ol>"
+            },
+            altB: {
+              q: "Give five reasons why the service sector became India's largest producing sector.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Essential public services</li><li>Growth of agriculture &amp; industry</li><li>Rising incomes &amp; lifestyle demand</li><li>ICT &amp; IT-enabled services</li><li>Demand for specialised professionals</li></ol>"
+            }
+          },
+          {
+            qp: "QP12", qno: "Q. 37",
+            altA: {
+              q: "Why must banks and cooperatives expand rural lending?",
+              a: "<p>Reduces exploitative informal loans, funds agriculture and small units, creates rural jobs and spreads regulated, affordable credit.</p>"
+            },
+            altB: {
+              q: "Why do we need to expand formal sources of credit in India?",
+              a: "<p>Prevents debt traps from high-interest moneylenders, lowers borrowing costs and enables equitable access to credit.</p>"
+            }
+          },
+          {
+            qp: "QP13", qno: "Q. 38",
+            altA: {
+              q: "Which sector would Ravi prefer and why (five reasons)?",
+              a: "<p><strong>Organised Sector:</strong> Job security, fixed hours/overtime, guaranteed fair wages, paid leave/PF/medical insurance and safe registered workplaces.</p>"
+            },
+            altB: {
+              q: "Highlight five ways to increase employment in India.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Irrigation &amp; cheap farm credit</li><li>Tourism &amp; regional crafts</li><li>Schools &amp; hospitals</li><li>Semi-rural agro-processing units</li><li>Roads, railways &amp; cold storage</li></ol>"
+            }
+          },
+          {
+            qp: "QP14", qno: "Q. 38",
+            altA: {
+              q: "Income vs public facilities case (38.1–38.3).",
+              a: "<p><strong>38.1:</strong> No; quality of life depends on hospitals, schools and clean water. <strong>38.2:</strong> Improve health, safety and productivity, especially for lower incomes. <strong>38.3:</strong> Reduce inequality and equalize opportunity.</p>"
+            },
+            altB: {
+              q: "Literacy & IMR data for P, Q, R (38.1–38.4).",
+              a: "<p><strong>38.1:</strong> Country P (8). <strong>38.2:</strong> Higher literacy aligns with lower IMR. <strong>38.3:</strong> Reflects healthcare, nutrition and sanitation. <strong>38.4:</strong> No; development is multidimensional.</p>"
+            }
+          },
+          {
+            qp: "QP15", qno: "Q. 38",
+            altA: {
+              q: "Are two countries with equal average income equally developed? Give reasons.",
+              a: "<p>No. PCI hides inequality, misses freedom/dignity, and lower IMR/better schooling reflect superior public health and human capabilities.</p>"
+            },
+            altB: {
+              q: "Compare Human Development (UNDP) and Per Capita Income (World Bank) approaches.",
+              a: "<p>World Bank uses monetary average (PPP); UNDP measures health, schooling and GNI. Example: Kerala ranks higher than Haryana/Maharashtra on HDI despite lower PCI.</p>"
+            }
+          },
+          {
+            qp: "QP16", qno: "Q. 38",
+            altA: {
+              q: "Why is income-only comparison incomplete between Country X and Y? What dimensions matter?",
+              a: "<p>Examine health (life expectancy, IMR), education (literacy, enrolment), public facilities (water, sanitation), standard of living, equality and sustainability.</p>"
+            },
+            altB: {
+              q: "Evaluate a village factory bringing jobs but pollution and water loss.",
+              a: "<p>Sustainable development challenge: balance jobs/income with effluent treatment, water conservation and protecting future generations.</p>"
+            }
+          },
+          {
+            qp: "QP17", qno: "Q. 38",
+            altA: {
+              q: "What is HDI? Explain main criteria according to the 1990 UNDP Report.",
+              a: "<p>Human Development Index compares countries by educational levels, health status (life expectancy) and per capita income, focusing on citizens' well-being.</p>"
+            }
+          },
+          {
+            qp: "QP18", qno: "Q. 38",
+            altA: {
+              q: "States P, Q, R table: (a) Highest literacy (b) Compare P & Q (c) Two focus areas for Q.",
+              a: "<p><strong>(a)</strong> State P (92%). <strong>(b)</strong> Literacy: P (92%) &gt; Q (71%); IMR: P (8) &lt; Q (32). <strong>(c)</strong> Upgrade education/attendance and healthcare to reduce IMR.</p>"
+            },
+            altB: {
+              q: "Evaluate sustainable development for groundwater, crude oil, and three measures.",
+              a: "<p>Over-pumping depletes aquifers; oil exhaustion and emissions harm climate. Measures: renewables, water/resource conservation, public transport &amp; afforestation.</p>"
+            }
+          },
+          {
+            qp: "QP19", qno: "Q. 38",
+            altA: {
+              q: "Why do governments undertake public sector activities?",
+              a: "<p>Private sector may not supply essential infrastructure (roads, bridges, railways, dams, power) affordably or at scale; government ensures universal access.</p>"
+            },
+            altB: {
+              q: "Suggest five ways to protect unorganised sector workers.",
+              a: "<ol class='list-decimal list-inside space-y-1.5'><li>Enforce labour laws</li><li>Ensure minimum wages</li><li>Legal job security</li><li>Provident Fund &amp; welfare funds</li><li>ESI/medical care &amp; cheap credit</li></ol>"
+            }
+          },
+          {
+            qp: "QP20", qno: "Q. 38",
+            altA: {
+              q: "Haryana, Kerala, Bihar data (A–D).",
+              a: "<p><strong>A:</strong> Haryana. <strong>B:</strong> Kerala (public health/education lower IMR). <strong>C:</strong> PCI hides health, education, equality and distribution. <strong>D:</strong> Collective public facilities raise quality of life broadly.</p>"
+            },
+            altB: {
+              q: "Analyse: \"An increase in average income does not necessarily ensure overall development.\"",
+              a: "<p>Average income hides disparities, neglects non-material rights/respect, and cannot replace public investment in healthcare, education and clean environment.</p>"
+            }
+          }
+        ]
+      }
+    ];
+
+    const palette = {
+      orange: {
+        header: "bg-orange-50 dark:bg-orange-950/30 border-orange-200 dark:border-orange-900/50",
+        badge: "bg-orange-600 text-white",
+        qp: "bg-orange-100 text-orange-800 dark:bg-orange-900/60 dark:text-orange-200",
+        border: "border-l-orange-500",
+        activePill: "ring-2 ring-orange-500 bg-orange-600 text-white border-orange-600 dark:bg-orange-600 dark:text-white"
+      },
+      green: {
+        header: "bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-900/50",
+        badge: "bg-green-600 text-white",
+        qp: "bg-green-100 text-green-800 dark:bg-green-900/60 dark:text-green-200",
+        border: "border-l-green-500",
+        activePill: "ring-2 ring-green-500 bg-green-600 text-white border-green-600 dark:bg-green-600 dark:text-white"
+      },
+      blue: {
+        header: "bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-900/50",
+        badge: "bg-blue-600 text-white",
+        qp: "bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200",
+        border: "border-l-blue-500",
+        activePill: "ring-2 ring-blue-500 bg-blue-600 text-white border-blue-600 dark:bg-blue-600 dark:text-white"
+      },
+      purple: {
+        header: "bg-purple-50 dark:bg-purple-950/30 border-purple-200 dark:border-purple-900/50",
+        badge: "bg-purple-600 text-white",
+        qp: "bg-purple-100 text-purple-800 dark:bg-purple-900/60 dark:text-purple-200",
+        border: "border-l-purple-500",
+        activePill: "ring-2 ring-purple-500 bg-purple-600 text-white border-purple-600 dark:bg-purple-600 dark:text-white"
+      }
+    };
+
+    let selectedSection = "all";
+
+    function openSection(sectionId) {
+      selectedSection = sectionId;
+      document.getElementById("allBtnWrap").classList.toggle("hidden", sectionId === "all");
+
+      document.querySelectorAll(".sec-pill").forEach(btn => {
+        const id = btn.dataset.pill;
+        const sec = studyData.find(s => s.id === id);
+        const activeClasses = palette[sec.color].activePill.split(" ");
+        btn.classList.remove(...activeClasses);
+        if (id === sectionId) {
+          btn.classList.add(...activeClasses);
+        }
+      });
+
+      renderSections();
+    }
+
+    function toggleCard(id) {
+      const panel = document.getElementById(id);
+      const arrow = document.getElementById("arrow-" + id);
+      if (panel) panel.classList.toggle("open");
+      if (arrow) arrow.classList.toggle("rotate-180");
+    }
+
+    function toggleAll(expand) {
+      document.querySelectorAll(".answer-content").forEach(el => el.classList.toggle("open", expand));
+      document.querySelectorAll(".arrow-icon").forEach(el => el.classList.toggle("rotate-180", expand));
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    }
+
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+
+    function renderSections() {
+      const container = document.getElementById("sectionsContainer");
+      container.innerHTML = "";
+
+      const sectionsToShow = selectedSection === "all"
+        ? studyData
+        : studyData.filter(s => s.id === selectedSection);
+
+      sectionsToShow.forEach(sec => {
+        const c = palette[sec.color];
+        const secEl = document.createElement("section");
+        secEl.className = "space-y-3";
+
+        secEl.innerHTML = `
+          <div class="p-4 rounded-2xl border ${c.header} flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl ${c.badge} flex items-center justify-center font-extrabold">${sec.number}</span>
+            <div>
+              <h2 class="text-lg font-extrabold">${sec.number}. ${sec.title}</h2>
+              <p class="text-xs text-slate-600 dark:text-slate-400">${sec.subtitle}</p>
+            </div>
+          </div>
+        `;
+
+        sec.items.forEach((item, idx) => {
+          const id = `ans-${sec.id}-${idx}`;
+          const card = document.createElement("article");
+          card.className = `rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-l-4 ${c.border} overflow-hidden`;
+
+          card.innerHTML = `
+            <button type="button" onclick="toggleCard('${id}')" class="w-full text-left p-4 flex items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-xs font-bold ${c.qp}">${item.qp}</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800">${item.qno}</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800">5 Marks</span>
+                </div>
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">${item.altA.q}</p>
+                ${item.altB ? `<p class="text-sm font-semibold text-slate-800 dark:text-slate-100"><strong class="uppercase text-indigo-600 dark:text-indigo-400">OR:</strong> ${item.altB.q}</p>` : ""}
+              </div>
+              <span id="arrow-${id}" class="arrow-icon text-slate-400 transition-transform shrink-0 mt-1">▼</span>
+            </button>
+            <div id="${id}" class="answer-content">
+              <div class="answer-inner">
+                <div class="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-sm space-y-2">
+                  <div class="font-bold text-emerald-700 dark:text-emerald-300 text-xs uppercase">${item.altB ? "Alternative A Answer" : "Answer"}</div>
+                  <div class="text-slate-700 dark:text-slate-300">${item.altA.a}</div>
+                  ${item.altB ? `
+                    <div class="pt-2 border-t border-slate-200 dark:border-slate-700">
+                      <div class="font-bold text-slate-600 dark:text-slate-300 text-xs uppercase mb-1">Alternative B (OR) Answer</div>
+                      <div class="text-slate-700 dark:text-slate-300">${item.altB.a}</div>
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+          secEl.appendChild(card);
+        });
+
+        container.appendChild(secEl);
+      });
+    }
+
+    renderSections();
+  </script>
+</body>
+</html>
+
+```

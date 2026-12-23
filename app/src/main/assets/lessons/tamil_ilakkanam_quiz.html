@@ -1,0 +1,88 @@
+<!doctype html><html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1914">
+<title>10-ஆம் வகுப்பு தமிழ் இலக்கணம்</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1410;--card:#14221c;--ink:#edf5f0;--muted:#9cb5a7;--leaf:#2f8f66;--gold:#e8a913;--red:#e05a6a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans Tamil",Latha,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+header{background:#123828;color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 18px;border-bottom:6px double var(--gold)}h1{margin:0;font-size:1.4rem}header>div{color:#cfe3d7}
+main{max-width:640px;margin:auto;padding:14px}
+button,select{font:inherit;min-height:44px;padding:8px 14px;border:1.5px solid var(--leaf);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.88;cursor:default}
+button.on{background:var(--gold);border-color:var(--gold);color:#14221c;font-weight:700}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.card{background:var(--card);border-left:5px solid var(--leaf);border-radius:8px 16px 16px 8px;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.star{border-left-color:var(--red)}.opt{display:block;width:100%;text-align:left;margin-top:8px}
+.ok{background:#164a32!important;border-color:#34d399!important;color:#ecfdf5!important}
+.no{background:#4c1d24!important;border-color:#fb7185!important;color:#fff1f2!important}
+details{margin-top:6px}summary{cursor:pointer;color:#6ee7b7;font-weight:700;padding:4px 0}progress{width:100%;accent-color:var(--gold);height:8px;margin-bottom:10px}
+</style></head><body>
+<header><h1>தமிழ் இலக்கணம்: வினா–விடை</h1><div>CBSE 10-ஆம் வகுப்பு, 40 வினாக்கள்</div></header>
+<main><div class="bar"><button id="r" class="on">படிக்க</button><button id="q">வினாடி வினா</button><select id="s" aria-label="பகுதி"></select></div><div id="v"></div></main>
+<script>
+const S=["தொடர்","திணை, பால், வழு","பொருள் இலக்கணம்","யாப்பு"];
+// [பகுதி, வினா, விடை, தவறான தெரிவுகள், குறிப்பு]
+const D=[
+[0,"ஒரு தொடரில் சொற்களுக்கு இடையில் சொல்லோ உருபோ மறைந்து வருவது","தொகைநிலைத் தொடர்","தொகாநிலைத் தொடர்|விளித் தொடர்|அடுக்குத் தொடர்"],
+[0,"தொகைநிலைத் தொடரின் வகைகள் எத்தனை?","6","4|5|9","வேற்றுமை, வினை, பண்பு, உவமை, உம்மை, அன்மொழி"],
+[0,"வேற்றுமை உருபுகள் மறைந்து வந்து பொருள் தருவது","வேற்றுமைத் தொகை","வேற்றுமைத் தொடர்|வினைத்தொகை|பண்புத்தொகை"],
+[0,"வேற்றுமை உருபுகள் வெளிப்படையாக வந்து பொருள் தருவது","வேற்றுமைத் தொடர்","வேற்றுமைத் தொகை|உம்மைத்தொகை|அன்மொழித்தொகை","வேற்றுமைத் தொகாநிலைத் தொடர்"],
+[0,"உவம உருபுகள் மறைந்து வருவது","உவமைத் தொகை","உம்மைத்தொகை|பண்புத்தொகை|வினைத்தொகை"],
+[1,"திணை எத்தனை வகைப்படும்?","2","3|5|7","உயர்திணை, அஃறிணை"],
+[1,"பால் என்பது எதன் உட்பிரிவு?","திணை","இடம்|காலம்|வழு"],
+[1,"உயர்திணையின் பிரிவுகள் எத்தனை?","3","2|4|5","ஆண்பால், பெண்பால், பலர்பால்"],
+[1,"அஃறிணையின் பிரிவுகள் எத்தனை?","2","3|4|5","ஒன்றன்பால், பலவின்பால்"],
+[1,"இடம் எத்தனை வகைப்படும்?","3","2|4|5","தன்மை, முன்னிலை, படர்க்கை"],
+[1,"இலக்கண முறையின்றிப் பேசுவதும் எழுதுவதும்","வழு","வழாநிலை|வழுவமைதி|மரபு"],
+[1,"திணை என்பதன் பொருள்","ஒழுக்கம்","நிலம்|காலம்|இடம்"],
+[1,"பிழையுடையது எனினும் ஒரு காரணம் கருதிப் பிழையன்று என ஏற்பது","வழுவமைதி","வழு|வழாநிலை|மரபு"],
+[2,"பொருள் இலக்கணம் எத்தனை வகைப்படும்?","2","3|5|7","அகம், புறம்"],
+[2,"தலைவன், தலைவி உறவு நிலைகளைக் கூறுவது","அகப்பொருள்","புறப்பொருள்|யாப்பு|அணி","அகம் = காதல் வாழ்க்கை. புறம் = வீரம், போர் முதலியன.",1],
+[2,"அகத்திணைக்குள் அடங்காதவை எல்லாம்","புறத்திணை","அன்பின் ஐந்திணை|கைக்கிளை|பெருந்திணை"],
+[2,"அகத்திணைகள் எத்தனை வகைப்படும்?","7","5|6|12","கைக்கிளை, ஐந்திணை, பெருந்திணை"],
+[2,"அன்பின் திணைகள் எத்தனை?","5","4|7|12","குறிஞ்சி, முல்லை, மருதம், நெய்தல், பாலை"],
+[2,"நிலமும் பொழுதும்","முதற்பொருள்","கருப்பொருள்|உரிப்பொருள்|அகப்பொருள்"],
+[2,"ஓர் ஆண்டின் ஆறு கூறுகள்","பெரும்பொழுது","சிறுபொழுது|முதற்பொருள்|கருப்பொருள்"],
+[2,"ஒரு நாளின் ஆறு கூறுகள்","சிறுபொழுது","பெரும்பொழுது|முதற்பொருள்|உரிப்பொருள்"],
+[2,"ஆறு பெரும்பொழுதுகளையும் பெறும் திணைகள் எவை?","மருதம், நெய்தல்","குறிஞ்சி, முல்லை|முல்லை, பாலை|குறிஞ்சி, நெய்தல்","எண்ணிக்கை (2) மட்டும் போதாது; திணைப் பெயர்களை எழுதவும்.",1],
+[2,"அகப்பாடல்களுக்கு உரிய பொருள்","அகப்பொருள்","புறப்பொருள்|முதற்பொருள்|கருப்பொருள்"],
+[2,"புறவொழுக்கங்கள் பற்றிக் கூறும் இலக்கியப் பாடல்கள்","புறப்பாடல்கள்","அகப்பாடல்கள்|தனிப்பாடல்கள்|நாட்டுப்புறப் பாடல்கள்"],
+[2,"புறத்திணைகள் எத்தனை வகைப்படும்?","12","5|7|10","வெட்சி, கரந்தை, வஞ்சி, காஞ்சி, நொச்சி, உழிஞை, தும்பை, வாகை, பாடாண், பொதுவியல், கைக்கிளை, பெருந்திணை"],
+[2,"ஆநிரை மீட்டல் எந்தத் திணை?","கரந்தை","வெட்சி|வஞ்சி|காஞ்சி"],
+[2,"மதிலை முற்றுகையிடுதல் எந்தத் திணை?","உழிஞை","நொச்சி|தும்பை|வஞ்சி"],
+[2,"வெற்றி பெற்ற அரசர் சூடும் பூ","வாகை","தும்பை|காஞ்சி|வெட்சி"],
+[2,"ஒருதலைக் காமம்","கைக்கிளை","பெருந்திணை|பாலை|பாடாண்"],
+[2,"பொருந்தாக் காமம்","பெருந்திணை","கைக்கிளை|பொதுவியல்|குறிஞ்சி"],
+[3,"யாப்பின் உறுப்புகள் எத்தனை?","6","4|5|7","எழுத்து, அசை, சீர், தளை, அடி, தொடை"],
+[3,"பா எத்தனை வகைப்படும்?","4","3|5|6","வெண்பா, ஆசிரியப்பா, கலிப்பா, வஞ்சிப்பா"],
+[3,"பாவின் ஓசைகள் எத்தனை?","4","3|5|6"],
+[3,"குறளும் நாலடியாரும் எவ்வகைப் பா?","வெண்பா","ஆசிரியப்பா|கலிப்பா|வஞ்சிப்பா"],
+[3,"வெண்பாவின் வகைகள் எத்தனை?","5","3|4|6","குறள், சிந்தியல், நேரிசை, இன்னிசை, பஃறொடை"],
+[3,"ஆசிரியப்பாவின் வகைகள் எத்தனை?","4","3|5|6","நேரிசை, இணைக்குறள், நிலைமண்டில, அடிமறி மண்டில"],
+[3,"வெண்பாவின் ஓசை","செப்பலோசை","அகவலோசை|துள்ளலோசை|தூங்கலோசை","‘செப்பல்’ என்று நிறுத்தாமல் முழுமையாக எழுதவும்.",1],
+[3,"ஆசிரியப்பாவின் ஓசை","அகவலோசை","செப்பலோசை|துள்ளலோசை|தூங்கலோசை"],
+[3,"கலிப்பாவின் ஓசை","துள்ளலோசை","செப்பலோசை|அகவலோசை|தூங்கலோசை"],
+[3,"வஞ்சிப்பாவின் ஓசை","தூங்கலோசை","செப்பலோசை|அகவலோசை|துள்ளலோசை"]];
+const $=i=>document.getElementById(i),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let quiz=false,list,i,score,wrong;
+$('s').innerHTML=['அனைத்தும்',...S,'★ கவனம் தேவை'].map((t,n)=>`<option value="${n-1}">${t}</option>`).join('');
+const pick=()=>{const n=+$('s').value;return D.filter(d=>n<0||(n==4?d[5]:d[0]==n))};
+function show(){
+ $('r').className=quiz?'':'on';$('q').className=quiz?'on':'';
+ if(quiz){start(mix(pick()));return}
+ $('v').innerHTML=pick().map(d=>`<div class="card${d[5]?' star':''}">${d[5]?'★ ':''}${d[1]}<details><summary>விடை காண்க</summary><b>${d[2]}</b><br>${d[4]||''}</details></div>`).join('');
+}
+function start(a){list=a;i=score=0;wrong=[];ask()}
+function ask(){
+ if(i==list.length){
+  $('v').innerHTML=`<div class="card"><h2>மதிப்பெண்: ${score} / ${list.length}</h2>${wrong.length?'<button id="w">தவறியவற்றை மீண்டும் முயல்க</button>':'அருமை! அனைத்தும் சரி 🎉'} <button id="a">புதிதாகத் தொடங்கு</button></div>`;
+  if(wrong.length)$('w').onclick=()=>start(mix(wrong));$('a').onclick=show;return}
+ const d=list[i];
+ $('v').innerHTML=`<progress max="${list.length}" value="${i}"></progress><div class="card">${i+1}/${list.length}<h3>${d[1]}</h3>${mix([d[2],...d[3].split('|')]).map(o=>`<button class="opt">${o}</button>`).join('')}<p id="f" aria-live="polite"></p></div>`;
+ const b=[...document.querySelectorAll('.opt')];
+ b.forEach(x=>x.onclick=()=>{
+  const ok=x.textContent==d[2];ok?score++:wrong.push(d);
+  b.forEach(y=>{y.disabled=true;if(y.textContent==d[2])y.classList.add('ok')});if(!ok)x.classList.add('no');
+  $('f').innerHTML=`<b>${ok?'சரி! ✅':'தவறு. சரியான விடை: '+d[2]}</b><br>${d[4]||''}<br><button id="n">அடுத்தது</button>`;
+  $('n').onclick=()=>{i++;ask()};
+ });
+}
+$('r').onclick=()=>{quiz=false;show()};$('q').onclick=()=>{quiz=true;show()};$('s').onchange=show;show();
+</script></body></html>
