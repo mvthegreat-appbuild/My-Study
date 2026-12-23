@@ -23,7 +23,7 @@ const LESSONS = [
   ["Science", "Biology QnA (YT)", "class10_biology_qa.html"],
   ["SST", "01_QB_VSA_20 set", "01_QB_VSA_20_set.html"],
   ["SST", "02_QB_SA_20 set", "02_QB_SA_20_set.html"],
-  ["SST", "03_QB_CBQ_20 set", "03_QB_CBQ_20_set.html"],
-  ["SST", "04_QB_LA_5M_20 set", "04_QB_LA_5M_20_set.html"],
+  ["SST", "03_QB_LA_5M_20 set", "04_QB_LA_5M_20_set.html"],
+  ["SST", "04_QB_CBQ_20 set", "03_QB_CBQ_20_set.html"],
   ["SST", "05_History Time-Line", "class_10_history_dates.html"],
 ];
