@@ -21,9 +21,7 @@ const LESSONS = [
   ["Science", "QB_Science — Pre-Board Practice (Sets 1–20)", "QB_Sciece_Sets 1 - 20.html"],
   ["Science", "Secret Document", "Science_secret_document.html"],
   ["Science", "Biology QnA (YT)", "class10_biology_qa.html"],
-  ["SST", "01_QB_VSA_20 set", "01_QB_VSA_20_set.html"],
-  ["SST", "02_QB_SA_20 set", "02_QB_SA_20_set.html"],
-  ["SST", "03_QB_LA_5M_20 set", "04_QB_LA_5M_20_set.html"],
-  ["SST", "04_QB_CBQ_20 set", "03_QB_CBQ_20_set.html"],
-  ["SST", "05_History Time-Line", "class_10_history_dates.html"],
+  ["SST", "01_QB_SST_20_set_All_in_one", "QB_SST_20_set_All_in_one.html"],
+  ["SST", "02_QB_SST_15_set_All_in_one", "QB_SST_15_set_All_in_one.html"],
+  ["SST", "03_History Time-Line", "class_10_history_dates.html"],
 ];
