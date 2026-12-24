@@ -29,7 +29,11 @@ button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);backg
 button.show{background:var(--acc);color:#fff;border-color:var(--acc)}
 button.k.on{background:var(--ok);color:#fff;border-color:var(--ok)}button.r.on{background:var(--rev);color:#fff;border-color:var(--rev)}
 .empty{text-align:center;color:var(--mut);padding:40px 0}
-</style></head><body>
+</style><style id="justify-align">
+main p, main article, main article p, main article h2, main article h3, main li { text-align: justify; }
+main .text-center, main .text-center p { text-align: center; }
+</style>
+</head><body>
 <header><h1>Class 10 Science · Short Answers</h1>
 <div class="row"><input id="s" type="search" placeholder="Search questions…"><select id="m"><option value="0">All marks</option><option value="2">2 marks</option><option value="3">3 marks</option></select><select id="f"><option value="all">All</option><option value="rev">Revise</option><option value="new">Not done</option><option value="known">Got it</option></select></div>
 <div class="chips" id="chips"></div><div class="stats" id="stats"></div></header>

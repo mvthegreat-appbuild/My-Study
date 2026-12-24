@@ -18,7 +18,11 @@ main{max-width:860px;margin:0 auto;padding:12px}.stats{display:flex;gap:8px;marg
 #lib{max-width:860px;margin:0 auto;padding:12px}#lib h2{font-size:1rem;margin:16px 0 6px;color:var(--pri)}#lib details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;padding:8px 12px}#lib summary{cursor:pointer;font-weight:600}
 .nc img{max-width:100%;height:auto;display:block;margin:8px auto;border:1px solid var(--bd);border-radius:8px;background:#fff;padding:6px}.fl{margin-top:8px;padding:8px;border-left:4px solid #e8b954;background:#3b2f12;color:#f6e3b0;border-radius:6px;font-size:.9rem}.og{margin-top:8px;padding:8px;border-left:4px solid var(--bd);background:#111a1e;color:var(--mut);border-radius:6px;font-size:.9rem}.nc{margin-top:10px;padding:8px;background:#111a1e;border:1px dashed var(--bd);border-radius:10px}.nc b{font-size:.85rem}
 .pg{display:flex;justify-content:space-between;align-items:center;margin:14px 0}
-</style></head><body>
+</style><style id="justify-align">
+main p, main article, main article p, main article h2, main article h3, main li { text-align: justify; }
+main .text-center, main .text-center p { text-align: center; }
+</style>
+</head><body>
 <header><h1>Class 10 Science · Pre-Board Practice</h1><div class="sub">Sets 1–20 (Set 7 not supplied) · Biology · Chemistry · Physics</div><div class="tabs"><button id="tq" class="on" onclick="mode(0)">Questions</button><button id="tl" onclick="mode(1)">NCERT Diagrams</button></div></header><div id="lib" style="display:none"></div>
 <div class="bar" id="bar"><select id="fs" onchange="go()"></select><select id="fc" onchange="go()"><option value="">All subjects</option><option value="A">Biology</option><option value="B">Chemistry</option><option value="C">Physics</option></select>
 <select id="ft" onchange="go()"><option value="">All types</option><option value="mcq">MCQ</option><option value="ar">Assertion-Reason</option><option value="sa">Short Answer</option><option value="case">Case Study</option><option value="la5">Long Answer</option></select>
