@@ -221,7 +221,8 @@ fun StudyWebShell(
             settings.defaultTextEncodingName = "UTF-8"
             settings.cacheMode = WebSettings.LOAD_NO_CACHE
             settings.allowContentAccess = false
-            settings.builtInZoomControls = false
+            settings.setSupportZoom(true)
+            settings.builtInZoomControls = true
             settings.displayZoomControls = false
             settings.useWideViewPort = true
             settings.loadWithOverviewMode = true
