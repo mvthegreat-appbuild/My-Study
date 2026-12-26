@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBSE 10th Grammar &amp; Writing Study Guide</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            slateBg: '#0f172a',
+            slateCard: '#1e293b',
+            slateBorder: '#334155',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom scrollbar for dark theme */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    /* Smooth reveal transition for answers */
+    .answer-panel {
+      transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0f172a] text-[#f8fafc] antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-[#0f172a]/95 backdrop-blur-md border-b border-[#334155] shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Progress Summary -->
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">
+                CBSE 10th Grammar &amp; Writing Study Guide
+              </h1>
+              <p class="text-xs text-slate-400">
+                Units 3, 4 &amp; 5 &bull; Complete Verbatim Question Bank (212 Questions)
+              </p>
+            </div>
+          </div>
+          <!-- Mobile progress pill -->
+          <div class="lg:hidden flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold shrink-0">
+            <span id="progressTextMobile">0/212</span>
+          </div>
+        </div>
+
+        <!-- Search & Global Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Search input -->
+          <div class="relative flex-1 sm:w-64 min-w-[200px]">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search questions, answers, CBSE tags..."
+              class="w-full pl-9 pr-8 py-2 rounded-xl bg-[#1e293b] border border-[#334155] text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            />
+            <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-0.5" title="Clear search">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Show/Hide All Answers -->
+          <button
+            id="toggleAllAnswersBtn"
+            class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium transition shadow-sm flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span id="toggleAllLabel">Show All Answers</span>
+          </button>
+
+          <!-- Reset Progress -->
+          <button
+            id="resetProgressBtn"
+            class="px-3 py-2 rounded-xl bg-[#1e293b] hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-[#334155] hover:border-rose-500/40 text-xs sm:text-sm font-medium transition cursor-pointer"
+            title="Reset all mastered progress"
+          >
+            Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="mt-3 hidden lg:flex items-center gap-3">
+        <span class="text-xs font-medium text-slate-400 whitespace-nowrap">Overall Mastery</span>
+        <div class="flex-1 h-2 bg-[#1e293b] rounded-full overflow-hidden border border-[#334155]">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <span id="progressTextDesktop" class="text-xs font-semibold text-emerald-400 whitespace-nowrap">0 / 212 Mastered (0%)</span>
+      </div>
+    </div>
+
+    <!-- Top-Level Unit Tabs -->
+    <div class="border-t border-[#334155]/70 bg-[#0f172a]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto gap-1 py-2 no-scrollbar" id="unitTabsContainer">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Active Unit Heading & Pill Sub-tabs -->
+    <div class="mb-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 id="activeUnitTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight"></h2>
+          <p id="activeUnitSubtitle" class="text-sm text-slate-400 mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span id="visibleCountBadge" class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-semibold"></span>
+          <span id="unitProgressBadge" class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-semibold"></span>
+        </div>
+      </div>
+
+      <!-- Topic / Type Sub-tabs (Pill Navigation) -->
+      <div id="subTabsContainer" class="flex flex-wrap gap-2">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-4">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-[#1e293b]/50 rounded-2xl border border-[#334155]">
+      <svg class="w-12 h-12 text-slate-500 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+      </svg>
+      <p class="text-slate-300 font-semibold text-base">No matching questions found</p>
+      <p class="text-slate-400 text-sm mt-1">Try adjusting your search query or switching tabs.</p>
+    </div>
+  </main>
+
+  <!-- Custom Confirmation Modal (No alert/confirm) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-[#1e293b] border border-[#334155] rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <h3 class="text-lg font-bold text-white">Reset Progress?</h3>
+      <p class="text-sm text-slate-300 mt-2">This will clear all questions you have marked as Mastered across Units 3, 4, and 5.</p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button id="cancelResetBtn" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-sm font-medium transition cursor-pointer">Cancel</button>
+        <button id="confirmResetBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition cursor-pointer">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#334155] mt-12 py-6 text-center text-xs text-slate-500">
+    CBSE Class 10 Grammar &amp; Writing Study Guide &bull; Units 3, 4 &amp; 5 &bull; Offline-ready single-file HTML
+  </footer>
+
+  <script>
+    // Complete verbatim data array for Units 3, 4, and 5 (212 questions total)
+    const STUDY_DATA = [
+      {
+        id: 'unit3',
+        tabLabel: 'Unit 3: Determiners & Concord (Q1–Q80)',
+        title: 'GRAMMAR AND WRITING · UNIT 3: GRAMMAR: DETERMINERS AND SUBJECT–VERB CONCORD',
+        subtitle: '(Questions Q1 to Q80)',
+        sections: [
+          {
+            id: 'u3-t1-type1',
+            topic: 'TOPIC 1 DETERMINERS',
+            type: 'TYPE I DETERMINERS: FILL IN THE BLANKS',
+            range: 'Q1–Q11',
+            items: [
+              { num: 'Q1', q: 'Kiran is ________ honest girl; she returned the purse she had found on the bus. (a/an/the)', a: 'Q1. an. The h in honest is silent, so the word begins with a vowel sound.' },
+              { num: 'Q2', q: 'My uncle is ________ M.Sc. in Botany from Madras University. (a/an)', a: 'Q2. an. M is read as "em", which begins with a vowel sound.' },
+              { num: 'Q3', q: '________ Ganga rises from the Gangotri glacier. (A / The / no article)', a: 'Q3. The. Names of rivers take the.' },
+              { num: 'Q4', q: 'We go to ________ school by bus every morning. (a / the / no article)', a: 'Q4. no article. Go to school takes no article when the purpose is study.' },
+              { num: 'Q5', q: 'Do not worry. I have ________ friends in Delhi who can help you find a room. (few / a few / little)', a: 'Q5. a few. A few = some (positive), with the plural noun friends. Few would mean hardly any.' },
+              { num: 'Q6', q: 'We did not get ________ rain this July, and the wells are almost dry. (much / many)', a: 'Q6. much. Rain is uncountable.' },
+              { num: 'Q7', q: 'Would you like ________ more tea before you leave? (some / any)', a: 'Q7. some. An offer takes some, though it is a question.' },
+              { num: 'Q8', q: 'You should use ________ salt in your food if your blood pressure is high. (less / fewer)', a: 'Q8. less. Salt is uncountable; fewer goes with plural countable nouns.' },
+              { num: 'Q9', q: 'Both roads lead to the fort. You need only one, so take ________ of them. (either / neither / both)', a: 'Q9. either. Either = one or the other of two.' },
+              { num: 'Q10', q: '________ news is too good to be true. (This / These)', a: 'Q10. This. News looks plural but is an uncountable, singular noun.' },
+              { num: 'Q11', q: '________ bag is lying under the last bench? (Whose / Who\'s)', a: 'Q11. Whose. Whose asks about the owner; who\'s = who is.' }
+            ]
+          },
+          {
+            id: 'u3-t1-type2',
+            topic: 'TOPIC 1 DETERMINERS',
+            type: 'TYPE II DETERMINERS: ERROR CORRECTION',
+            range: 'Q12–Q19',
+            items: [
+              { num: 'Q12', q: 'From a school notice: Students must wear an uniform on all working days.', a: 'Q12. an → a. Uniform begins with a consonant sound ("yoo").' },
+              { num: 'Q13', q: 'From a report on the water crisis: There is not many water in the village tank this summer.', a: 'Q13. many → much. Water is uncountable.' },
+              { num: 'Q14', q: 'From a letter to a friend: I have less friends in my new school than I had in Pune.', a: 'Q14. less → fewer. Friends is a plural countable noun.' },
+              { num: 'Q15', q: 'From a health leaflet: Make sure that every students drinks at least eight glasses of water a day.', a: 'Q15. students → student. Every takes a singular noun.' },
+              { num: 'Q16', q: 'From a sports column: She plays the tennis for two hours every evening.', a: 'Q16. the tennis → tennis. Names of games take no article.' },
+              { num: 'Q17', q: 'From an election report: Either of the four candidates can win the seat this time.', a: 'Q17. Either → Any. Either is used for two only; there are four candidates.' },
+              { num: 'Q18', q: 'From an essay: The roads of our city are much wider than that of the old town.', a: 'Q18. that → those. It stands for the plural noun roads.' },
+              { num: 'Q19', q: 'From a school magazine: One of my friend has won a national scholarship.', a: 'Q19. friend → friends. One of my takes a plural noun (one out of many).' }
+            ]
+          },
+          {
+            id: 'u3-t1-type3',
+            topic: 'TOPIC 1 DETERMINERS',
+            type: 'TYPE III DETERMINERS: GAP FILLING IN CONTEXT',
+            range: 'Q20–Q23',
+            items: [
+              { num: 'Q20', q: 'A travel blog: (i) ________ (A/The) Himalayas are home to the snow leopard, (ii) ________ (a/an) animal that (iii) ________ (few / a few) people have ever seen in the wild. We spent (iv) ________ (few / a few) days in Ladakh and, to our delight, saw two of them.', a: 'Q20. (i) The (ii) an (iii) few (iv) a few (i) Mountain ranges take the. (ii) Animal begins with a vowel sound. (iii) Hardly any people. (iv) Some days (positive).' },
+              { num: 'Q21', q: 'A school notice: (i) ________ (Every / All) student must carry (ii) ________ (a/an) identity card. (iii) ________ (Either / Neither) of the two gates will be open after 8 a.m., so (iv) ________ (no/any) student will be allowed in after that time.', a: 'Q21. (i) Every (ii) an (iii) Neither (iv) no (i) Student is singular. (ii) Vowel sound in identity. (iii) Not one of the two gates. (iv) No makes the sentence negative.' },
+              { num: 'Q22', q: 'A news report: The cyclone destroyed (i) ________ (much/many) of the standing crop in the delta. (ii) ________ (Few/Little) farmers had insured their fields, so the losses were heavy. The government has promised (iii) ________ (a/an) one-time relief of ten thousand rupees to (iv) ________ (each / every) of the affected families.', a: 'Q22. (i) much (ii) Few (iii) a (iv) each (i) Crop is singular here. (ii) Hardly any, so losses were heavy. (iii) One begins with the sound "w". (iv) Every cannot be followed by of.' },
+              { num: 'Q23', q: 'A letter to the secretary of a Resident Welfare Association: Sir, I wish to draw your attention to (i) ________ (a/the) poor condition of the park in (ii) ________ (our / ours) colony. There are (iii) ________ (fewer / less) benches now than there were last year, and (iv) ________ (this/these) swings near the gate are broken.', a: 'Q23. (i) the (ii) our (iii) fewer (iv) these (i) A particular condition (of the park). (ii) Ours is never placed before a noun. (iii) Benches is countable. (iv) Swings is plural.' }
+            ]
+          },
+          {
+            id: 'u3-t1-type4',
+            topic: 'TOPIC 1 DETERMINERS',
+            type: 'TYPE IV DETERMINERS: BOARD PATTERN',
+            range: 'Q24–Q40',
+            items: [
+              { num: 'Q24', tag: '[CBSE SQP 2026-27 Q3]', q: 'Fill in the blank by choosing the correct option to complete the official notice. Notification to All Students, Please note that ________ applicants who have submitted incomplete forms are required to resubmit their documents by Friday. [CBSE SQP 2026-27 Q3] (a) these (b) those (c) this (d) that', a: 'Q24. (b) those. Those who points to a particular group; applicants is plural, so this and that are wrong.' },
+              { num: 'Q25', tag: '[CBSE SQP 2026-27 Q3]', q: 'Choose the correct option to fill in the blank. Saira was disappointed when she saw there was ________ food left to serve the guests. [CBSE SQP 2026-27 Q3] (a) few (b) least (c) any (d) little', a: 'Q25. (d) little. Little = hardly any, with the uncountable noun food. Few goes with countable nouns.' },
+              { num: 'Q26', tag: '[CBSE SQP 2025-26 Q3]', q: 'Identify the error and select the correction in the given sentence from a life skills book. The road to success is not the bed of roses. [CBSE SQP 2025-26 Q3]', table: { headers: ['Option', 'Error', 'Correction'], rows: [['(a)', 'the (before bed)', 'a'], ['(b)', 'road', 'roads'], ['(c)', 'is', 'are'], ['(d)', 'success', 'successful']] }, a: 'Q26. (a) the (before bed): a. No particular bed is meant; the phrase is a bed of roses.' },
+              { num: 'Q27', tag: '[CBSE SQP 2024-25]', q: 'Select the correct option to fill in the blank for the given sentence. ________ piece of news is sure to bring a smile to everyone\'s face. [CBSE SQP 2024-25] (a) This (b) These (c) Those (d) Many', a: 'Q27. (a) this. It refers to the one piece of news just given, so it is singular and near.' },
+              { num: 'Q28', tag: '[CBSE SQP 2024-25]', q: 'Identify the error and supply the correction. Most shop in the arcade was decorated with fairy lights for Diwali. [CBSE SQP 2024-25] Use the given format for your response: Error | Correction', a: 'Q28. most → every. Shop was is singular, so it needs every; most takes a plural noun.' },
+              { num: 'Q29', tag: '[CBSE 2026]', q: 'Fill in the blank with the correct article. She is ________ university professor in London. [CBSE 2026]', a: 'Q29. a. University begins with a consonant sound ("yoo"), and any one professor is meant.' },
+              { num: 'Q30', tag: '[CBSE 2026]', q: 'Fill in the blank by choosing the correct option to complete the concluding line from a school magazine report on a community outreach programme. (Each / All) community member was given a different set of equipment. [CBSE 2026]', a: 'Q30. Each. Member was is singular; all would need members were.' },
+              { num: 'Q31', tag: '[CBSE 2023]', q: 'Fill in the blank by choosing the correct option. I appreciate even ________ help given to me. [CBSE 2023] (a) little (b) much (c) few (d) the little', a: 'Q31. (d) the little. The little = the small amount that was given. Help is uncountable, so few is wrong.' },
+              { num: 'Q32', q: 'Identify the error and supply the correction. Both the boys have got a scolding but either of them paid heed. Use the given format for your response: Error | Correction', a: 'Q32. either of → neither of. But shows a contrast: not one of the two boys paid heed.' },
+              { num: 'Q33', q: 'The given line has an error. Select the option that correctly identifies the error and the correction. Can you lend me a few sugar? I have run out of it.', table: { headers: ['Option', 'Error', 'Correction'], rows: [['(a)', 'lend', 'borrow'], ['(b)', 'a few', 'a little'], ['(c)', 'run', 'ran'], ['(d)', 'it', 'them']] }, a: 'Q33. (b) a few: a little. Sugar is uncountable.' },
+              { num: 'Q34', q: 'Fill in the blank by choosing the correct option to complete the line from a newspaper report: The fire destroyed ________ of the market; only two shops survived. (a) many (b) few (c) several (d) most', a: 'Q34. (d) most. Most of goes with the singular noun market; the other three need a plural noun.' },
+              { num: 'Q35', q: 'Choose the correct option to fill in the blank. I offered him tea and coffee, but he wanted ________; he asked for a glass of water instead. (a) either (b) both (c) neither (d) none', a: 'Q35. (c) neither. He wanted not one and not the other of two drinks. None is used for more than two.' },
+              { num: 'Q36', q: 'Fill in the blank by choosing the correct option to complete a line from a letter of complaint: I have made ________ complaints to your customer care, but nothing has been done so far. (a) several (b) much (c) a little (d) every', a: 'Q36. (a) several. Complaints is plural and countable.' },
+              { num: 'Q37', q: 'The given line has an error. Select the option that correctly identifies the error and the correction. He is a only child of his parents.', table: { headers: ['Option', 'Error', 'Correction'], rows: [['(a)', 'a', 'the'], ['(b)', 'is', 'was'], ['(c)', 'child', 'children'], ['(d)', 'of', 'for']] }, a: 'Q37. (a) a: the. Of his parents makes the child particular: the only child. A is also wrong before a vowel sound.' },
+              { num: 'Q38', q: 'Fill in the blank by choosing the correct option to complete the library notice: The library will remain closed on ________ second Saturday of every month. (a) a (b) an (c) the (d) no article', a: 'Q38. (c) the. Ordinals such as second take the.' },
+              { num: 'Q39', q: 'Fill in the blank by choosing the correct option to complete the line from a business news report: The company has announced ________ results for the second quarter. (a) it\'s (b) its (c) their\'s (d) theirs', a: 'Q39. (b) its. The possessive is needed; it\'s = it is, and theirs is never placed before a noun.' },
+              { num: 'Q40', tag: '[CBSE 2023]', q: 'Choose the correct option to fill in the blank. There are tall gulmohar trees on ________ side of the road, which keeps it shady all day. [CBSE 2023] (a) all (b) many (c) both (d) either', a: 'Q40. (d) either. Side is singular; both, all and many would need sides.' }
+            ]
+          },
+          {
+            id: 'u3-t2-type1',
+            topic: 'TOPIC 2 SUBJECT-VERB CONCORD',
+            type: 'TYPE I CONCORD: FILL IN THE BLANKS',
+            range: 'Q41–Q50',
+            items: [
+              { num: 'Q41', q: 'The list of selected candidates ________ (be) displayed on the notice board yesterday.', a: 'Q41. was. The subject is list (singular), not candidates; yesterday makes it past.' },
+              { num: 'Q42', q: 'My friend, along with her parents, ________ (visit) us every Diwali.', a: 'Q42. visits. Along with does not change the subject my friend (singular).' },
+              { num: 'Q43', q: 'The police ________ (have) now arrested the thief who broke into the shop.', a: 'Q43. have. Police always takes a plural verb.' },
+              { num: 'Q44', q: 'The number of road accidents in the city ________ (have) fallen this year.', a: 'Q44. has. The number of takes a singular verb.' },
+              { num: 'Q45', q: 'Many a soldier ________ (have) laid down his life for the country.', a: 'Q45. has. Many a takes a singular noun and a singular verb.' },
+              { num: 'Q46', q: 'Bread and butter ________ (be) his usual breakfast these days.', a: 'Q46. is. Bread and butter is one dish, so the verb is singular.' },
+              { num: 'Q47', q: 'Either you or your sister ________ (have) to attend the parent-teacher meeting tomorrow.', a: 'Q47. has. With either... or the verb agrees with the nearer subject, your sister.' },
+              { num: 'Q48', q: 'Half of the mangoes in the basket ________ (be) rotten, so we threw them away.', a: 'Q48. were. After half of, the verb follows the noun: mangoes is plural; threw makes it past.' },
+              { num: 'Q49', q: 'The jury ________ (be) divided in their opinions, so the judge has asked them to discuss the case again.', a: 'Q49. are. The members act separately (their opinions), so the verb is plural.' },
+              { num: 'Q50', q: 'Gulliver\'s Travels ________ (be) a famous satire by Jonathan Swift.', a: 'Q50. is. The title of one book is singular.' }
+            ]
+          },
+          {
+            id: 'u3-t2-type2',
+            topic: 'TOPIC 2 SUBJECT-VERB CONCORD',
+            type: 'TYPE II CONCORD: ERROR CORRECTION',
+            range: 'Q51–Q58',
+            items: [
+              { num: 'Q51', q: 'From a conversation: The news are very disturbing; let us switch off the television.', a: 'Q51. are → is. News is singular.' },
+              { num: 'Q52', q: 'From a school report: The principal, with his staff, are attending the seminar today.', a: 'Q52. are → is. With his staff is extra information; the subject is the principal.' },
+              { num: 'Q53', q: 'From a teacher\'s note: The students who has completed the project may leave early.', a: 'Q53. has → have. Who stands for students (plural).' },
+              { num: 'Q54', q: 'From a letter to the editor: There is many problems in our locality that need attention.', a: 'Q54. is → are. After there, the verb agrees with the noun that follows: problems.' },
+              { num: 'Q55', q: 'From a diary entry: My spectacles is broken, so I cannot read tonight.', a: 'Q55. is → are. Spectacles is a pair noun and takes a plural verb.' },
+              { num: 'Q56', q: 'From a music school brochure: Our youngest student can sings classical songs beautifully.', a: 'Q56. sings → sing. After a modal the verb is always in the base form.' },
+              { num: 'Q57', q: 'From an appeal by an NGO: The poor needs our help more than our sympathy.', a: 'Q57. needs → need. The poor = poor people, so the verb is plural.' },
+              { num: 'Q58', q: 'From a quiz: Does the students know the rules of the game?', a: 'Q58. Does → Do. The subject the students is plural.' }
+            ]
+          },
+          {
+            id: 'u3-t2-type3',
+            topic: 'TOPIC 2 SUBJECT-VERB CONCORD',
+            type: 'TYPE III CONCORD: GAP FILLING IN CONTEXT',
+            range: 'Q59–Q62',
+            items: [
+              { num: 'Q59', q: 'A school report: Our school, along with three others in the district, (i) ________ (have) been selected for the Green School award this year. Each of the classes (ii) ________ (have) its own plant corner, and the students (iii) ________ (water) the plants every morning. The number of saplings planted so far (iv) ________ (be) over two thousand.', a: 'Q59. (i) has (ii) has (iii) water (iv) is (i) The subject is our school. (ii) Each of is singular. (iii) Students is plural. (iv) The number of is singular.' },
+              { num: 'Q60', q: 'A news report: Neither the mayor nor the councillors (i) ________ (be) present when the residents gathered outside the civic office yesterday. Many a resident (ii) ________ (have) complained about the garbage for months. A number of shopkeepers (iii) ________ (have) now joined the protest, and the news of the protest (iv) ________ (be) on every local channel.', a: 'Q60. (i) were (ii) has (iii) have (iv) is (i) Nearer subject councillors, past time. (ii) Many a is singular. (iii) A number of is plural. (iv) News is singular.' },
+              { num: 'Q61', q: 'A letter of complaint: Sir, the pair of trousers that I ordered from your website (i) ________ (be) delivered yesterday, but it is two sizes too small. The trousers also (ii) ________ (have) a torn pocket. Neither the size nor the stitching (iii) ________ (match) the description on your website. Either a replacement or a refund (iv) ________ (be) acceptable to me.', a: 'Q61. (i) was (ii) have (iii) matches (iv) is (i) The subject is pair. (ii) Trousers alone is plural. (iii) Nearer subject stitching. (iv) Nearer subject a refund; will be is also acceptable.' },
+              { num: 'Q62', q: 'From a survey report: The survey conducted this month shows that sixty per cent of the students (i) ________ (prefer) online quizzes, while the rest (ii) ________ (like) paper tests. One of the main reasons (iii) ________ (be) instant feedback. Not only the students but also their teacher (iv) ________ (feel) that quizzes reduce exam fear.', a: 'Q62. (i) prefer (ii) like (iii) is (iv) feels (i) Per cent of follows the noun students. (ii) The rest = the other students. (iii) One of is singular. (iv) Nearer subject teacher.' }
+            ]
+          },
+          {
+            id: 'u3-t2-type4',
+            topic: 'TOPIC 2 SUBJECT-VERB CONCORD',
+            type: 'TYPE IV CONCORD: BOARD PATTERN',
+            range: 'Q63–Q80',
+            items: [
+              { num: 'Q63', tag: '[CBSE SQP 2026-27 Q3]', q: 'Identify the error and its correction in the given line from a technical report. Neither the software developers nor the project manager were aware of the compatibility issues. [CBSE SQP 2026-27 Q3]', table: { headers: ['Option', 'Error', 'Correction'], rows: [['(a)', 'were', 'was'], ['(b)', 'nor', 'or'], ['(c)', 'were', 'are'], ['(d)', 'aware', 'awareness']] }, a: 'Q63. (a) were: was. With neither... nor the verb agrees with the nearer subject, project manager.' },
+              { num: 'Q64', tag: '[CBSE SQP 2026-27 Q3]', q: 'Identify the error and its correction. Each of the participants in the Science Fair have been given a set of guidelines to follow during the competition. [CBSE SQP 2026-27 Q3]', table: { headers: ['Option', 'Error', 'Correction'], rows: [['(a)', 'have', 'has'], ['(b)', 'participants', 'participant'], ['(c)', 'been', 'being'], ['(d)', 'to follow', 'following']] }, a: 'Q64. (a) have: has. Each of takes a plural noun but a singular verb.' },
+              { num: 'Q65', tag: '[CBSE 2026]', q: 'Identify the error and supply the correction for the given sentence. Access to quality learning and the development of skills is crucial for future jobs. [CBSE 2026] Use the given format for your response: Error | Correction', a: 'Q65. is → are. Two subjects joined by and (access and development) take a plural verb.' },
+              { num: 'Q66', tag: '[CBSE 2026]', q: 'Select the option that identifies the error and supplies the correction for the following line taken from an article about modern education. The use of tablets and educational apps are increasing rapidly in modern classrooms. [CBSE 2026]', table: { headers: ['Option', 'Error', 'Correction'], rows: [['(a)', 'apps', 'app'], ['(b)', 'are', 'is'], ['(c)', 'rapidly', 'quick'], ['(d)', 'in', 'for']] }, a: 'Q66. (b) are: is. The subject is the use (singular), not tablets and apps.' },
+              { num: 'Q67', tag: '[CBSE 2026]', q: 'Complete the given poster displayed on a banner. Drinking and smoking ________ (is/are) injurious to health. [CBSE 2026]', a: 'Q67. are. Two separate habits joined by and take a plural verb.' },
+              { num: 'Q68', tag: '[CBSE 2024]', q: 'Fill in the blank by using the correct form of the word in the bracket, for the given portion of a letter. Sir, Attached is the invoice that ________ (detail) the expenses incurred during the team\'s business trip to Tribogh. [CBSE 2024]', a: 'Q68. details. That stands for invoice, which is singular.' },
+              { num: 'Q69', tag: '[CBSE 2024]', q: 'Select the option that identifies the error and supplies the correction for a pop-up that appeared on a webpage. These cookies are used to collect information about how you interact with our website and allows us to remember you. [CBSE 2024]', table: { headers: ['Option', 'Error', 'Correction'], rows: [['(a)', 'interact', 'interacted'], ['(b)', 'with', 'to'], ['(c)', 'about', 'for'], ['(d)', 'allows', 'allow']] }, a: 'Q69. (d) allows: allow. The subject these cookies is plural.' },
+              { num: 'Q70', tag: '[CBSE 2023]', q: 'Select the correct option to fill in the blank for the given sentence. The treasurer and secretary ________ left from the bank. [CBSE 2023] (a) have (b) has (c) are (d) is', a: 'Q70. (b) has. One the for both posts shows that one person holds them. The treasurer and the secretary would take have.' },
+              { num: 'Q71', q: 'Identify the error and provide the correction. A good bookstore not only sells books but also offer a great experience. Use the given format for your response: Error | Correction', a: 'Q71. offer → offers. Both verbs, sells and offers, have the singular subject a good bookstore.' },
+              { num: 'Q72', q: 'Fill in the blank by choosing the correct option to complete the opening line of a formal email: The minutes of yesterday\'s meeting ________ attached for your reference. (a) is (b) are (c) has (d) was', a: 'Q72. (b) are. The subject is minutes (plural), not meeting.' },
+              { num: 'Q73', q: 'Choose the correct option to fill in the blank. Neither the driver nor the passengers ________ injured in the accident last night. (a) was (b) is (c) were (d) has been', a: 'Q73. (c) were. The nearer subject passengers is plural, and last night makes it past.' },
+              { num: 'Q74', q: 'Fill in the blank by choosing the correct option to complete the workshop notice: Everyone who ________ registered for the workshop must bring a laptop. (a) are (b) have (c) were (d) has', a: 'Q74. (d) has. Everyone is singular, so who takes has.' },
+              { num: 'Q75', tag: '[CBSE 2023]', q: 'Choose the correct option to fill in the blank. Twenty kilometres ________ a long distance for a ten-year-old to cycle. [CBSE 2023] (a) are (b) were (c) is (d) have been', a: 'Q75. (c) is. A distance taken as one amount is singular.' },
+              { num: 'Q76', q: 'Fill in the blank by using the correct form of the word in the bracket, for the given portion of a letter to the editor: Sir, I wish to draw attention to the stray cattle that ________ (block) the main road every evening.', a: 'Q76. block. Cattle is always plural, so that takes a plural verb.' },
+              { num: 'Q77', q: 'Identify the error and supply the correction in the given line from a technical manual: Neither of the two batteries supply enough power to the motor.', a: 'Q77. supply → supplies. Neither of takes a singular verb.' },
+              { num: 'Q78', q: 'Fill in the blank by choosing the correct option to complete the school report: Two-thirds of the hall ________ (a) are / (b) were / (c) is / (d) was decorated with paper lanterns for the farewell yesterday.', a: 'Q78. (d) was. After a fraction the verb follows the noun: hall is singular; yesterday makes it past.' },
+              { num: 'Q79', q: 'Identify the error and supply the correction in the given line from a school blog: Here comes the twins who won the inter-school dance competition.', a: 'Q79. comes → come. In this inverted sentence the subject is the twins (plural).' },
+              { num: 'Q80', q: 'Choose the correct option to fill in the blank. A large number of volunteers ________ cleaning the beach every Sunday since January. (a) has been (b) have been (c) is (d) was', a: 'Q80. (b) have been. A large number of takes a plural verb; since January needs the present perfect continuous.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'unit4',
+        tabLabel: 'Unit 4: Tenses & Modals (Q1–Q75)',
+        title: 'GRAMMAR AND WRITING · UNIT 4: GRAMMAR: TENSES AND MODALS',
+        subtitle: '(Questions Q1 to Q75)',
+        sections: [
+          {
+            id: 'u4-t1-type1',
+            topic: 'TOPIC 1 TENSES',
+            type: 'TYPE I TENSES: FILL IN THE BLANKS',
+            range: 'Q1–Q10',
+            items: [
+              { num: 'Q1', q: 'Listen. Someone ________ (knock) at the front door.', a: 'Q1. is knocking. Listen shows that the action is going on now: present continuous.' },
+              { num: 'Q2', q: 'Priya and I ________ (know) each other since we were in Class III.', a: 'Q2. have known. Since needs the present perfect; know is a state verb, so no -ing form.' },
+              { num: 'Q3', q: 'While Meera ________ (cook) dinner, the lights suddenly went out.', a: 'Q3. was cooking. A longer action in progress in the past, interrupted by a short one (went out).' },
+              { num: 'Q4', q: 'She ________ (wait) for over an hour when the bus finally came.', a: 'Q4. had been waiting. An action that continued up to a past moment, with its duration: past perfect continuous. Had waited is also acceptable.' },
+              { num: 'Q5', q: 'Don\'t worry, Amma. I ________ (call) you as soon as I reach Madurai.', a: 'Q5. will call. A promise about the future; the as soon as clause stays in the simple present.' },
+              { num: 'Q6', q: 'This time next week, we ________ (write) our first board examination.', a: 'Q6. will be writing. An action in progress at a fixed future time (this time next week).' },
+              { num: 'Q7', q: 'By the end of this month, the workers ________ (complete) the new flyover.', a: 'Q7. will have completed. By the end of this month marks a point before which the work will be over: future perfect.' },
+              { num: 'Q8', q: 'The main road ________ (repair) at present, so traffic has been diverted.', a: 'Q8. is being repaired. The road receives the action, and at present shows it is going on: present continuous passive.' },
+              { num: 'Q9', q: 'When I logged in, the results ________ (already, declare).', a: 'Q9. had already been declared. The declaration came before another past action (logged in): past perfect passive.' },
+              { num: 'Q10', q: 'Our science teacher told us that light ________ (travel) faster than sound.', a: 'Q10. travels. A scientific fact stays in the simple present even after a past reporting verb.' }
+            ]
+          },
+          {
+            id: 'u4-t1-type2',
+            topic: 'TOPIC 1 TENSES',
+            type: 'TYPE II TENSES: ERROR CORRECTION',
+            range: 'Q11–Q18',
+            items: [
+              { num: 'Q11', q: 'I have met the new Principal yesterday.', a: 'Q11. have met → met. A finished past time (yesterday) takes the simple past.' },
+              { num: 'Q12', q: 'She is working in this bank since 2019.', a: 'Q12. is working → has been working. Since 2019 shows that the action began in the past and still continues. Has worked is also acceptable.' },
+              { num: 'Q13', q: 'I am not understanding this sum at all.', a: 'Q13. am not understanding → do not understand. Understand is a state verb and is not used in the continuous form.' },
+              { num: 'Q14', q: 'If it will rain on Sunday, the match will be cancelled.', a: 'Q14. will rain → rains. An if clause about the future takes the simple present.' },
+              { num: 'Q15', q: 'The new bridge over the Adyar opened by the minister last week.', a: 'Q15. opened → was opened. The bridge receives the action (by the minister), so the passive is needed.' },
+              { num: 'Q16', q: 'When I reached the station, the train already left.', a: 'Q16. already left → had already left. The earlier of two past actions takes the past perfect.' },
+              { num: 'Q17', q: 'She told me that she is going to Ooty the next day.', a: 'Q17. is going → was going. After a past reporting verb (told), is changes to was.' },
+              { num: 'Q18', q: 'By next June, she will complete her nursing course.', a: 'Q18. will complete → will have completed. By next June needs the future perfect.' }
+            ]
+          },
+          {
+            id: 'u4-t1-type3',
+            topic: 'TOPIC 1 TENSES',
+            type: 'TYPE III TENSES: GAP FILLING IN CONTEXT',
+            range: 'Q19–Q22',
+            items: [
+              { num: 'Q19', q: 'Formal email Dear Sir, I (a) ________ (write) to inform you that the laptop I (b) ________ (order) from your website on 3 May (c) ________ (not reach) me yet. Although your tracking page says that the parcel (d) ________ (deliver) on Tuesday, I have received nothing. Kindly look into the matter.', a: 'Q19. (a) am writing (b) ordered (c) has not reached (d) was delivered (a) The purpose of the email now. (b) A stated past date (on 3 May). (c) Yet takes the present perfect. (d) Past time (on Tuesday) with the passive.' },
+              { num: 'Q20', q: 'News report A fire (a) ________ (break out) in a textile godown in Tiruppur late last night. Five fire tenders (b) ________ (send) to the spot. No casualties (c) ________ (report) so far, but officials fear that goods worth several lakhs (d) ________ (destroy).', a: 'Q20. (a) broke out (b) were sent (c) have been reported (d) have been destroyed (a) Finished past time. (b) Past passive with a plural subject. (c) So far takes the present perfect. (d) A past action with a present result; were destroyed is also acceptable.' },
+              { num: 'Q21', q: 'Story Raghu (a) ________ (walk) home from the market when he (b) ________ (notice) a purse lying on the road. He picked it up and saw that someone (c) ________ (write) a phone number inside. He called the number at once. The owner, who (d) ________ (search) for the purse for over an hour, thanked him warmly.', a: 'Q21. (a) was walking (b) noticed (c) had written (d) had been searching (a) Action in progress. (b) The short action that interrupts it. (c) Done before he saw it. (d) An action that had continued for over an hour up to that moment.' },
+              { num: 'Q22', q: 'School report The annual Science Exhibition (i) ________ in the school auditorium on 2 November. Over forty working models (ii) ________ by students of Classes VI to X. The judges, who (iii) ________ every exhibit carefully, said that the standard (iv) ________ greatly since the previous year. (i) (a) held (b) was held (c) has held (d) is held (ii) (a) were displayed (b) were displaying (c) displayed (d) have displayed (iii) (a) examine (b) have examined (c) had examined (d) were examined (iv) (a) improves (b) has been improved (c) had improved (d) will improve', a: 'Q22. (i) (b) was held (ii) (a) were displayed (iii) (c) had examined (iv) (c) had improved (i), (ii) Past passive for a finished event. (iii) The judges examined the exhibits before they spoke. (iv) The improvement came before said.' }
+            ]
+          },
+          {
+            id: 'u4-t1-type4',
+            topic: 'TOPIC 1 TENSES',
+            type: 'TYPE IV TENSES: BOARD PATTERN',
+            range: 'Q23–Q40',
+            items: [
+              { num: 'Q23', tag: '[CBSE SQP 2026-27 Q3]', q: 'Fill in the blank with the correct option to complete the opening line of a formal email. Dear Ms. Sharma, We are writing to confirm that your application for the scholarship programme ________ by the selection committee last week. [CBSE SQP 2026-27 Q3] (a) reviewed (b) was reviewed (c) has been reviewed (d) had reviewed', a: 'Q23. (b) was reviewed. Last week needs the simple past, and the application receives the action, so it is passive. Has been reviewed cannot go with last week.' },
+              { num: 'Q24', tag: '[CBSE SQP 2026-27 Q3]', q: 'Complete the given sentence about a missing item. Ever since we moved to this new house, our dog ________ his favourite squeaky toy. [CBSE SQP 2026-27 Q3] (a) lost (b) has lost (c) is losing (d) had lost', a: 'Q24. has lost. Since links a past point with the present: present perfect.' },
+              { num: 'Q25', tag: '[CBSE SQP 2025-26 Q3]', q: 'Fill in the blank with the correct option for a report on urban gardening. City gardens ________ rapidly since the municipality introduced free sapling distribution. [CBSE SQP 2025-26 Q3] (a) grew (b) grow (c) have grown (d) were growing', a: 'Q25. have grown. A past action with a visible present result, with since: present perfect.' },
+              { num: 'Q26', tag: '[CBSE 2026]', q: 'Complete the given narrative with the correct option to fill in the blank. Yesterday, Harshi baked a cake and ________ her friends over for dessert. Next weekend, she plans to try a new recipe. [CBSE 2026] (a) is inviting (b) invited (c) will invite (d) did invited', a: 'Q26. (b) invited. It is parallel to baked, with yesterday: simple past.' },
+              { num: 'Q27', tag: '[CBSE 2026]', q: 'Fill in the blank with the correct option to complete a corporate communication letter from a company to its employee. Dear Sumit, This July, you ________ in Japan for three years. In six months the company will transfer you to Bengaluru at a senior position. [CBSE 2026] (a) will be have been living (b) will have been living (c) would have lived (d) would have been living', a: 'Q27. (b) will have been living. A duration (for three years) counted up to a future point (this July): future perfect continuous.' },
+              { num: 'Q28', tag: '[CBSE 2026]', q: 'Fill in the blank with the correct option to complete a message from Yogita to her friend Shobit. Dear Shobit, Let\'s meet at 5 p.m. for the rehearsal but I need to go home first as I ________ anything since morning. [CBSE 2026] (a) did not eat (b) had not eaten (c) have not eaten (d) am not eating', a: 'Q28. (c) have not eaten. Since morning is a period that continues up to now: present perfect.' },
+              { num: 'Q29', tag: '[CBSE 2026]', q: 'Identify the error and supply the correction for the following pre-flight announcement before take-off. Good morning passengers. We were currently flying at an altitude of 30,000 feet and are expecting to reach our destination on time. [CBSE 2026] Use the given format for your response: Error | Correction', a: 'Q29. were → are. The announcement is about the present (currently), so both verbs stay in the present.' },
+              { num: 'Q30', tag: '[CBSE 2026]', q: 'Identify the error and supply the correction in the given line from a newsletter published by a company. Our new eco-friendly product line aimed to reduce plastic waste and promote sustainability. [CBSE 2026] Use the given format for your response: Error | Correction', a: 'Q30. aimed → aims. The strategy is current, so the simple present is needed.' },
+              { num: 'Q31', tag: '[CBSE 2024]', q: 'Read the sentence from a story about a dog. Identify the error and supply the correction in the sentence. The dog has eaten his food before the trainer arrived. [CBSE 2024] Use the given format for your response: Error | Correction', a: 'Q31. has → had. The eating came before another past action (arrived): past perfect.' },
+              { num: 'Q32', tag: '[CBSE 2023]', q: 'Select the option that identifies the error and supplies the correction for the following line from a news report. The suspect was arrested after the police receive a tip-off from a shopkeeper. [CBSE 2023]', table: { headers: ['Option No.', 'Error', 'Correction'], rows: [['(a)', 'was arrested', 'is arrested'], ['(b)', 'receive', 'received'], ['(c)', 'after', 'before'], ['(d)', 'from', 'by']] }, a: 'Q32. (b) receive: received. The arrest is in the past, so the earlier tip-off must also be in the past.' },
+              { num: 'Q33', tag: '[CBSE 2023]', q: 'Fill in the blank by using the correct form of the word in the bracket, for the given notice from a housing society. Please note that water supply ________ (suspend) tomorrow from 10 a.m. to 2 p.m. for maintenance. [CBSE 2023]', a: 'Q33. will be suspended. A future action (tomorrow) done to the water supply: simple future passive.' },
+              { num: 'Q34', q: 'Fill in the blank by choosing the correct option to complete the statement about a mobile app. The software ________ at the moment, so users may experience temporary glitches. (a) is updated (b) was updated (c) is being updated (d) has updated', a: 'Q34. (c) is being updated. At the moment shows an action in progress, and the software receives it.' },
+              { num: 'Q35', q: 'Identify the error and supply the correction in the sentence below. Our teacher taught us that the Earth travelled around the Sun.', a: 'Q35. travelled → travels. A scientific fact takes the simple present.' },
+              { num: 'Q36', q: 'Select the correct option to complete the line from a news report. By the time the fire engines reached the market, the flames ________ three shops. (a) destroy (b) have destroyed (c) had destroyed (d) were destroyed', a: 'Q36. (c) had destroyed. By the time + simple past: the earlier action takes the past perfect. Were destroyed is passive and cannot take the object three shops.' },
+              { num: 'Q37', q: 'Fill in the blank by using the correct form of the word in the bracket, for the given sports report. The match ________ (call off) because of bad light after only twenty overs.', a: 'Q37. was called off. The match receives the action, and it is a finished event: simple past passive.' },
+              { num: 'Q38', q: 'Select the correct option to complete the line from a letter to the editor. It is high time the authorities ________ the potholes on this busy road. (a) repair (b) repaired (c) have repaired (d) will repair', a: 'Q38. (b) repaired. It is high time + subject takes the simple past.' },
+              { num: 'Q39', q: 'Select the correct option to complete the given advertisement. Tickets for the music concert ________ online from 9 a.m. tomorrow. (a) sold (b) will be sold (c) have been sold (d) were sold', a: 'Q39. (b) will be sold. From 9 a.m. tomorrow is future, and tickets receive the action.' },
+              { num: 'Q40', q: 'Select the correct option to complete the given conversation. Look at the long queue outside the bank. People ________ here since 6 a.m. (a) stand (b) are standing (c) have been standing (d) had stood', a: 'Q40. (c) have been standing. The action began at 6 a.m. and still continues: present perfect continuous.' }
+            ]
+          },
+          {
+            id: 'u4-t2-type1',
+            topic: 'TOPIC 2 MODALS',
+            type: 'TYPE I MODALS: FILL IN THE BLANKS',
+            range: 'Q41–Q48',
+            items: [
+              { num: 'Q41', q: '________ I leave the class ten minutes early today, Ma\'am? (formal permission)', a: 'Q41. May. May I is the formal way to ask for permission.' },
+              { num: 'Q42', q: 'You ________ cross the railway track when the gates are closed. (prohibition)', a: 'Q42. must not. It is forbidden. Cannot is also acceptable; need not is wrong because it only means "not necessary".' },
+              { num: 'Q43', q: 'You look tired. You ________ take a short break before you continue. (advice)', a: 'Q43. should. Advice takes should; ought to is also acceptable.' },
+              { num: 'Q44', q: 'The office was closed, so I ________ go back home without the certificate. (past obligation)', a: 'Q44. had to. Must has no past form, so past obligation takes had to.' },
+              { num: 'Q45', q: 'There ________ be a pond on this spot; now there is a car park. (past state, no longer true)', a: 'Q45. used to. A past state that is no longer true takes used to, not would.' },
+              { num: 'Q46', q: 'She has been working in the field since dawn; she ________ be exhausted. (certain deduction)', a: 'Q46. must. Strong evidence (working since dawn) leads to a certain conclusion.' },
+              { num: 'Q47', q: 'You ________ have bought vegetables; the fridge was already full. (unnecessary past action)', a: 'Q47. need not / needn\'t. Need not have + V3 shows that the action was done but was not necessary.' },
+              { num: 'Q48', q: 'I ________ rather walk than wait an hour for the bus. (preference)', a: 'Q48. would. Would rather... than expresses preference.' }
+            ]
+          },
+          {
+            id: 'u4-t2-type2',
+            topic: 'TOPIC 2 MODALS',
+            type: 'TYPE II MODALS: ERROR CORRECTION',
+            range: 'Q49–Q55',
+            items: [
+              { num: 'Q49', q: 'She can able to speak four languages fluently.', a: 'Q49. can able to → can. Can already means "is able to", so the two are not used together. Is able to is also correct.' },
+              { num: 'Q50', q: 'We ought respect the opinions of others.', a: 'Q50. ought → ought to. Ought is always followed by to + base verb.' },
+              { num: 'Q51', q: 'You must not buy a new uniform; the old one still fits you.', a: 'Q51. must not → need not. The old uniform fits, so a new one is unnecessary, not forbidden.' },
+              { num: 'Q52', q: 'May you help me lift this heavy box, please?', a: 'Q52. May → Could. A request to another person takes could, would, can or will; may is used with I or we to ask permission.' },
+              { num: 'Q53', q: 'He used to playing cricket every evening when he lived in Salem.', a: 'Q53. playing → play. Used to (past habit) is followed by the base verb.' },
+              { num: 'Q54', q: 'All mobile phones must be switch off during the examination.', a: 'Q54. switch → switched. Passive with a modal: modal + be + V3.' },
+              { num: 'Q55', q: 'He might has missed the train; it is already past nine.', a: 'Q55. has → have. After any modal the verb is in the base form: might have missed.' }
+            ]
+          },
+          {
+            id: 'u4-t2-type3',
+            topic: 'TOPIC 2 MODALS',
+            type: 'TYPE III MODALS: GAP FILLING IN CONTEXT',
+            range: 'Q56–Q59',
+            items: [
+              { num: 'Q56', q: 'Dialogue at a clinic [ could | should | must not | shall | used to ] Mother: Doctor, (a) ________ you please examine my son? He has had a fever since yesterday. Doctor: He (b) ________ take this syrup twice a day after meals, and he (c) ________ eat fried food till he recovers. Mother: (d) ________ I bring him back for a check-up on Friday? Doctor: Yes, please do.', a: 'Q56. (a) could (b) should (c) must not (d) Shall (a) Polite request. (b) Advice. (c) Prohibition. (d) Asking for a suggestion with I. Extra: used to.' },
+              { num: 'Q57', q: 'School notice [ must | may | need not | will | ought ] All students (a) ________ report to the assembly ground by 7:45 a.m. on Sports Day. Students (b) ________ bring their textbooks, as there (c) ________ be no classes that day. Parents (d) ________ watch the events from the pavilion.', a: 'Q57. (a) must (b) need not (c) will (d) may (a) Compulsion. (b) No necessity, as there are no classes. (c) A definite future fact. (d) Permission. Extra: ought, which needs to.' },
+              { num: 'Q58', q: 'Conversation between friends [ must | can\'t | might | Shall | dare ] Arun: Whose phone is that ringing? Bala: It (a) ________ be mine; I left mine at home today. Arun: Then it (b) ________ be Charan\'s. He is the only one with that silly ringtone. Bala: It (c) ________ be, but I\'m not sure. (d) ________ I check his bag?', a: 'Q58. (a) can\'t (b) must (c) might (d) Shall (a) Impossible, as Bala\'s phone is at home. (b) Certain conclusion. (c) Weak possibility (I\'m not sure). (d) Offer. Extra: dare.' },
+              { num: 'Q59', q: 'Library rules Members (i) ________ return books within fourteen days. Reference books (ii) ________ be taken out of the library under any circumstances. Members (iii) ________ renew a book online if no one else has reserved it. A fine of five rupees a day (iv) ________ be charged on every late return. (i) (a) might (b) must (c) could (d) dare (ii) (a) need not (b) would not (c) cannot (d) dare not (iii) (a) must (b) ought to (c) need (d) may (iv) (a) will (b) would (c) might (d) dare', a: 'Q59. (i) (b) must (ii) (c) cannot (iii) (d) may (iv) (a) will (i) A rule. (ii) Under any circumstances shows a total ban; need not would make it optional. (iii) Permission. (iv) A sure result.' }
+            ]
+          },
+          {
+            id: 'u4-t2-type4',
+            topic: 'TOPIC 2 MODALS',
+            type: 'TYPE IV MODALS: BOARD PATTERN',
+            range: 'Q60–Q75',
+            items: [
+              { num: 'Q60', tag: '[CBSE SQP 2026-27 Q3]', q: 'Select the correct option to complete the given sentence from the school\'s safety policy. All students ________ wear their identification badges at all times while on campus premises. [CBSE SQP 2026-27 Q3] (a) might (b) could (c) must (d) may', a: 'Q60. (c) must. A safety policy states a compulsory rule.' },
+              { num: 'Q61', tag: '[CBSE SQP 2026-27 Q3]', q: 'Fill in the blank to complete the teacher\'s advice by choosing the correct option. If you practise regularly, you ________ win the quiz competition next month. [CBSE SQP 2026-27 Q3] (a) might (b) must (c) might have (d) should have', a: 'Q61. (a) might. Winning is a future possibility, not a compulsion. Might have and should have need V3, not win.' },
+              { num: 'Q62', tag: '[CBSE SQP 2025-26 Q3]', q: 'Fill in the blank with the correct option. Everyone is saying that Farhana\'s chances are bright in the upcoming tournament and she ________ become the youngest football player ever. [CBSE SQP 2025-26 Q3] (a) may (b) must (c) need (d) ought', a: 'Q62. (a) may. Chances are bright shows possibility. Ought would need to.' },
+              { num: 'Q63', tag: '[CBSE 2026]', q: 'Select the correct option to complete the given line. Earlier money ________ buy much more than it can today. [CBSE 2026] (a) could (b) will (c) can (d) shall', a: 'Q63. (a) could. Earlier shows past ability, so can becomes could.' },
+              { num: 'Q64', tag: '[CBSE SQP 2024-25]', q: 'Detect the error and supply the correction for the given observation by a child. That needn\'t be Dad\'s jacket. It\'s too small. [CBSE SQP 2024-25] Use the given format for your response: Error | Correction', a: 'Q64. needn\'t → can\'t. The small size proves that it is impossible; needn\'t means "not necessary".' },
+              { num: 'Q65', tag: '[CBSE SQP 2023-24]', q: 'Identify the error and supply the correction for the following note in a passengers\' flight instruction manual. Note: Passengers will not reach the airport late in order to avoid a fine equivalent to 5% of the basic fare. [CBSE SQP 2023-24] Use the given format for your response: Error | Correction', a: 'Q65. will → should. The note gives advice to passengers; it does not predict the future. Must is also acceptable, as a fine makes it a rule.' },
+              { num: 'Q66', tag: '[CBSE SQP 2023-24]', q: 'Read the given sentence from a recipe review article. Identify the error and supply the correction in the sentence. This delightful recipe must keep your hunger pangs at bay with its balanced spices and oriental flavour. [CBSE SQP 2023-24] Use the given format for your response: Error | Correction', a: 'Q66. must → will. The review promises a sure result; a recipe has no obligation. Can is also acceptable.' },
+              { num: 'Q67', tag: '[CBSE 2024]', q: 'Read the given sentence from an article on Yoga. Identify the error and supply the correction in the sentence. Yoga should help lower blood pressure, cholesterol, and blood sugar, all of which are not good for your heart and blood vessels. [CBSE 2024] Use the given format for your response: Error | Correction', a: 'Q67. should → can. The sentence states what yoga is able to do, not what it is advised to do. May is also acceptable.' },
+              { num: 'Q68', tag: '[CBSE 2023]', q: 'Select the correct option to fill in the blank for the given line from a neighbourhood weekly. Residents are requested to segregate the wet from the dry waste. Residents ________ adhere to civic norms. [CBSE 2023] (a) can (b) ought to (c) will be (d) might', a: 'Q68. (b) ought to. Following civic norms is a moral duty.' },
+              { num: 'Q69', q: 'Select the correct option to complete the given conversation. You ________ have told me you were coming; I would have picked you up from the station. (a) must (b) should (c) can (d) need', a: 'Q69. (b) should. Should have + V3 points out something that was not done in the past.' },
+              { num: 'Q70', q: 'Select the correct option to complete the dialogue. Rohan: It\'s very hot in here. ________ I switch on the fan? Meera: Yes, please. (a) Shall (b) Must (c) Need (d) Ought', a: 'Q70. (a) Shall. Shall I is used to make an offer. Ought would need to.' },
+              { num: 'Q71', q: 'Select the correct option to complete the line from a shop\'s notice. You ________ carry cash; we accept all UPI and card payments. (a) must not (b) need not (c) cannot (d) should', a: 'Q71. (b) need not. Cash is unnecessary because UPI and cards are accepted; it is not forbidden.' },
+              { num: 'Q72', q: 'Select the option that identifies the error and supplies the correction for the following line from a letter. You should have inform the bank before travelling abroad.', table: { headers: ['Option No.', 'Error', 'Correction'], rows: [['(a)', 'should', 'would'], ['(b)', 'inform', 'informed'], ['(c)', 'before', 'after'], ['(d)', 'abroad', 'aboard']] }, a: 'Q72. (b) inform: informed. Should have is followed by V3.' },
+              { num: 'Q73', q: 'Select the correct option to complete the given conversation. He ________ have reached Delhi by now; his flight landed two hours ago. (a) must (b) can\'t (c) will (d) should', a: 'Q73. (a) must. The flight landed two hours ago, so the conclusion is certain. Ought would need to.' },
+              { num: 'Q74', q: 'Select the correct option to complete the line from a research policy document. Researchers ________ use the survey data for academic publications, provided the source is acknowledged. (a) may (b) must not (c) ought (d) dare', a: 'Q74. (a) may. Permission is given, with a condition (provided the source is acknowledged).' },
+              { num: 'Q75', q: 'Select the correct option to complete the teacher\'s advice to students. You ________ start revising now, or you will find it difficult to cover the syllabus later. (a) had better (b) used to (c) might have (d) would', a: 'Q75. (a) had better. Strong advice with a warning of what will happen otherwise.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'unit5',
+        tabLabel: 'Unit 5: Reported Speech & Mixed (Q1–Q57)',
+        title: 'GRAMMAR AND WRITING · UNIT 5: GRAMMAR: REPORTED SPEECH AND MIXED PRACTICE',
+        subtitle: '(Questions Q1 to Q57)',
+        sections: [
+          {
+            id: 'u5-type1',
+            topic: 'REPORTED SPEECH',
+            type: 'TYPE I DIRECT TO REPORTED SPEECH',
+            range: 'Q1–Q15',
+            items: [
+              { num: 'Q1', q: 'Change into reported speech: The librarian said to the students, "You have not returned the books on time."', a: 'Q1. The librarian told the students that they had not returned the books on time. (said to → told; have not returned → had not returned; you → they)' },
+              { num: 'Q2', q: 'Kabir shared some information with Sahil about his travel plans. Report Kabir\'s plans. Kabir: "I will go to Tripura tomorrow."', a: 'Q2. Kabir told Sahil that he would go to Tripura the next day. (will → would; tomorrow → the next day / the following day)' },
+              { num: 'Q3', q: 'Change into reported speech: Rohan says, "My sister is learning the veena."', a: 'Q3. Rohan says that his sister is learning the veena. (reporting verb in the present: no change of tense)' },
+              { num: 'Q4', q: 'Change into reported speech: Farhan said, "I have been waiting here for an hour."', a: 'Q4. Farhan said that he had been waiting there for an hour. (present perfect continuous → past perfect continuous; here → there)' },
+              { num: 'Q5', q: 'Change into reported speech: Nisha said, "I may be late for the rehearsal today."', a: 'Q5. Nisha said that she might be late for the rehearsal that day. (may → might; today → that day)' },
+              { num: 'Q6', q: 'Change into reported speech: The officer said to the soldiers, "Do not leave your posts."', a: 'Q6. The officer ordered the soldiers not to leave their posts. (negative command → not to)' },
+              { num: 'Q7', q: 'Change into reported speech: Riya said to Mr Iyer, "Please lower the volume of your music."', a: 'Q7. Riya requested Mr Iyer to lower the volume of his music. (please dropped; requested + object + to)' },
+              { num: 'Q8', q: 'Select the option that correctly reports the given line. Aman said to his friend, "Let us go for a walk." (a) Aman suggested to his friend that they should go for a walk. (b) Aman told his friend that let them go for a walk. (c) Aman ordered his friend to go for a walk. (d) Aman suggested his friend that they will go for a walk.', a: 'Q8. (a) A suggestion with Let us is reported with suggested to + person + that + subject + should. (d) omits to and uses will.' },
+              { num: 'Q9', q: 'Change into reported speech: The stranger said to me, "Where is the nearest post office?"', a: 'Q9. The stranger asked me where the nearest post office was. (statement order: subject before verb)' },
+              { num: 'Q10', q: 'Change into reported speech: The interviewer said to Neeraj, "How did you prepare for the Asian Games?"', a: 'Q10. The interviewer asked Neeraj how he had prepared for the Asian Games. (did prepare → had prepared; "did" disappears)' },
+              { num: 'Q11', q: 'Change into reported speech: The teacher said to the class, "Which of you has read Wings of Fire?"', a: 'Q11. The teacher asked the class which of them had read Wings of Fire.' },
+              { num: 'Q12', q: 'Change into reported speech: The spectators said, "What a brilliant catch!"', a: 'Q12. The spectators exclaimed with admiration that it was a brilliant catch. ("What a" → exclaimed with admiration; also: that it was a very brilliant catch)' },
+              { num: 'Q13', q: 'Change into reported speech: Tara said to her teacher, "Good morning, ma\'am. Thank you for the extra class."', a: 'Q13. Tara wished her teacher good morning and thanked her for the extra class.' },
+              { num: 'Q14', q: 'Select the option that correctly reports the given line. Arun said to Leela, "I am sorry I broke your pen." (a) Arun apologised to Leela for having broken her pen. (b) Arun told Leela that he is sorry he broke her pen. (c) Arun apologised Leela that he broke her pen. (d) Arun said to Leela that I am sorry I broke your pen.', a: 'Q14. (a) I am sorry is reported with apologised to + person + for + -ing. (b) keeps is, (c) drops to, (d) keeps the speaker\'s own words.' },
+              { num: 'Q15', tag: '[CBSE 2023]', q: 'Change into reported speech: Kiran said to me, "I have lost my ticket. What should I do now?" [CBSE 2023]', a: 'Q15. Kiran told me that he had lost his ticket and asked me what he should do then. (each sentence takes its own reporting verb, joined by "and")' }
+            ]
+          },
+          {
+            id: 'u5-type2',
+            topic: 'REPORTED SPEECH',
+            type: 'TYPE II REPORT THE DIALOGUE',
+            range: 'Q16–Q26',
+            items: [
+              { num: 'Q16', q: 'Report the dialogue between a vendor and his customer, by completing the sentence: Vendor: Have you been busy lately? Customer: Yes, I have been very occupied with work this week. The vendor asked his customer if he had been busy of late. The customer confirmed this, stating that', a: 'Q16. he had been very occupied with work that week. (have been → had been; this week → that week)' },
+              { num: 'Q17', tag: '[CBSE 2024]', q: 'Report the dialogue between two friends, Nidhi and Kavya, by completing the sentence: Nidhi: Have you ever travelled by a sleeper bus? Kavya: Yes, I have. I travelled to Bengaluru by one last month. [CBSE 2024] Nidhi asked Kavya if she had ever travelled by a sleeper bus. Kavya answered in the affirmative and added that', a: 'Q17. she had travelled to Bengaluru by one the previous month. (travelled → had travelled; last month → the previous month)' },
+              { num: 'Q18', q: 'Read the conversation between a doctor and a patient. Select the correct option to complete the reporting of the dialogue. Doctor: You must cut down on fried food. Patient: Will a little sweet after dinner be harmful? The doctor advised the patient to cut down on fried food. The patient asked (a) will a little sweet after dinner be harmful (b) whether a little sweet after dinner would be harmful (c) if a little sweet after dinner will be harmful (d) whether would a little sweet after dinner be harmful', a: 'Q18. (b) Reported questions use whether/if + statement order; will → would. (d) keeps the question order.' },
+              { num: 'Q19', q: 'Report the dialogue between a mother and her son by completing the sentence: Mother: Don\'t forget to switch off the geyser. Son: I will do it right now. Mother reminded her son The son assured her that he would do it at once.', a: 'Q19. to switch off the geyser. (Also accepted: not to forget to switch off the geyser.)' },
+              { num: 'Q20', q: 'Read the conversation between a customer and a shop assistant. Select the correct option to complete the reporting of the dialogue. Customer: Do you have this shirt in a larger size? Assistant: I\'m afraid we have only medium sizes left. The customer asked the assistant whether they had that shirt in a larger size. The assistant regretted that (a) we have only medium sizes left (b) they have had only medium sizes left (c) they had had only medium sizes left (d) they had only medium sizes left', a: 'Q20. (d) have → had; we → they. (c) shifts the tense two steps back.' },
+              { num: 'Q21', q: 'Report the dialogue between a tourist and a guide by completing the sentence: Tourist: How old is this temple? Guide: It is nearly a thousand years old. The tourist asked the guide The guide replied that it was nearly a thousand years old.', a: 'Q21. how old that temple was. (statement order; this → that)' },
+              { num: 'Q22', q: 'Report the dialogue between Deepa and Arjun by completing the sentence: Deepa: Let\'s donate our old books to the community library. Arjun: That\'s a wonderful idea. Deepa suggested to Arjun that Arjun welcomed the idea.', a: 'Q22. they should donate their old books to the community library. (Let\'s → that + they should)' },
+              { num: 'Q23', q: 'Report the dialogue between two neighbours by completing the sentence: Mrs Das: Could you water my plants while I am away? Mrs Pillai: Of course, I will. Mrs Das requested Mrs Pillai Mrs Pillai readily agreed.', a: 'Q23. to water her plants while she was away. (a polite "Could you" question is reported as a request)' },
+              { num: 'Q24', q: 'Report the dialogue between a waiter and a customer by completing the sentence: Waiter: Would you like to see the dessert menu, sir? Customer: No, thank you. I have had enough. The waiter asked the customer if he would like to see the dessert menu. The customer declined politely, saying that', a: 'Q24. he had had enough. (have had → had had)' },
+              { num: 'Q25', q: 'Report the dialogue between two friends, Asha and Bela, by completing the sentence: Asha: I have joined a pottery class. Bela: Since when have you been interested in pottery? Asha told Bela that she had joined a pottery class. Bela asked her', a: 'Q25. since when she had been interested in pottery. (present perfect → past perfect; statement order)' },
+              { num: 'Q26', q: 'Read the conversation between an officer and an applicant. Select the correct option to complete the reporting of the dialogue. Officer: Bring your Aadhaar card and two photographs tomorrow. Applicant: Shall I bring the original certificates as well? The officer instructed the applicant to bring his Aadhaar card and two photographs the next day. The applicant asked (a) if he should bring the original certificates as well (b) shall he bring the original certificates as well (c) whether should he bring the original certificates as well (d) if he shall have brought the original certificates as well', a: 'Q26. (a) Shall I asking for advice → if he should. (b) and (c) keep the question order.' }
+            ]
+          },
+          {
+            id: 'u5-type3',
+            topic: 'REPORTED SPEECH',
+            type: 'TYPE III ERROR SPOTTING IN REPORTED SPEECH',
+            range: 'Q27–Q33',
+            items: [
+              { num: 'Q27', q: 'Find the error in the reported sentence and write the correction. The teacher said that the earth moved round the sun. Error | Correction', a: 'Q27. moved : moves. A universal truth stays in the present tense.' },
+              { num: 'Q28', q: 'Find the error in the reported sentence and write the correction. She asked me where was I going. Error | Correction', a: 'Q28. was I going : I was going. A reported question takes statement order.' },
+              { num: 'Q29', q: 'Find the error in the reported sentence and write the correction. He told that he would call me later. Error | Correction', a: 'Q29. told : said (or told : told me). Told must be followed by an object.' },
+              { num: 'Q30', q: 'Find the error in the reported sentence and write the correction. The officer ordered the soldiers that they march forward. Error | Correction', a: 'Q30. that they march : to march. A command is reported with the to-infinitive.' },
+              { num: 'Q31', q: 'Find the error in the reported sentence and write the correction. The doctor advised me not eat junk food. Error | Correction', a: 'Q31. not eat : not to eat. A negative piece of advice takes not to.' },
+              { num: 'Q32', q: 'Find the error in the reported sentence and write the correction. She asked her brother if he can drop her at the station. Error | Correction', a: 'Q32. can : could. After a past reporting verb, can becomes could.' },
+              { num: 'Q33', q: 'The given sentence has an error. Select the option that correctly identifies the error and the correction. Priya asked the shopkeeper that whether he had any fresh bread. (a) asked: told (b) had: has (c) that whether: whether (d) fresh: freshly', a: 'Q33. (c) that whether: whether. That is not used before if/whether in a reported question.' }
+            ]
+          },
+          {
+            id: 'u5-type4',
+            topic: 'REPORTED SPEECH',
+            type: 'TYPE IV REPORTED SPEECH: BOARD QUESTIONS',
+            range: 'Q34–Q45',
+            items: [
+              { num: 'Q34', tag: '[CBSE 2026]', q: 'Arun talked to a journalist about his experience at the World Cup. Report the journalist\'s question to Arun. "How do you feel after winning the \'Man of the Match\' award?" [CBSE 2026] The journalist asked Arun', a: 'Q34. how he felt after winning the \'Man of the Match\' award. (do feel → felt; statement order)' },
+              { num: 'Q35', tag: '[CBSE 2026]', q: 'Read the conversation between the manager and an applicant. Select the correct option to complete the reporting of the dialogue. [CBSE 2026] Manager: Have you ever worked on a similar project before? Applicant: Yes, I have worked on numerous such projects. The manager asked the applicant whether ________. The applicant replied in the affirmative and said that he had worked on numerous such projects. (a) he has ever worked on a similar project before (b) he had ever worked on a similar project before (c) he would have ever worked on a similar project before (d) he have had ever worked on a similar project before', a: 'Q35. (b) The present perfect (have worked) becomes the past perfect (had worked) after asked. (a) leaves the tense unchanged.' },
+              { num: 'Q36', tag: '[CBSE 2026]', q: 'Read the dialogue between two friends, Rahul and Amit. Report the dialogue by completing the sentence. [CBSE 2026] Rahul: I am going to the store. Do you want me to buy anything for you? Amit: Yes, please buy some milk. Rahul told Amit that he was going to the store and asked if ________. Amit requested him to buy some milk.', a: 'Q36. he wanted him to buy anything for him. (do you want → he wanted; me → him; you → him)' },
+              { num: 'Q37', tag: '[CBSE 2026]', q: 'Suman and Anaisha had a conversation about mobile phones. Report Suman\'s question. [CBSE 2026] Suman (to Anaisha): "Are mobile phones allowed in the school?"', a: 'Q37. Suman asked Anaisha if (whether) mobile phones were allowed in the school. (are allowed → were allowed)' },
+              { num: 'Q38', tag: '[CBSE 2026]', q: 'Select the correct option that reports the given sentence in indirect speech. [CBSE 2026] The teacher said, "The capital of France is Paris." (a) The teacher said that the capital of France was Paris. (b) The teacher said that the capital of France is Paris. (c) The teacher said that the capital of France will be Paris. (d) The teacher said that the capital of France is being Paris.', a: 'Q38. (b) A fact that is still true keeps the present tense, even after said. (a) shifts the tense where no shift is needed.' },
+              { num: 'Q39', tag: '[CBSE 2026]', q: 'Report the dialogue between a customer and a worker at a grocery store. [CBSE 2026] Customer: Did you pack all the items? Worker: Yes sir, I did. The customer asked the worker', a: 'Q39. if (whether) he had packed all the items. (did pack → had packed; "did" disappears)' },
+              { num: 'Q40', tag: '[CBSE 2026]', q: 'Pratima asked the following question to her friend, Shifa. Report Pratima\'s question correctly. [CBSE 2026] "Do you like the painting I gifted you yesterday?"', a: 'Q40. Pratima asked Shifa if (whether) she liked the painting she had gifted her the previous day (the day before). (like → liked; gifted → had gifted)' },
+              { num: 'Q41', tag: '[CBSE 2026]', q: 'Read the conversation between a student and a school counsellor. Report the student\'s response by completing the following: [CBSE 2026] Counsellor: How do you feel after sharing your fears with your parents? Student: I believe they understand me better as they now know all my fears. The student replied that', a: 'Q41. he believed they understood him better as they then knew all his fears. (present simple → past simple; now → then; "she / her" is equally correct)' },
+              { num: 'Q42', tag: '[CBSE SQP 2025-26]', q: 'Read the given statement and complete the report. [CBSE SQP 2025-26] They said to the guide, "We\'d love to come here again next year." They told the guide that (a) they would love to go there again the following year (b) they would love to come here again next year (c) we would love to go there again the following year (d) they will love to go there again the following year', a: 'Q42. (a) We → they, come here → go there, next year → the following year; would does not change. (b) keeps the words of nearness.' },
+              { num: 'Q43', tag: '[CBSE SQP 2025-26]', q: 'Report the following by completing the sentence correctly. [CBSE SQP 2025-26] "Don\'t try mending the trousers yourself," she warned him. She warned him (a) not to try mending the trousers himself (b) don\'t try mending the trousers yourself (c) not to try mending the trousers yourself (d) to try not mending the trousers himself', a: 'Q43. (a) A negative command becomes not to + verb, and yourself changes to himself. (c) leaves yourself unchanged.' },
+              { num: 'Q44', tag: '[CBSE SQP 2025-26]', q: 'Report the following question. [CBSE SQP 2025-26] She said to her sister, "Are you joining us for lunch today?" (a) She asked her sister if she was joining them for lunch that day. (b) She asked her sister if she is joining us for lunch today. (c) She asked her sister was she joining them for lunch that day? (d) She told her sister that she was joining them for lunch that day.', a: 'Q44. (a) A yes/no question takes asked + if + statement order, with us → them and today → that day. (d) turns the question into a statement.' },
+              { num: 'Q45', tag: '[CBSE 2024]', q: 'Raashi and Ratul had a conversation about volunteer work. Report Raashi\'s question. [CBSE 2024] Raashi: What challenges have you faced while volunteering? Ratul: The main challenge is dealing with different personalities, but it\'s also a great learning experience.', a: 'Q45. Raashi asked Ratul what challenges he had faced while volunteering. (have faced → had faced; question order → statement order)' }
+            ]
+          },
+          {
+            id: 'u5-type5',
+            topic: 'MIXED PRACTICE',
+            type: 'TYPE V MIXED GRAMMAR PRACTICE SETS',
+            range: 'Q46–Q57',
+            items: [
+              {
+                num: 'Q46. Set 1',
+                q: '(i) Fill in the blank with the correct option to complete the line from a school circular: The annual sports meet, which ________ for 12 December, has been postponed because of heavy rain. (a) was scheduled (b) is scheduling (c) had scheduled (d) has scheduling (ii) Report the coach\'s statement. Coach (to the players): "You must warm up for ten minutes before every match." (iii) Fill in the blank by choosing the correct option to complete the line from a museum leaflet: ________ information given in this leaflet was updated last month. (a) These (b) Those (c) The (d) many (iv) Report Aditi\'s statement by completing the following sentence: Aditi: "I missed the bus because my alarm did not ring." Aditi explained that (v) Identify and correct the error in the given line: The list of candidates have been displayed on the notice board. (vi) Select the correct option: Students ________ wear their ID cards at all times on campus. (a) might (b) could (c) can (d) must (vii) The given sentence has an error. Select the option that correctly identifies the error and the correction. Neither the manager nor his assistants was present at the meeting. (a) Neither: Either (b) was: were (c) present: presence (d) at: in (viii) Report it correctly to complete the following sentence. Kunal (to his sister): "Where have you kept my football?" Kunal asked his sister (ix) Choose the correct option to fill in the blank. There is hardly ________ milk left in the jug, so we must buy a packet on the way home. (a) some (b) few (c) any (d) much (x) Identify the error and suggest the correction. One of my friends are coming to stay with us during the holidays. (xi) Fill in the blank to complete the teacher\'s advice by choosing the correct option from those given in brackets. "You ________ (should / would) revise the formulae every day before the test." (xii) Fill in the blank with the correct form of the verb given in brackets, from a travel blog: When we reached the station, the train ________ (leave) already.',
+                a: 'Q46. Set 1 (i) (a) was scheduled. The meet was fixed by someone in the past, so the passive past simple is needed. (ii) The coach told the players that they had to warm up for ten minutes before every match. ("must" unchanged, or "advised/instructed the players to warm up", also accepted) (iii) (c) The. Information is uncountable, so these, those and many, which need plural nouns, do not fit; the points to particular information. (iv) she had missed the bus because her alarm had not rung. (v) have: has. The subject is the list, which is singular. (vi) (d) must. The rule states a firm obligation. (vii) (b) was: were. With neither... nor, the verb agrees with the nearer subject, assistants. (viii) where she had kept his football. (ix) (c) any. Hardly is negative in sense and is followed by any; few and many need countable nouns. (x) are: is. The subject is one, so the verb is singular. (xi) should. Advice is given with should. (xii) had left. The leaving was completed before we reached the station: past perfect.'
+              },
+              {
+                num: 'Q47. Set 2',
+                q: '(i) Fill in the blank with the correct option to complete the opening line of a formal letter: I am writing to inform you that the parcel I ordered on 3 March ________ (has not been delivered / was not delivered / is not delivered / had not been delivered) yet. (ii) Report the receptionist\'s statement: Receptionist (to Mr Bose): "The doctor will see you after lunch." (iii) Choose the correct option to fill in the blank: ________ (All / Few / Every / These) adult must register before entering the hall. (iv) Report the dialogue by completing the sentence: Meera: "Shall we practise the duet after school?" Sona: "Yes, that will be great." Meera asked Sona (v) Identify and correct the error in the given line: Did you went to the book fair at Pragati Maidan last Sunday? (a) Did: Do (b) went: go (c) to: at (d) last: the last (vi) Select the correct option to complete the line: You ________ (must not / need not) bring your own notebook; we will provide paper. (vii) The given sentence has an error. Select the option that correctly identifies the error and the correction: Each of the participants have been given a badge. (a) Each: All (b) have: has (c) participants: participant (d) given: give (viii) Report Interviewer\'s question to Sana: Interviewer (to Sana): "Why do you want to study architecture?" The interviewer asked Sana (ix) Choose the correct option to fill in the blank: I have ________ (a little / few / a few / much) friends in Pune, so I never feel lonely when I visit the city. (x) Identify the error and suggest the correction: Each of the players have been given a new kit. (xi) Fill in the blank: "The sky is overcast; it ________ (may / must) rain this evening." (xii) Fill in the blank with the correct form of the verb given in brackets: The new flyover ________ (inaugurate) by the Chief Minister last Monday.',
+                a: 'Q47. Set 2 (i) (b) has not been delivered. The parcel receives the action, and yet calls for the present perfect. (ii) The receptionist told Mr Bose that the doctor would see him after lunch. (iii) (c) every. A singular countable noun (adult) needs every; all, few and these need plural nouns. (iv) if (whether) they should practise the duet after school. (Shall we, asking for agreement → if they should) (v) (b) went: go. (vi) need not. (vii) (b) have: has. (viii) why she wanted to study architecture. (ix) (c) a few. (x) have: has. (xi) may. (xii) was inaugurated.'
+              },
+              {
+                num: 'Q48. Set 3',
+                q: '(i) Fill in the blank with the correct option to complete the line from a news report: The bridge across the river ________ for repairs since last month. (a) is closed (b) has been closed (c) was closed (d) closes (ii) Report Arnav\'s statement. Arnav (to his mother): "I have cleaned my room and put away my toys." (iii) Fill in the blank by choosing the correct option: Could you pass me ________ (these / those / that / this) book lying on the far shelf? (iv) Report the dialogue by completing the following sentence: Neighbour: "Your dog barked all night." Mr Sen: "I am sorry. He is not well." Mr Sen apologised and explained that (v) Identify and correct the error in the given line from a student\'s diary: Mathematics are my favourite subject this year. (vi) Select the correct option to complete the given line from the library policy: Books ________ (must / ought / need / can) be renewed online if no other member has reserved them. (vii) The given sentence has an error. Select the option that correctly identifies the error and the correction. The number of cars on our roads have doubled in ten years. (a) number: numbers (b) have: has (c) on: in (d) in: since (viii) Report it correctly to complete the following sentence. Doctor (to Lata): "Do you feel any pain in your knee now?" The doctor asked Lata (ix) Choose the correct option to fill in the blank. Hurry up. We have very ________ (little / few / many / less) time before the show begins. (x) Identify the error and suggest the correction. He has wrote three letters to the editor this year. (xi) Fill in the blank to complete Mother\'s remark by choosing the correct option from those given in brackets. "You ________ (need not / must not) buy a new uniform; your old one still fits you." (xii) Fill in the blank with the correct form of the verb given in brackets, from a news report: By the time the fire brigade arrived, the shop ________ (burn) to the ground.',
+                a: 'Q48. Set 3 (i) (b) has been closed. An action that began in the past and continues (since last month): present perfect passive. (ii) Arnav told his mother that he had cleaned his room and put away his toys. (iii) (c) that. A singular noun at a distance (far shelf) takes that. (iv) his dog was not well. (He → his dog, to make the reference clear; "he was not well" also accepted) (v) are: is. Names of subjects ending in -ics, such as Mathematics, take a singular verb. (vi) (d) can. The rule gives permission, not an obligation; ought and need would need to here. (vii) (b) have: has. The number of takes a singular verb. (viii) if (whether) she felt any pain in her knee then. (ix) (a) little. Time is uncountable, and very little means "hardly any". (x) wrote: written. The present perfect needs the past participle. (xi) need not. There is no necessity; it is not a prohibition. (xii) had burnt (had burned / had been burnt). The burning was complete before the fire brigade arrived.'
+              },
+              {
+                num: 'Q49. Set 4',
+                q: '(i) Fill in the blank with the correct option to complete the line from a formal email: Your request for a duplicate mark sheet ________ (will process / will be processed / is processing / has processed) within three working days. (ii) Report the coach\'s statement. Coach (to Riya): "You played brilliantly today." (iii) Fill in the blank by choosing the correct option to complete the line from a trekking guide: Every trekker ________ (must / should / could / might) carry enough water, as there are no shops on the trail. (iv) Report the dialogue by completing the sentence: Customer: "Is this table reserved?" Waiter: "Yes sir, it is reserved for a family." The customer asked the waiter if that table was reserved. The waiter replied in the affirmative and explained that (v) Identify and correct the error in the given line: A pair of scissors are lying on the desk. (vi) Select the correct option: You ________ (must not / need not) use mobile phones during the exam. (vii) The given sentence has an error. Select the option that correctly identifies the error and the correction. The principal, along with the teachers, are attending the seminar. (a) The: A (b) are: is (c) attending: attended (d) seminar: seminars (viii) Report it correctly to complete the following sentence. Mother (to Ishaan): "Why are you so quiet today?" Mother asked Ishaan (ix) Choose the correct option to fill in the blank. ________ (None / Few / Many / All) of the students has submitted the form so far, though the deadline is tomorrow. (x) Identify the error and suggest the correction. The guide warned us to not touch the exhibits. (xi) Fill in the blank to complete Meera\'s offer by choosing the correct option from those given in brackets. "________ (Shall / Will) I open the window for you?" (xii) Fill in the blank with the correct form of the verb given in brackets, from a diary entry: Look! The children ________ (fly) kites on the terrace.',
+                a: 'Q49. Set 4 (i) (b) will be processed. The request receives the action: future passive. (ii) The coach told Riya that she had played brilliantly that day. (iii) (a) must. (iv) it was reserved for a family. (v) are: is. (vi) must not. (vii) (b) are: is. (viii) why he was so quiet that day. (ix) (a) None. Only none fits both the singular verb has and the sense of "not one so far". (x) to not touch: not to touch. In a reported command, not comes before to. (xi) Shall. Shall I is used to make an offer. (xii) are flying. Look! shows an action in progress now.'
+              },
+              {
+                num: 'Q50. Set 5',
+                q: '(i) Fill in the blank with the correct option to complete the line from a school magazine report: More than two hundred saplings ________ (have been planted / were planting / have planted / are planted) by the eco club since June. (ii) Report Shalini\'s statement. Shalini: "I will not be able to attend the meeting tomorrow." (iii) Choose the correct option to fill in the blank. Do you have ________ (many / few / enough / several) money to buy the tickets? (iv) Report the dialogue: Teacher: "Have you drawn the diagram?" Student: "Yes ma\'am, I drew it yesterday." The teacher asked the student if he had drawn the diagram. The student replied that (v) Identify the error: Slow and steady win the race. (vi) Select the correct option: Drivers ________ (should / must) stop when the signal is red. (vii) Select the error and correction: Neither of the two roads lead to the station. (viii) Report the sentence: Rohan (to Priya): "Can you lend me your dictionary?" Rohan asked Priya (ix) Choose the option: There were only ________ (a few / a little / much / less) guests at the party. (x) Identify the error: The scissors is blunt; please give me another pair. (xi) Fill in the blank: You ________ (ought to / used to) respect your elders. (xii) Fill in the blank with verb form: While I ________ (cross) the road, I saw an old friend.',
+                a: 'Q50. Set 5 (i) (a) have been planted. Saplings receive the action, and since June needs the present perfect. (ii) Shalini said that she would not be able to attend the meeting the next day. (iii) (c) enough. Money is uncountable; enough means "as much as needed". (iv) he had drawn it the previous day. (v) win: wins. (vi) (b) must. (vii) lead: leads. (viii) if (whether) she could lend him her dictionary. (ix) (a) a few. Guests is countable; only a few means a small number. (x) is: are. Scissors is always plural. (xi) ought to. Moral duty; used to refers to a past habit. (xii) was crossing. A longer action in progress interrupted by a shorter one (saw).'
+              },
+              {
+                num: 'Q51. Set 6',
+                q: '(i) Fill in the blank: The damaged water tank ________ (was replaced / replaced / is replacing / has replaced) by the municipality last year. (ii) Report the guide\'s warning: Guide (to the tourists): "Do not feed the monkeys." (iii) Choose the option: ________ (Either / Both / All / Neither) of the two answers is correct. (iv) Report the dialogue: Father: "How long have you been learning Kathak?" Daughter: "I have been learning it for six years." Father asked his daughter how long she had been learning Kathak. The daughter replied that (v) Identify the error: The quality of these mangoes are not good. (vi) Select the correct option: We ________ (should / could / might / dare) help those in need. (vii) Error and correction: The news were very encouraging for the farmers. (viii) Report: Simran (to Neel): "Did you watch the eclipse last night?" Simran asked Neel (ix) Choose the option: How ________ (much / many / few / a lot) sugar do you take in your tea? (x) Identify error: She has been living here since five years. (xi) Fill in blank: "________ (Could / Must) you please lend me your notes?" (xii) Fill in blank: The thief ________ (catch) by the police while he was trying to escape.',
+                a: 'Q51. Set 6 (i) (a) was replaced. The tank received the action, completed last year: past passive. (ii) The guide told (warned) the tourists not to feed the monkeys. (iii) (d) Neither. For two persons in the negative, neither with a singular verb. (iv) she had been learning Kathak for six years. (v) are: is. The subject is the quality, which is singular. (vi) (a) should. (vii) (c) were: was. (viii) if (whether) he had watched the eclipse the previous night. (ix) (a) much. (x) since: for. (xi) Could. (xii) was caught.'
+              },
+              {
+                num: 'Q52. Set 7',
+                q: '(i) Fill in the blank: The results of the inter-house quiz ________ (were displayed / displayed / have displayed / are displaying) on the notice board yesterday. (ii) Report Kiran\'s statement: Kiran (to Joseph): "I am not feeling well. Please take notes for me." (iii) Choose the option: She is ________ (a / the / an) honest person; everyone trusts her. (iv) Report the dialogue: Ticket checker: "Where are you travelling to?" Passenger: "I am going to Madurai to attend a wedding." The ticket checker asked the passenger where he was travelling to. The passenger replied that (v) Identify and correct error: Ten kilometres are a long distance to walk in this heat. (vi) Select option: Visitors ________ (might / need / could / must) not smoke anywhere on the hospital premises. (vii) Identify error and correction: The news are very encouraging for the farmers. (a) news: new (b) very: much (c) are: is (d) for: to (viii) Report correctly: Simran (to Neel): "Did you watch the eclipse last night?" Simran asked Neel (ix) Choose option: How ________ (much / many / few / a lot) sugar do you take in your tea? (x) Identify error: One of the student was absent yesterday. (xi) Fill in blank: "He ________ (must / can / might) be at home; his car is parked outside." (xii) Fill in blank: If it rains tomorrow, the match ________ (cancel).',
+                a: 'Q52. Set 7 (i) (a) were displayed. The results received the action yesterday: past passive. (ii) Kiran told Joseph that he was not feeling well and requested him to take notes for him. (iii) (c) an. (iv) he was going to Madurai to attend a wedding. (v) are: is. (vi) (d) must. (vii) (c) are: is. (viii) if (whether) he had watched the eclipse the previous night. (ix) (a) much. (x) student: students. One of the + superlative is followed by a plural noun. (xi) must. A logical deduction. (xii) will be cancelled. First conditional, passive in the main clause.'
+              },
+              {
+                num: 'Q53. Set 8',
+                q: '(i) Fill in the blank: I ________ (lived / live / have been living / had lived) in this colony for the last ten years and have never seen such poor sanitation. (ii) Report principal\'s statement: Principal (to the students): "Keep the campus clean." (iii) Choose option: ________ (An / A / The) apple a day keeps the doctor away. (iv) Report dialogue: Rahul: "What should I wear for the interview?" Father: "Wear a formal shirt and polished shoes." Rahul asked his father what he should wear for the interview. His father advised him (v) Identify error: Twenty students has registered for the robotics workshop. (vi) Select option: Visitors ________ (might / need / could / must) not smoke anywhere on the hospital premises. (vii) Error and correction: The news are very encouraging for the farmers. (viii) Report: Simran (to Neel): "Did you watch the eclipse last night?" Simran asked Neel (ix) Choose option: How ________ (much / many / few / a lot) sugar do you take in your tea? (x) Identify error: She has been living here since five years. (xi) Fill in blank: "________ (Could / Must) you please lend me your notes?" (xii) Fill in blank: The thief ________ (catch) by the police while he was trying to escape.',
+                a: 'Q53. Set 8 (i) (c) have been living. The action began in the past and continues now (for the last ten years). (ii) The principal told (instructed) the students to keep the campus clean. (iii) (a) An. Apple begins with a vowel sound. (iv) to wear a formal shirt and polished shoes. (v) has: have. Twenty students is plural. (vi) (d) must. (vii) (c) are: is. (viii) if (whether) he had watched the eclipse the previous night. (ix) (a) much. (x) since: for. (xi) Could. (xii) was caught.'
+              },
+              {
+                num: 'Q54. Set 9',
+                q: '(i) Fill in the blank: The old temple on the hill ________ (was built / built / is building / has built) in the tenth century. (ii) Report Deepa\'s statement: Deepa: "I have finished my homework and now I am going to play." (iii) Choose option: Could you lend me ________ (some / any / few / many) money? (iv) Report dialogue: Aman: "Did you buy the book?" Riya: "No, it was sold out." Aman asked Riya if she had bought the book. Riya replied in the negative, explaining that (v) Identify error: The children was playing in the park when it started to rain. (vi) Select option: You ________ (should not / need not) shout; I can hear you clearly. (vii) Error and correction: Neither of the answers are correct. (viii) Report: Teacher (to class): "Have you all understood the lesson?" The teacher asked the class (ix) Choose option: There is ________ (little / few / many / less) hope of finding the lost keys now. (x) Identify error: The children was playing in the park when it started to rain. (x) Identify error and correction: The children was playing in the park when it started to rain. (xi) Fill in blank: "You ________ (should not / need not) shout; I can hear you clearly." (xii) Fill in blank: I ________ (not see) him since we left school.',
+                a: 'Q54. Set 9 (i) (a) was built. (ii) Deepa said that she had finished her homework and then she was going to play. (iii) (a) some. (iv) it had been sold out. (v) was: were. (vi) need not. (vii) are: is. (viii) if (whether) they had all understood the lesson. (ix) (a) little. (x) was: were. Children is plural. (xi) need not. It is not necessary; it is not a prohibition. (xii) have not seen. Present perfect with since.'
+              },
+              {
+                num: 'Q55. Set 10',
+                q: '(i) Fill in the blank with the correct option to complete the line from a formal email: The documents you requested ________ (are sent / were sent / have sent / sent) to you by courier yesterday. (ii) Report Aryan\'s statement. Aryan (to the team): "We have won the trophy for the third year in a row." (iii) Fill in the blank by choosing the correct option to complete the line from a school report: ________ (Some / Many / All / Most) students in our class have a library card; nobody is left out. (iv) Report the dialogue by completing the following sentence: Mrs Joshi: "Please don\'t park your car in front of my gate." Mr Verma: "I\'m sorry. It won\'t happen again." Mrs Joshi requested Mr Verma Mr Verma apologised and promised that it would not happen again. (v) Identify and correct the error in the given line from a match report: When the rain stopped, the players have already left the ground. (vi) Select the correct option to complete the given line from a notice on the quiz club board: Members ________ (can / must / should / might) collect their entry passes from the secretary today. (vii) Select error and correction: Bread and butter are a wholesome breakfast. (viii) Report: Teacher (to Rohan): "Why were you absent yesterday?" The teacher asked Rohan (ix) Choose option: He has visited ________ (much / little / several / a little) countries but has never been to Japan. (x) Identify error: Mathematics and Physics is my favourite subjects. (xi) Fill in blank: "Tomorrow is Monday and the museum is closed, so we ________ (can\'t / mustn\'t) visit it." (xii) Fill in blank: The Taj Mahal ________ (build) by the Mughal emperor Shah Jahan.',
+                a: 'Q55. Set 10 (i) (b) were sent. The documents received the action yesterday: past passive. (ii) Aryan told the team that they had won the trophy for the third year in a row. (iii) (c) All. Nobody is left out shows that every student has one. (iv) not to park his car in front of her gate. (v) have: had. (vi) (a) can. (vii) are: is. (viii) why he had been absent the previous day. (ix) (c) several. Countries is plural countable; the other options go with uncountable nouns. (x) is: are. Two subjects joined by and take a plural verb. (xi) can\'t. It is impossible, not forbidden. (xii) was built. Passive, past simple.'
+              },
+              {
+                num: 'Q56. Set 11',
+                tag: '[CBSE SQP 2026-27]',
+                q: '(i) Fill in the blank with the correct option to complete the opening line of a formal email: Dear Ms. Sharma, We are writing to confirm that your application for the scholarship programme ________ by our selection committee last week. [CBSE SQP 2026-27] (a) has been reviewed (b) was reviewed (c) has been reviewing (d) will be reviewed (ii) Rahul and Sneha were discussing a school project. Report Rahul\'s question. [CBSE 2026] "Have you completed the Science model for tomorrow\'s exhibition?" (iii) Fill in the blank by choosing the correct option to complete the concluding line from a school magazine report on a community outreach programme. [CBSE 2026] (Each / All) community member was given a different set of equipment. (iv) Report the dialogue between two friends, by completing the sentence. [CBSE 2026] Ravi: I will join the gym next week. Karan: That sounds like a good idea! Do you need help in choosing one? Ravi told Karan that ________. Karan replied that it sounded like a good idea and asked if he needed help in choosing one. (v) Identify and correct error: Saira was disappointed when she saw there was few food left. (vi) Select option: Everyone ________ carry their ID card. (vii) Error and correction: Access to quality learning and skills is crucial. (viii) Report: Teacher: "Open your books at page 50." (ix) Choose option: Saira was disappointed when she saw there was ________ (little / few) food left. (x) Identify error: The use of tablets and educational apps are increasing rapidly in modern classrooms. [CBSE 2026] (a) apps: app (b) are: is (c) rapidly: quick (d) in: for (xi) Select option: Earlier money ________ (could / will / can / shall) buy much more than it can today. [CBSE 2026] (xii) Fill in blank: This hill station ________ (lose) its natural beauty since the last time I saw it.',
+                a: 'Q56. Set 11 (i) (b) was reviewed. Last week is a finished past time, so the past simple passive is needed; (a) cannot be used with last week. (ii) Rahul asked Sneha if (whether) she had completed the Science model for the next day\'s exhibition. (iii) Each. Member was is singular. (iv) he would join the gym the following week. (v) few: little. (vi) must. (vii) is: are. (viii) The teacher instructed the students to open their books at page 50. (ix) (d) little. Food is uncountable, and her disappointment shows that there was hardly any; few needs a plural countable noun. (x) (b) are: is. The subject is the use, which is singular; tablets and educational apps only describe it. (xi) (a) could. Earlier points to ability in the past; can is for the present. (xii) has lost. Since + a past point of time, with the result seen now, takes the present perfect.'
+              },
+              {
+                num: 'Q57. Set 12',
+                tag: '[CBSE 2026]',
+                q: '(i) Fill in the blank with the correct option to complete a corporate communication letter from a company to its employee. [CBSE 2026] Dear Sumit, This July, you ________ in Japan for three years. In six months the company will transfer you to Bengaluru at a senior position. (a) will be have been living (b) will have been living (c) would have lived (d) would have been living (ii) Report the doctor\'s statement. Doctor: "You should reduce your sugar intake and exercise regularly." (a) The doctor advised the patient to reduce his sugar intake and exercise regularly. (b) The doctor said that you should reduce your sugar intake and exercise regularly. (c) The doctor advised the patient to reduced his sugar intake and exercised regularly. (d) The doctor asked the patient whether he should reduce his sugar intake and exercise regularly. (iii) Fill in the blank by choosing the correct option to complete the official notice: [CBSE SQP 2026-27] Notification to All Students: Please note that ________ applicants who have submitted incomplete forms are required to resubmit their documents by Friday. (a) these (b) those (c) this (d) that (iv) Report: Teacher: "Do not make a noise." (v) Error and correction: The road to success is not the bed of roses. (vi) Select option: All students ________ report by 8 a.m. (vii) Error and correction: Each of the participants have been given a certificate. (viii) Report: Kunal: "Where have you kept my keys?" (ix) Option: There is ________ (hardly any / few) water left. (x) Error: Mathematics are an interesting subject. (xi) Fill in blank: You ________ (should / would) work hard. (xii) Fill in blank: By next June, she ________ (finish) her course.',
+                a: 'Q57. Set 12 (i) (b) will have been living. An action that will have continued for a period (three years) up to a future point (this July) takes the future perfect continuous. (ii) (a) The doctor advised the patient to reduce his sugar intake and exercise regularly. (iii) (b) those. (iv) The teacher ordered the students not to make a noise. (v) the (before bed): a. (vi) must. (vii) have: has. (viii) Kunal asked where his keys had been kept. (ix) hardly any. (x) are: is. (xi) should. (xii) will have finished.'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // State Management
+    const STORAGE_KEY = 'cbse10_grammar_mastered_v1';
+    let masteredSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) masteredSet = new Set(saved);
+    } catch (e) {
+      masteredSet = new Set();
+    }
+
+    let activeUnitId = 'unit3';
+    let activeSectionId = 'ALL';
+    let searchQuery = '';
+    let globalShowAnswers = false;
+    const revealedAnswers = new Set();
+
+    // Helper: unique key per question
+    const getItemKey = (unitId, sectionId, itemNum) => `${unitId}::${sectionId}::${itemNum}`;
+
+    // Total question count
+    const TOTAL_QUESTIONS = STUDY_DATA.reduce(
+      (sum, unit) => sum + unit.sections.reduce((s, sec) => s + sec.items.length, 0),
+      0
+    );
+
+    function saveMastered() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredSet]));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function updateProgressUI() {
+      const count = masteredSet.size;
+      const pct = TOTAL_QUESTIONS ? Math.round((count / TOTAL_QUESTIONS) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressTextDesktop').textContent = `${count} / ${TOTAL_QUESTIONS} Mastered (${pct}%)`;
+      document.getElementById('progressTextMobile').textContent = `${count}/${TOTAL_QUESTIONS}`;
+
+      const unit = STUDY_DATA.find(u => u.id === activeUnitId);
+      let unitTotal = 0;
+      let unitDone = 0;
+      unit.sections.forEach(sec => {
+        sec.items.forEach(item => {
+          unitTotal++;
+          if (masteredSet.has(getItemKey(unit.id, sec.id, item.num))) unitDone++;
+        });
+      });
+      document.getElementById('unitProgressBadge').textContent = `${unitDone}/${unitTotal} Mastered in Unit`;
+    }
+
+    function renderUnitTabs() {
+      const container = document.getElementById('unitTabsContainer');
+      container.innerHTML = STUDY_DATA.map(unit => {
+        const isActive = unit.id === activeUnitId;
+        const cls = isActive
+          ? 'bg-indigo-600/20 text-indigo-300 border-indigo-500/60 shadow-sm'
+          : 'bg-transparent text-slate-400 hover:text-slate-200 hover:bg-[#1e293b] border-transparent';
+        return `
+          <button
+            onclick="selectUnit('${unit.id}')"
+            class="px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${cls}"
+          >
+            ${escapeHtml(unit.tabLabel)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSubTabs() {
+      const unit = STUDY_DATA.find(u => u.id === activeUnitId);
+      const container = document.getElementById('subTabsContainer');
+      const allBtnCls = activeSectionId === 'ALL'
+        ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/60'
+        : 'bg-[#1e293b] text-slate-300 hover:text-white border-[#334155] hover:border-slate-500';
+
+      let html = `
+        <button
+          onclick="selectSection('ALL')"
+          class="px-3.5 py-1.5 rounded-full border text-xs font-semibold transition cursor-pointer ${allBtnCls}"
+        >
+          All Sections
+        </button>
+      `;
+
+      unit.sections.forEach(sec => {
+        const isActive = activeSectionId === sec.id;
+        const cls = isActive
+          ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/60'
+          : 'bg-[#1e293b] text-slate-300 hover:text-white border-[#334155] hover:border-slate-500';
+        html += `
+          <button
+            onclick="selectSection('${sec.id}')"
+            class="px-3.5 py-1.5 rounded-full border text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${cls}"
+          >
+            <span>${escapeHtml(sec.type)}</span>
+            <span class="opacity-70 text-[10px]">(${escapeHtml(sec.range)})</span>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderTable(table) {
+      if (!table) return '';
+      return `
+        <div class="mt-3 overflow-x-auto rounded-xl border border-[#334155]">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-[#0f172a]/80 text-slate-300 text-xs uppercase tracking-wider">
+              <tr>
+                ${table.headers.map(h => `<th class="px-4 py-2.5 border-b border-[#334155] font-semibold">${escapeHtml(h)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#334155]/70 bg-[#1e293b]/60">
+              ${table.rows.map(row => `
+                <tr class="hover:bg-slate-700/30 transition">
+                  ${row.map(cell => `<td class="px-4 py-2 text-slate-200">${escapeHtml(cell)}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderQuestions() {
+      const unit = STUDY_DATA.find(u => u.id === activeUnitId);
+      document.getElementById('activeUnitTitle').textContent = unit.title;
+      document.getElementById('activeUnitSubtitle').textContent = unit.subtitle;
+
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const qLower = searchQuery.trim().toLowerCase();
+
+      let totalVisible = 0;
+      let html = '';
+
+      unit.sections.forEach(sec => {
+        if (activeSectionId !== 'ALL' && activeSectionId !== sec.id) return;
+
+        const filteredItems = sec.items.filter(item => {
+          if (!qLower) return true;
+          return (
+            item.num.toLowerCase().includes(qLower) ||
+            item.q.toLowerCase().includes(qLower) ||
+            item.a.toLowerCase().includes(qLower) ||
+            (item.tag && item.tag.toLowerCase().includes(qLower)) ||
+            sec.topic.toLowerCase().includes(qLower) ||
+            sec.type.toLowerCase().includes(qLower)
+          );
+        });
+
+        if (filteredItems.length === 0) return;
+        totalVisible += filteredItems.length;
+
+        html += `
+          <section class="space-y-3 pt-2">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 pb-2 border-b border-[#334155]">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] font-bold tracking-wide uppercase w-fit">
+                ${escapeHtml(sec.topic)}
+              </span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-100">
+                ${escapeHtml(sec.type)} <span class="text-slate-400 font-normal text-xs">(${escapeHtml(sec.range)})</span>
+              </h3>
+            </div>
+        `;
+
+        filteredItems.forEach(item => {
+          const key = getItemKey(unit.id, sec.id, item.num);
+          const isMastered = masteredSet.has(key);
+          const isOpen = globalShowAnswers || revealedAnswers.has(key);
+
+          html += `
+            <article class="bg-[#1e293b] border ${isMastered ? 'border-emerald-500/50' : 'border-[#334155]'} rounded-2xl p-4 sm:p-5 shadow-sm hover:border-slate-500/70 transition">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 text-xs font-bold">
+                    ${escapeHtml(item.num)}
+                  </span>
+                  ${item.tag ? `
+                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-semibold">
+                      ${escapeHtml(item.tag)}
+                    </span>
+                  ` : ''}
+                </div>
+                <button
+                  onclick="toggleMastered('${key.replace(/'/g, "\\'")}')"
+                  class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                    isMastered
+                      ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
+                      : 'bg-[#0f172a]/70 border-[#334155] text-slate-300 hover:border-emerald-500/40 hover:text-emerald-300'
+                  }"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                  ${isMastered ? 'Mastered' : 'Mark as Done'}
+                </button>
+              </div>
+
+              <div class="text-sm sm:text-[15px] text-slate-100 leading-relaxed whitespace-pre-line">
+                ${escapeHtml(item.q)}
+              </div>
+
+              ${renderTable(item.table)}
+
+              <div class="mt-4 flex items-center gap-2">
+                <button
+                  onclick="toggleAnswer('${key.replace(/'/g, "\\'")}')"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
+                    isOpen
+                      ? 'bg-slate-700 hover:bg-slate-600 text-slate-200'
+                      : 'bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/40'
+                  }"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    ${isOpen
+                      ? '<path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />'
+                      : '<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />'
+                    }
+                  </svg>
+                  ${isOpen ? 'Hide Answer' : 'Show Answer'}
+                </button>
+              </div>
+
+              ${isOpen ? `
+                <div class="answer-panel mt-3 p-3.5 sm:p-4 rounded-xl bg-emerald-950/35 border border-emerald-500/30 text-sm text-emerald-100 leading-relaxed">
+                  <span class="font-bold text-emerald-400 mr-1">Answer:</span>
+                  ${escapeHtml(item.a)}
+                </div>
+              ` : ''}
+            </article>
+          `;
+        });
+
+        html += `</section>`;
+      });
+
+      container.innerHTML = html;
+      emptyState.classList.toggle('hidden', totalVisible > 0);
+      document.getElementById('visibleCountBadge').textContent = `Showing ${totalVisible} question${totalVisible === 1 ? '' : 's'}`;
+      updateProgressUI();
+    }
+
+    // Event Handlers
+    window.selectUnit = function (unitId) {
+      activeUnitId = unitId;
+      activeSectionId = 'ALL';
+      renderUnitTabs();
+      renderSubTabs();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.selectSection = function (sectionId) {
+      activeSectionId = sectionId;
+      renderSubTabs();
+      renderQuestions();
+    };
+
+    window.toggleAnswer = function (key) {
+      if (revealedAnswers.has(key)) {
+        revealedAnswers.delete(key);
+      } else {
+        revealedAnswers.add(key);
+      }
+      renderQuestions();
+    };
+
+    window.toggleMastered = function (key) {
+      if (masteredSet.has(key)) {
+        masteredSet.delete(key);
+      } else {
+        masteredSet.add(key);
+      }
+      saveMastered();
+      renderQuestions();
+    };
+
+    // Search input listener
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderQuestions();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderQuestions();
+    });
+
+    // Global Show/Hide All Answers
+    document.getElementById('toggleAllAnswersBtn').addEventListener('click', () => {
+      globalShowAnswers = !globalShowAnswers;
+      document.getElementById('toggleAllLabel').textContent = globalShowAnswers ? 'Hide All Answers' : 'Show All Answers';
+      if (!globalShowAnswers) revealedAnswers.clear();
+      renderQuestions();
+    });
+
+    // Reset Progress Modal
+    const confirmModal = document.getElementById('confirmModal');
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      confirmModal.classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      masteredSet.clear();
+      saveMastered();
+      confirmModal.classList.add('hidden');
+      renderQuestions();
+    });
+
+    // Initial Render
+    renderUnitTabs();
+    renderSubTabs();
+    renderQuestions();
+  </script>
+</body>
+</html>
