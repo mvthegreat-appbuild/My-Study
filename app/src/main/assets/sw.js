@@ -1,4 +1,4 @@
-const CACHE_NAME = "v-study-v29";
+const CACHE_NAME = "v-study-v31";
 const CORE_ASSETS = [
   "./",
   "./index.html",

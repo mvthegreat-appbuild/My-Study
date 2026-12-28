@@ -16,6 +16,7 @@ const LESSONS = [
   ["Science", "QB_MCQs (344)", "QB_344_MCQs.html"],
   ["Science", "QB_Short Answer (207)", "Science_short_answer.html"],
   ["Science", "Biology QnA (YT)", "class10_biology_qa.html"],
+  ["SST", "Idhu Podhum_SST", "Idhu_Podhum_SST.html"],
   ["SST", "01_QB_SST_20_set_All_in_one", "QB_SST_20_set_All_in_one.html"],
   ["SST", "02_QB_SST_15_set_All_in_one", "QB_SST_15_set_All_in_one.html"],
   ["SST", "03_History Time-Line", "class_10_history_dates.html"],
