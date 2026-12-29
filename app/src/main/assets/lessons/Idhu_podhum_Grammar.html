@@ -258,10 +258,85 @@ footer{border-top:1px solid var(--border);padding:20px 14px;text-align:center;fo
   .q-card{background:#fff;color:#111;border:1px solid #aaa;box-shadow:none;content-visibility:visible!important;break-inside:avoid}
   .answer-panel{display:block!important;background:#f3f7f4;color:#111;border-color:#888}
 }
+
+/* 5-Color Semantic Hierarchy for Grammar Cards */
+.q-inst{
+  margin:0 0 9px;padding:6px 10px;border-radius:9px;
+  background:rgba(56,189,248,.09);border-left:3px solid #38bdf8;
+  color:#38bdf8;font-size:13px;font-weight:600;line-height:1.45;
+}
+.q-main{
+  color:#f8fafc;font-size:15.5px;font-weight:500;line-height:1.68;
+  white-space:pre-line;text-align:justify;
+}
+.blank{
+  display:inline-block;min-width:54px;border-bottom:2px solid #818cf8;
+  margin:0 2px;vertical-align:baseline;height:1em;
+}
+.q-choices{
+  margin-top:11px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
+}
+.q-choices.stack{grid-template-columns:1fr}
+.q-choices.inline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.choice-pill{
+  padding:7px 11px;border-radius:10px;
+  background:rgba(245,158,11,.10);border:1px solid rgba(251,191,36,.38);
+  color:#fcd34d;font-size:13.5px;font-weight:600;line-height:1.35;
+}
+.choice-pill .c-lbl{color:#f59e0b;font-weight:800;margin-right:4px}
+.choice-group-lbl{
+  grid-column:1/-1;font-size:12px;font-weight:700;color:#fbbf24;margin-top:4px;
+}
+.q-inline-hint{
+  margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+}
+.q-inline-hint .hint-lbl{font-size:11.5px;font-weight:700;color:#fbbf24;opacity:.9}
+.answer-panel{
+  margin-top:12px;padding:12px 14px;border-radius:12px;
+  background:rgba(6,78,59,.30);border:1px solid rgba(52,211,153,.35);
+}
+.ans-main{color:#34d399;font-size:14.5px;font-weight:700;line-height:1.58}
+.ans-main .ans-lbl{color:#10b981;font-weight:800;margin-right:5px}
+.ans-main .ans-chip{
+  display:inline-block;margin:2px 6px 2px 0;padding:1px 7px;border-radius:7px;
+  background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.35);color:#6ee7b7;
+}
+.ans-exp{
+  margin-top:9px;padding-top:9px;border-top:1px dashed rgba(192,132,252,.4);
+  color:#e9d5ff;font-size:13.5px;font-weight:500;line-height:1.62;white-space:pre-line;
+}
+.ans-exp .exp-lbl{
+  display:block;color:#c084fc;font-size:12px;font-weight:800;
+  letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px;
+}
+.mixed-sub{
+  padding:11px 12px;margin-top:10px;border-radius:12px;
+  background:rgba(15,23,42,.55);border:1px solid rgba(51,65,85,.85);
+}
+.mixed-sub:first-of-type{margin-top:6px}
+.mixed-head{
+  display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:7px;
+  background:rgba(99,102,241,.22);border:1px solid rgba(129,140,248,.4);
+  color:#c7d2fe;font-size:11.5px;font-weight:800;
+}
+.mixed-sub .answer-panel{margin-top:9px;padding:10px 12px}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#toTop{width:44px;height:44px;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));opacity:.84}
+@media(max-width:460px){
+  .q-choices{grid-template-columns:1fr}
+}
+@media print{
+  .q-inst{color:#0369a1!important;background:#e0f2fe!important;border-left-color:#0369a1!important}
+  .q-main{color:#111!important}
+  .choice-pill{color:#92400e!important;background:#fef3c7!important;border-color:#d97706!important}
+  .ans-main{color:#065f46!important}
+  .ans-exp{color:#581c87!important}
+}
 </style>
 <style id="justify-align">
 main p, main article, main article p, main article h2, main article h3, main li { text-align: justify; }
 main .text-center, main .text-center p { text-align: center; }
+main .q-inst, main .q-choices, main .choice-pill, main .ans-main, main .q-top, main .mixed-head, main .sec-head { text-align: left; }
 </style>
 </head>
 <body>
@@ -523,6 +598,241 @@ main .text-center, main .text-center p { text-align: center; }
       "</tbody></table></div>";
   }
 
+  function stripQNum(a, num) {
+    const escNum = String(num).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return String(a || "").replace(new RegExp("^" + escNum + "\\.?\\s*", "i"), "").trim();
+  }
+
+  function formatBlanks(escapedText) {
+    return escapedText.replace(/_{4,}/g, "<span class=\"blank\" aria-label=\"blank\"></span>");
+  }
+
+  function parseQuestionParts(rawQ) {
+    let text = String(rawQ || "").trim();
+    let inst = "";
+    let choices = [];
+    let choiceGroups = [];
+    let inlineHint = "";
+
+    // Remove trailing "Error | Correction" tag and keep as crisp instruction note if not already present
+    let errorNote = "";
+    if (/\s*Error\s*\|\s*Correction\s*$/i.test(text)) {
+      text = text.replace(/\s*Error\s*\|\s*Correction\s*$/i, "").trim();
+      errorNote = " (Error | Correction)";
+    }
+
+    // Multi-blank MCQ groups: (i) (a) ... (b) ... (c) ... (d) ... (ii) ...
+    const multiMcqIdx = text.search(/\(i\)\s*\(a\)\s+/);
+    if (multiMcqIdx !== -1) {
+      const grpStr = text.slice(multiMcqIdx);
+      text = text.slice(0, multiMcqIdx).trim();
+      const parts = grpStr.split(/(?=\((?:i|ii|iii|iv|v|vi)\)\s*\(a\))/);
+      parts.forEach((p) => {
+        const gm = p.trim().match(/^(\([ivx]+\))\s*\(a\)\s+([\s\S]+?)\s+\(b\)\s+([\s\S]+?)\s+\(c\)\s+([\s\S]+?)\s+\(d\)\s+([\s\S]+?)$/);
+        if (gm) {
+          choiceGroups.push({
+            label: gm[1],
+            options: [
+              { lbl: "(a)", val: gm[2].trim() },
+              { lbl: "(b)", val: gm[3].trim() },
+              { lbl: "(c)", val: gm[4].trim() },
+              { lbl: "(d)", val: gm[5].trim() }
+            ]
+          });
+        }
+      });
+    } else {
+      // Standard trailing (a) ... (b) ... (c) ... (d) ...
+      const mChoices = text.match(/\s*\(a\)\s+([\s\S]+?)\s+\(b\)\s+([\s\S]+?)\s+\(c\)\s+([\s\S]+?)\s+\(d\)\s+([\s\S]+?)\s*$/);
+      if (mChoices && !text.slice(0, mChoices.index).includes("(a) ________")) {
+        text = text.slice(0, mChoices.index).trim();
+        choices = [
+          { lbl: "(a)", val: mChoices[1].trim() },
+          { lbl: "(b)", val: mChoices[2].trim() },
+          { lbl: "(c)", val: mChoices[3].trim() },
+          { lbl: "(d)", val: mChoices[4].trim() }
+        ];
+      } else {
+        // Trailing bracket hint like (a/an), (A / The / no article), (formal permission)
+        const mHint = text.match(/\s*\(([^()]{2,42})\)\s*$/);
+        if (mHint && !/CBSE/i.test(mHint[1])) {
+          const inner = mHint[1].trim();
+          if (inner.includes("/")) {
+            inlineHint = inner;
+            text = text.slice(0, mHint.index).trim();
+          }
+        }
+      }
+    }
+
+    // Separate instruction / context header from exact question sentence
+    const instPatterns = [
+      /^(The given sentence has an error\.\s*Select the option[^.:]*[.:])\s+([\s\S]+)$/i,
+      /^(Read the (?:conversation|dialogue|extract|exchange|lines?)[^.:]*[.:]\s*(?:Select|Choose|Report|Complete|Fill)[^.:]*[.:])\s+([\s\S]+)$/i,
+      /^([^.:]{6,110}\.(?:\s*(?:Report|Select|Choose|Identify|Fill|Complete)[^.:]*[.:]))\s+([\s\S]+)$/i,
+      /^((?:Choose|Select|Fill in|Identify|Find|Read|Report|Complete|Rewrite|Supply|Convert|Change|Correct|Pick|Spot|Use)[^.:?!]{0,160}?[.:])\s+([\s\S]+)$/i,
+      /^(From (?:a|an|the) [^:]{2,50}:|A (?:school|travel|news|book|film|museum|class|weather|local|library|city|club|sports|science|clinic|hotel|shop|parent|friend|teacher|tourist|notice|letter|story|blog|poster|report|message|email|memo|circular|brochure|leaflet|speech|article|diary|recipe|conversation|dialogue)[^:]{0,40}:)\s*([\s\S]+)$/i,
+      /^(Formal email|School report|Dialogue at [a-z\s]{2,25}|Notice)\s+([\s\S]{25,})$/i
+    ];
+    for (const re of instPatterns) {
+      const m = text.match(re);
+      if (m && m[2].trim().length >= 10) {
+        inst = m[1].trim();
+        text = m[2].trim();
+        break;
+      }
+    }
+    if (errorNote) {
+      inst = (inst ? inst + errorNote : "Identify the error and write the correction" + errorNote + ".");
+    }
+
+    // Put dialogue speaker turns on clean separate lines
+    text = text.replace(/\s+(?=(?:[A-Z][a-z]+|Student|Teacher|Doctor|Mother|Father|Coach|Vendor|Customer|Manager|Applicant|Interviewer|Receptionist|Clerk|Guard|Tourist|Guide|Boy|Girl|Son|Daughter|Friend|Nidhi|Kavya|Meera|Sona|Kunal|Aditi|Neha|Raj|Arun|Sam|Ravi|Anu|Kiran)\s*(?:\([^)]*\))?:\s)/g, "\n");
+
+    return { inst, body: text, choices, choiceGroups, inlineHint };
+  }
+
+  function parseAnswerParts(rawA, num) {
+    const clean = stripQNum(rawA, num);
+
+    // Multi-roman with "(i), (ii)" combined explanation (e.g., Unit 4 Q22)
+    const mMultiCombo = clean.match(/^(\(i\)\s+[\s\S]+?)\s+(\(i\),\s*\(ii\)[\s\S]+)$/);
+    if (mMultiCombo) {
+      return {
+        ans: mMultiCombo[1].trim(),
+        exp: mMultiCombo[2].replace(/([^,])\s+(?=\((?:ii|iii|iv|v|vi)\)\s)/g, "$1\n").trim(),
+        isMulti: true
+      };
+    }
+
+    // Multi-roman: (i) ans (ii) ans (iii) ans (iv) ans (i) exp (ii) exp...
+    const mMultiRoman = clean.match(/^(\(i\)\s+[\s\S]+?)\s+(\(i\)\s+[\s\S]+)$/);
+    if (mMultiRoman) {
+      return {
+        ans: mMultiRoman[1].trim(),
+        exp: mMultiRoman[2].replace(/\s+(?=\((?:ii|iii|iv|v|vi)\)\s)/g, "\n").trim(),
+        isMulti: true
+      };
+    }
+
+    // Multi-alpha: (a) ans (b) ans (c) ans (d) ans (a) exp (b) exp...
+    const mMultiAlpha = clean.match(/^(\(a\)\s+[\s\S]+?)\s+(\(a\)\s+[\s\S]+)$/);
+    if (mMultiAlpha) {
+      return {
+        ans: mMultiAlpha[1].trim(),
+        exp: mMultiAlpha[2].replace(/\s+(?=\((?:b|c|d|e)\)\s)/g, "\n").trim(),
+        isMulti: true
+      };
+    }
+
+    // Trailing parenthetical explanation "(...)"
+    const mParen = clean.match(/^([\s\S]+?)\s*\(([^()]{8,})\)\s*$/);
+    if (mParen && /→|;| verb|tense|order|question|accepted|reporting|rule|backshift|passive|singular|plural/i.test(mParen[2])) {
+      return { ans: mParen[1].trim(), exp: mParen[2].trim(), isMulti: false };
+    }
+
+    // Bare MCQ letter + full explanation sentence (case-sensitive uppercase sentence start, >= 6 words before first period)
+    const mMcqBare = clean.match(/^(\([abcd]\))\s+((?:The|This|These|Those|Here|With|After|Before|In|Since|For|When|While|Because|Only|Direct|Indirect|Reported|Statement|Action|Past|Present|Future|Universal|Singular|Plural|Subject|Modal|Passive|Active|A\s+(?:suggestion|fact|negative|positive|command|request|question|statement|rule|reported|universal))\b[\s\S]+)$/);
+    if (mMcqBare) {
+      const firstSentence = mMcqBare[2].split(".")[0].trim();
+      if (firstSentence.split(/\s+/).length >= 6) {
+        return { ans: mMcqBare[1].trim(), exp: mMcqBare[2].trim(), isMulti: false };
+      }
+    }
+
+    // MCQ: "(c) neither. Explanation..."
+    const mMcq = clean.match(/^(\([abcd]\)\s*[^.]{1,65}\.)\s+([\s\S]+)$/i);
+    if (mMcq) {
+      return { ans: mMcq[1].trim(), exp: mMcq[2].trim(), isMulti: false };
+    }
+
+    // Error correction: "an → a. Uniform..." or "moved : moves. A universal..."
+    const mErr = clean.match(/^([^.]+?(?:→|:)\s*[^.]+\.)\s+([\s\S]+)$/);
+    if (mErr) {
+      return { ans: mErr[1].trim(), exp: mErr[2].trim(), isMulti: false };
+    }
+
+    // Standard: "an. M is read as..."
+    const mStd = clean.match(/^([^.]{1,60}\.)\s+([\s\S]+)$/);
+    if (mStd) {
+      return { ans: mStd[1].trim(), exp: mStd[2].trim(), isMulti: false };
+    }
+
+    return { ans: clean, exp: "", isMulti: false };
+  }
+
+  function renderAnswerHtml(ansObj) {
+    let ansInner = "";
+    if (ansObj.isMulti) {
+      const chunks = ansObj.ans.split(/(?=\((?:i|ii|iii|iv|v|vi|a|b|c|d|e)\)\s)/g).map((x) => x.trim()).filter(Boolean);
+      ansInner = chunks.map((ch) => "<span class=\"ans-chip\">" + escapeHtml(ch) + "</span>").join(" ");
+    } else {
+      ansInner = escapeHtml(ansObj.ans);
+    }
+    return "<div class=\"answer-panel\">" +
+      "<div class=\"ans-main\"><span class=\"ans-lbl\">Answer:</span> " + ansInner + "</div>" +
+      (ansObj.exp ? "<div class=\"ans-exp\"><span class=\"exp-lbl\">Explanation:</span>" + escapeHtml(ansObj.exp) + "</div>" : "") +
+      "</div>";
+  }
+
+  function renderChoicesHtml(parts) {
+    let html = "";
+    if (parts.choiceGroups && parts.choiceGroups.length) {
+      html += "<div class=\"q-choices\">";
+      parts.choiceGroups.forEach((grp) => {
+        html += "<div class=\"choice-group-lbl\">" + escapeHtml(grp.label) + "</div>";
+        grp.options.forEach((o) => {
+          html += "<div class=\"choice-pill\"><span class=\"c-lbl\">" + escapeHtml(o.lbl) + "</span>" + escapeHtml(o.val) + "</div>";
+        });
+      });
+      html += "</div>";
+    } else if (parts.choices && parts.choices.length) {
+      const isLong = parts.choices.some((o) => o.val.length > 26);
+      html += "<div class=\"q-choices" + (isLong ? " stack" : "") + "\">";
+      parts.choices.forEach((o) => {
+        html += "<div class=\"choice-pill\"><span class=\"c-lbl\">" + escapeHtml(o.lbl) + "</span>" + escapeHtml(o.val) + "</div>";
+      });
+      html += "</div>";
+    } else if (parts.inlineHint) {
+      const items = parts.inlineHint.split(/\s*\/\s*/).map((x) => x.trim()).filter(Boolean);
+      html += "<div class=\"q-inline-hint\"><span class=\"hint-lbl\">Options:</span>" +
+        items.map((x) => "<span class=\"choice-pill\">" + escapeHtml(x) + "</span>").join("") +
+        "</div>";
+    }
+    return html;
+  }
+
+  function renderQuestionBodyHtml(rawQ) {
+    const parts = parseQuestionParts(rawQ);
+    let h = "";
+    if (parts.inst) h += "<div class=\"q-inst\">" + escapeHtml(parts.inst) + "</div>";
+    h += "<div class=\"q-main\">" + formatBlanks(escapeHtml(parts.body)) + "</div>";
+    h += renderChoicesHtml(parts);
+    return h;
+  }
+
+  function splitMixedSet(str) {
+    const clean = String(str || "").trim();
+    const re = /\((i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)\)\s+/g;
+    const markers = [];
+    let m;
+    while ((m = re.exec(clean)) !== null) {
+      markers.push({ label: "(" + m[1] + ")", start: m.index, textStart: m.index + m[0].length });
+    }
+    if (markers.length < 3) return null;
+    const out = {};
+    const order = [];
+    for (let i = 0; i < markers.length; i++) {
+      const end = i + 1 < markers.length ? markers[i + 1].start : clean.length;
+      const body = clean.slice(markers[i].textStart, end).trim();
+      if (!out[markers[i].label]) {
+        out[markers[i].label] = body;
+        order.push(markers[i].label);
+      }
+    }
+    return { order, map: out };
+  }
+
   function renderQuestions() {
     const unit = STUDY_DATA.find((u) => u.id === activeUnitId);
     document.getElementById("activeUnitTitle").textContent = unit.title;
@@ -561,11 +871,30 @@ main .text-center, main .text-center p { text-align: center; }
           "<div class=\"q-top\"><div class=\"q-tags\">" +
           "<span class=\"q-num\">" + escapeHtml(item.num) + "</span>" +
           (item.tag ? "<span class=\"q-cbse\">" + escapeHtml(item.tag) + "</span>" : "") +
-          "</div></div>" +
-          "<div class=\"q-text\">" + escapeHtml(item.q) + "</div>" +
-          renderTable(item.table) +
-          (isOpen ? "<div class=\"answer-panel\"><b>Answer:</b>" + escapeHtml(item.a) + "</div>" : "") +
-          "</article>";
+          "</div></div>";
+
+        if (sec.id === "u5-type5") {
+          const qSplit = splitMixedSet(item.q);
+          const aClean = stripQNum(item.a, item.num).replace(/^Set\s*\d+\s*/i, "").trim();
+          const aSplit = splitMixedSet(aClean);
+          if (qSplit && aSplit) {
+            qSplit.order.forEach((lbl) => {
+              html += "<div class=\"mixed-sub\">" +
+                "<span class=\"mixed-head\">" + escapeHtml(lbl) + "</span>" +
+                renderQuestionBodyHtml(qSplit.map[lbl]) +
+                (isOpen && aSplit.map[lbl] ? renderAnswerHtml(parseAnswerParts(aSplit.map[lbl], "")) : "") +
+                "</div>";
+            });
+          } else {
+            html += renderQuestionBodyHtml(item.q) + renderTable(item.table);
+            if (isOpen) html += renderAnswerHtml(parseAnswerParts(item.a, item.num));
+          }
+        } else {
+          html += renderQuestionBodyHtml(item.q) + renderTable(item.table);
+          if (isOpen) html += renderAnswerHtml(parseAnswerParts(item.a, item.num));
+        }
+
+        html += "</article>";
       });
       html += "</section>";
     });
