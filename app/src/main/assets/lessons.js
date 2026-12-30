@@ -19,5 +19,6 @@ const LESSONS = [
   ["SST", "Idhu Podhum_SST", "Idhu_Podhum_SST.html"],
   ["SST", "01_QB_SST_20_set_All_in_one", "QB_SST_20_set_All_in_one.html"],
   ["SST", "02_QB_SST_15_set_All_in_one", "QB_SST_15_set_All_in_one.html"],
+  ["SST", "Class 10 Map Work", "Map.html"],
   ["SST", "03_History Time-Line", "class_10_history_dates.html"],
 ];
